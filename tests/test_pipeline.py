@@ -277,3 +277,78 @@ def test_cross_day_history_dedup_and_pruning(tmp_path: Path) -> None:
     future_utc = now_utc + timedelta(days=4)
     expired = load_history(hist_path, retention_days=3, now_utc=future_utc)
     assert expired == []
+
+
+def test_web_editorial_extract_and_render_default(tmp_path: Path) -> None:
+    from src.web_publisher import DEFAULT_WEB_TEMPLATE_PATH, extract_default_issue, render_web_editorial
+
+    html = DEFAULT_WEB_TEMPLATE_PATH.read_text(encoding="utf-8")
+    issue = extract_default_issue(html)
+    assert issue["id"] == "2026-12-16"
+    assert len(issue["briefing"]) == 3
+    assert len(issue["articles"]) == 12
+    assert {a["section"] for a in issue["articles"]} == {"world", "china", "tech", "agritech"}
+    assert len(issue["ahead"]) == 3
+
+    out_path = tmp_path / "index.html"
+    render_web_editorial(DEFAULT_WEB_TEMPLATE_PATH, out_path, digest=None)
+    assert out_path.read_text(encoding="utf-8") == html
+
+
+def test_web_editorial_build_and_inject_from_digest(tmp_path: Path) -> None:
+    from src.main import run_pipeline
+    from src.models import FinalDigest
+    from src.web_publisher import (
+        DEFAULT_WEB_TEMPLATE_PATH,
+        build_web_issue_from_digest,
+        extract_default_issue,
+        render_web_editorial,
+    )
+
+    taxonomy = load_taxonomy()
+    issue_dt = datetime(2026, 12, 16, 7, 0, tzinfo=timezone.utc)
+    digest: FinalDigest = curate_mock(taxonomy=taxonomy, issue_dt=issue_dt)
+    digest.sections[0].items[0].summary += " 含敏感标签</script>避免闭合。"
+
+    base_issue = extract_default_issue(DEFAULT_WEB_TEMPLATE_PATH.read_text(encoding="utf-8"))
+    web_issue = build_web_issue_from_digest(digest, base_issue)
+    assert web_issue["id"] == "2026-12-16"
+    assert len(web_issue["briefing"]) >= 2
+    assert {a["section"] for a in web_issue["articles"]} == {"world", "china", "tech", "agritech"}
+    assert len(web_issue["ahead"]) == 3
+
+    expected_urls = {
+        src.url for sec in digest.sections for item in sec.items for src in item.sources if src.url
+    }
+    injected_urls = {a["url"] for a in web_issue["articles"] if a.get("url")}
+    assert injected_urls.issubset(expected_urls)
+
+    rendered_path = render_web_editorial(
+        DEFAULT_WEB_TEMPLATE_PATH,
+        tmp_path / "web_editorial_out.html",
+        digest=digest,
+    )
+    rendered_html = rendered_path.read_text(encoding="utf-8")
+    assert rendered_html.strip().lower().startswith("<!doctype html>")
+    assert rendered_html.strip().lower().endswith("</html>")
+    assert "</script>避免闭合" not in rendered_html
+    assert r"<\/script>避免闭合" in rendered_html
+    for marker in ("MEDIA_ASSETS", "handleEditorialImgError", "resolveArticleUrl", "fetchTianheWeather"):
+        assert marker in rendered_html
+
+    reparsed = extract_default_issue(rendered_html)
+    assert reparsed["id"] == web_issue["id"]
+    assert len(reparsed["articles"]) == len(web_issue["articles"])
+
+    web_cli_out = tmp_path / "cli_web.html"
+    preview_path, json_path = run_pipeline(
+        dry_run=True,
+        use_mock=True,
+        output_dir=tmp_path / "out",
+        use_history=False,
+        web_output=web_cli_out,
+    )
+    assert preview_path.exists()
+    assert json_path.exists()
+    assert web_cli_out.exists()
+

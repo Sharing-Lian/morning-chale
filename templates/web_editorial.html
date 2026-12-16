@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-font="normal" data-mode="full" data-media="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日晨报 · 广州天河版 | 06:00 MORNING BRIEF</title>
+  <!-- Google Fonts: 思源宋体 + Playfair Display（标题骨架）与 JetBrains Mono（等宽数据/眉标/时间轴），使用 display=swap 防首屏闪烁 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- 霞鹜文楷 Webfont（正文与导读摘要），离线时无缝回退本地楷体栈 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            song: ['"Playfair Display"', '"Noto Serif SC"', '"Songti SC"', '"STSong"', '"SimSun"', 'serif'],
+            kaiti: ['"LXGW WenKai"', '"Kaiti SC"', '"STKaiti"', '"KaiTi"', '"楷体"', 'serif'],
+            monoData: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =====================================================================
+       1. 双主题纸媒色板（严格遵循晨光纸面与暗夜墨韵校准规范）
+       ===================================================================== */
+    :root,
+    [data-theme="light"] {
+      --bg-paper: #FAF6F0;
+      --bg-panel: #F3EDE3;
+      --bg-sticky: rgba(250, 246, 240, 0.94);
+      --bg-flash: #EAE0CF;
+      --ink-primary: #1C1B19;
+      --ink-secondary: #5E5A54;
+      --ink-muted: #8A847A;
+      --rule-hairline: #DFD8CC;
+      --rule-strong: #1C1B19;
+      --accent-crimson: #8C2318;
+      --accent-botanical: #2D5A3D;
+      --body-letter-spacing: 0.012em;
+      --paper-grain-opacity: 0.022;
+      --photo-filter: grayscale(22%) contrast(1.04) sepia(8%);
+      --photo-filter-hover: grayscale(8%) contrast(1.04) sepia(4%);
+    }
+
+    [data-theme="dark"] {
+      --bg-paper: #141413;
+      --bg-panel: #1B1A18;
+      --bg-sticky: rgba(20, 20, 19, 0.94);
+      --bg-flash: #2A2722;
+      --ink-primary: #E6E2D8;
+      --ink-secondary: #A8A298;
+      --ink-muted: #78736A;
+      --rule-hairline: #2D2B27;
+      --rule-strong: #A8A298;
+      --accent-crimson: #D96B5F;
+      --accent-botanical: #68A87E;
+      --body-letter-spacing: 0.02em;
+      --paper-grain-opacity: 0.03;
+      --photo-filter: brightness(0.82) grayscale(25%) contrast(1.04);
+      --photo-filter-hover: brightness(0.92) grayscale(12%) contrast(1.04);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* 极克制的纸张质感纹理 */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: var(--paper-grain-opacity);
+      background-image: radial-gradient(var(--ink-primary) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 经典报刊双横线与极细实线 */
+    .masthead-double-top {
+      border-top: 2.5px solid var(--rule-strong);
+      padding-top: 3px;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .masthead-double-bottom {
+      border-top: 1px solid var(--rule-strong);
+      padding-top: 3px;
+      border-bottom: 2.5px solid var(--rule-strong);
+    }
+
+    .colophon-double-rule {
+      border-top: 1px solid var(--rule-strong);
+      padding-top: 3px;
+      border-bottom: 1px solid var(--rule-hairline);
+    }
+
+    .rule-hairline {
+      border-color: var(--rule-hairline);
+    }
+
+    .rule-strong {
+      border-color: var(--rule-strong);
+    }
+
+    /* =====================================================================
+       2. 宋楷混排与字号层级（宋体撑起标题骨力，霞鹜文楷呈现书卷正文）
+       ===================================================================== */
+    .song-heading {
+      font-family: "Playfair Display", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      font-weight: 700;
+    }
+
+    .article-body {
+      font-size: 17px;
+      line-height: 1.9;
+      letter-spacing: var(--body-letter-spacing);
+      color: var(--ink-secondary);
+      max-width: 68ch;
+    }
+
+    [data-font="large"] .article-body {
+      font-size: 19.5px;
+      line-height: 1.94;
+    }
+
+    [data-font="large"] #container-brief {
+      font-size: 18.5px;
+      line-height: 1.9;
+    }
+
+    /* =====================================================================
+       3. 报刊配图容器（真实纪实摄影 + 双主题自适应版画 SVG + 平滑淡入）
+       ===================================================================== */
+    .editorial-figure {
+      border: 1px solid var(--rule-hairline);
+      padding: 6px;
+      background-color: var(--bg-panel);
+      animation: mediaFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .editorial-figure.is-agri {
+      border-color: color-mix(in srgb, var(--accent-botanical) 38%, var(--rule-hairline));
+    }
+
+    .editorial-figure img {
+      width: 100%;
+      object-fit: cover;
+      display: block;
+      filter: var(--photo-filter);
+      transition: filter 0.3s ease;
+    }
+
+    .editorial-figure:hover img {
+      filter: var(--photo-filter-hover);
+    }
+
+    .editorial-svg-wrap {
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--rule-hairline);
+    }
+
+    .editorial-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes mediaFadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 30秒速览模式下自动隐藏所有配图，保证极致扫读效率 */
+    [data-mode="brief"] .media-slot,
+    [data-mode="brief"] .editorial-figure {
+      display: none !important;
+    }
+
+    /* 在「Aa 版面」中手动切换为纯文字时隐藏所有配图槽位 */
+    [data-media="off"] .media-slot,
+    [data-media="off"] .editorial-figure {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       4. 报刊原文链接与已读平滑折叠交互
+       ===================================================================== */
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule-hairline);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .source-link:hover {
+      color: var(--accent-crimson);
+      border-bottom-color: var(--accent-crimson);
+    }
+
+    .source-link.is-agri:hover {
+      color: var(--accent-botanical);
+      border-bottom-color: var(--accent-botanical);
+    }
+
+    .source-link .link-arrow {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .source-link:hover .link-arrow {
+      transform: translate(2px, -2px);
+    }
+
+    /* 正文折叠容器（平滑过渡） */
+    .body-collapse {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+      opacity: 1;
+    }
+
+    .body-collapse > div {
+      overflow: hidden;
+    }
+
+    /* 单条新闻已读：正文平滑折叠收起，标题降对比度 */
+    .news-item {
+      transition: background-color 0.45s ease;
+      scroll-margin-top: 76px;
+    }
+
+    .news-item.is-read .body-collapse {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+
+    .news-item.is-read .item-headline {
+      color: var(--ink-muted) !important;
+      font-weight: 600;
+    }
+
+    /* 30秒速览模式：所有未临时展开的条目正文默认收起，标题旁显示极简「原文 ↗」 */
+    .brief-inline-link {
+      display: none;
+    }
+
+    [data-mode="brief"] .news-item:not(.is-expanded) .body-collapse {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+
+    [data-mode="brief"] .news-item:not(.is-expanded) .meta-footer {
+      margin-top: 8px;
+      padding-top: 0;
+      border-top-color: transparent;
+    }
+
+    [data-mode="brief"] .news-item:not(.is-expanded) .meta-footer .full-source-link {
+      display: none;
+    }
+
+    [data-mode="brief"] .news-item:not(.is-expanded) .brief-inline-link {
+      display: inline-flex;
+    }
+
+    [data-mode="brief"] .item-headline {
+      cursor: pointer;
+    }
+
+    [data-mode="brief"] .item-headline:hover {
+      color: var(--accent-crimson);
+    }
+
+    [data-mode="brief"] #mod-agritech .item-headline:hover {
+      color: var(--accent-botanical);
+    }
+
+    /* 导读锚点定位后的 1.2 秒微暖高亮 */
+    .news-item.is-highlighted {
+      background-color: var(--bg-flash);
+    }
+
+    .anchor-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .anchor-jump:hover {
+      color: var(--accent-crimson);
+      border-bottom-color: var(--accent-crimson);
+    }
+
+    .anchor-jump.is-agri:hover {
+      color: var(--accent-botanical);
+      border-bottom-color: var(--accent-botanical);
+    }
+
+    /* Aa 版面浮层与弹窗显隐 */
+    .popover-panel {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--rule-strong);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .popover-panel.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+    }
+
+    /* 按钮选中态 */
+    .seg-btn {
+      border: 1px solid var(--rule-hairline);
+      color: var(--ink-secondary);
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .seg-btn.is-active {
+      background-color: var(--ink-primary);
+      color: var(--bg-paper);
+      border-color: var(--ink-primary);
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-[#8E1F1F] selection:text-[#FAF6F0]">
+
+  <!-- 纸张微纹理 -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- 顶端 2px 极细实时阅读进度条 -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none bg-transparent">
+    <div id="reading-progress" class="h-full w-0 transition-[width] duration-75 ease-out" style="background-color: var(--accent-crimson);"></div>
+  </div>
+
+  <!-- =======================================================================
+       1. 极简吸顶顶栏（仅保留 3 个克制元素：进度条 + 左侧刊名日期进度 + 右侧 Aa 版面）
+       ======================================================================= -->
+  <nav id="sticky-bar" class="sticky top-0 z-40 border-b rule-hairline backdrop-blur-md" style="background-color: var(--bg-sticky);">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="flex items-center justify-between py-2.5 gap-3">
+
+        <!-- 左侧：极简刊名 + 当期日期 + 等宽完成度 -->
+        <div class="flex items-baseline gap-2.5 sm:gap-3 min-w-0">
+          <a href="#top" class="song-heading text-[15px] tracking-wider shrink-0" style="color: var(--ink-primary);">每日晨报</a>
+          <span class="h-3 w-[1px] shrink-0" style="background-color: var(--rule-hairline);"></span>
+          <span id="sticky-date" class="font-monoData tabular-nums text-[11px] truncate" style="color: var(--ink-secondary);">2026-12-16</span>
+          <span id="sticky-read-counter" class="font-monoData tabular-nums text-[11px] shrink-0 px-1.5 py-0.5 border rule-hairline" style="color: var(--ink-secondary);">0/12</span>
+        </div>
+
+        <!-- 右侧：仅一个 1px 细框「Aa 版面」按钮 -->
+        <button id="btn-layout-toggle" type="button" aria-expanded="false" aria-controls="layout-popover"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs border rule-hairline transition-colors cursor-pointer hover:border-[var(--rule-strong)] shrink-0"
+                style="color: var(--ink-primary);">
+          <span class="font-song font-bold text-[13px] leading-none">Aa</span>
+          <span>版面</span>
+        </button>
+
+      </div>
+
+      <!-- 收拢式「Aa 版面」纸面设置浮层 -->
+      <div id="layout-popover" role="dialog" aria-label="版面设置"
+           class="popover-panel is-hidden absolute right-4 sm:right-6 lg:right-8 top-full mt-1.5 w-[290px] sm:w-[310px] p-4 z-50">
+        <div class="flex items-center justify-between pb-2.5 mb-3 border-b rule-hairline">
+          <span class="font-monoData text-[11px] tracking-[0.16em] uppercase" style="color: var(--ink-muted);">LAYOUT &amp; ARCHIVE</span>
+          <span class="text-xs" style="color: var(--ink-secondary);">版面与期号</span>
+        </div>
+
+        <div class="space-y-3.5 text-xs">
+          <!-- 主题 -->
+          <div class="flex items-center justify-between gap-3">
+            <span style="color: var(--ink-secondary);">纸面主题</span>
+            <div class="grid grid-cols-2 gap-1.5 w-[164px]">
+              <button type="button" data-set-theme="light" class="seg-btn py-1 text-center cursor-pointer">晨光纸面</button>
+              <button type="button" data-set-theme="dark" class="seg-btn py-1 text-center cursor-pointer">暗夜墨韵</button>
+            </div>
+          </div>
+
+          <!-- 视图 -->
+          <div class="flex items-center justify-between gap-3">
+            <span style="color: var(--ink-secondary);">阅读视图</span>
+            <div class="grid grid-cols-2 gap-1.5 w-[164px]">
+              <button type="button" data-set-mode="full" class="seg-btn py-1 text-center cursor-pointer">完整阅读</button>
+              <button type="button" data-set-mode="brief" class="seg-btn py-1 text-center cursor-pointer">30秒速览</button>
+            </div>
+          </div>
+
+          <!-- 字号 -->
+          <div class="flex items-center justify-between gap-3">
+            <span style="color: var(--ink-secondary);">正文字号</span>
+            <div class="grid grid-cols-2 gap-1.5 w-[164px]">
+              <button type="button" data-set-font="normal" class="seg-btn py-1 text-center cursor-pointer">标准</button>
+              <button type="button" data-set-font="large" class="seg-btn py-1 text-center cursor-pointer">大字</button>
+            </div>
+          </div>
+
+          <!-- 板块配图（默认方案 B 四板块纪实配图，支持一键静音为纯文字） -->
+          <div class="flex items-center justify-between gap-3">
+            <span style="color: var(--ink-secondary);">板块配图</span>
+            <div class="grid grid-cols-2 gap-1.5 w-[164px]">
+              <button type="button" data-set-media="on" class="seg-btn py-1 text-center cursor-pointer">纪实配图</button>
+              <button type="button" data-set-media="off" class="seg-btn py-1 text-center cursor-pointer">纯文字</button>
+            </div>
+          </div>
+
+          <!-- 历史期号下拉 -->
+          <div class="pt-3 border-t rule-hairline space-y-1.5">
+            <label for="issue-selector" class="block" style="color: var(--ink-secondary);">历史期号归档</label>
+            <select id="issue-selector" class="w-full px-2.5 py-1.5 text-xs border rule-hairline bg-transparent font-monoData cursor-pointer focus:outline-none focus:border-[var(--rule-strong)]" style="color: var(--ink-primary); background-color: var(--bg-panel);"></select>
+          </div>
+
+          <!-- 导入今日简报 & 重置已读 -->
+          <div class="pt-3 border-t rule-hairline grid grid-cols-2 gap-2">
+            <button id="btn-open-import" type="button" class="py-1.5 px-2 text-center border rule-strong transition-colors cursor-pointer hover:bg-[var(--ink-primary)] hover:text-[var(--bg-paper)]" style="color: var(--ink-primary);">
+              导入今日简报
+            </button>
+            <button id="btn-reset-read" type="button" class="py-1.5 px-2 text-center border rule-hairline transition-colors cursor-pointer hover:border-[var(--accent-crimson)] hover:text-[var(--accent-crimson)]" style="color: var(--ink-secondary);">
+              重置本期已读
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =======================================================================
+       2. 经典双横线报头（Masthead）+ 广州天河实时天气（Open-Meteo）
+       ======================================================================= -->
+  <header id="top" class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+    <div class="masthead-double-top"></div>
+
+    <!-- 状态行 -->
+    <div class="py-2.5 border-b rule-hairline flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 text-xs tracking-wide" style="color: var(--ink-secondary);">
+      <!-- 左侧：广州天河实时气象 -->
+      <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 tabular-nums">
+        <span class="font-bold" style="color: var(--ink-primary);">中国 · 广州天河</span>
+        <span style="color: var(--ink-muted);">·</span>
+        <span id="weather-display">15°–22°C · 湿度 68% · 晴转多云</span>
+      </div>
+      <!-- 右侧：日期与农历 -->
+      <div id="masthead-date-line" class="font-monoData tabular-nums text-[11px] sm:text-xs" style="color: var(--ink-secondary);">
+        06:00 CST · 公历 2026年12月16日 星期三 · 农历冬月初八
+      </div>
+    </div>
+
+    <!-- 中央大号宋体报头 -->
+    <div class="py-7 sm:py-10 text-center">
+      <h1 class="song-heading text-[42px] sm:text-[56px] leading-none tracking-[0.2em]" style="color: var(--ink-primary);">
+        每日晨报
+      </h1>
+      <p class="font-monoData text-[10px] sm:text-[11px] tracking-[0.26em] uppercase mt-3.5" style="color: var(--ink-muted);">
+        MORNING BRIEF · TIANHE, GUANGZHOU
+      </p>
+    </div>
+
+    <div class="masthead-double-bottom"></div>
+  </header>
+
+  <!-- =======================================================================
+       3. 主体 6 大纯净无股市模块容器（由 JS 从当期数据渲染）
+       ======================================================================= -->
+  <main class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- 01 · 今日导读 -->
+    <section id="mod-brief" class="mt-8 sm:mt-9 mb-10 p-5 sm:p-7 border-l-2 border-t border-r border-b rule-hairline" style="background-color: var(--bg-panel); border-left-color: var(--accent-crimson);">
+      <div class="flex items-baseline justify-between mb-4">
+        <h2 class="font-monoData text-[11px] font-medium tracking-[0.16em] uppercase" style="color: var(--accent-crimson);">
+          01 · EXECUTIVE BRIEF · <span class="song-heading text-[14px] tracking-wider" style="color: var(--ink-primary);">今日导读</span>
+        </h2>
+        <span class="font-monoData text-[10px] tracking-widest uppercase" style="color: var(--ink-muted);">KEY TAKEAWAYS</span>
+      </div>
+      <ol id="container-brief" class="space-y-3.5 text-[16px] sm:text-[17px] leading-[1.85]" style="color: var(--ink-primary);"></ol>
+    </section>
+
+    <!-- 02 · 国际与中国（桌面端 7:5 非对称双栏） -->
+    <section id="mod-world-china" class="pt-7 pb-10 border-t rule-strong">
+      <div class="flex items-baseline justify-between border-b rule-hairline pb-2.5 mb-7">
+        <h2 class="font-monoData text-[11px] font-medium tracking-[0.16em] uppercase" style="color: var(--accent-crimson);">
+          02 · WORLD &amp; CHINA · <span class="song-heading text-[15px] tracking-wider" style="color: var(--ink-primary);">国际与中国</span>
+        </h2>
+        <span class="font-monoData text-[10px] tracking-widest uppercase" style="color: var(--ink-muted);">GLOBAL &amp; TIANHE</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- 左栏（7列）：国际与地缘政治 -->
+        <div class="lg:col-span-7 lg:pr-10 lg:border-r rule-hairline">
+          <div class="font-monoData text-[11px] tracking-[0.16em] uppercase mb-6 pb-1.5 border-b rule-hairline" style="color: var(--ink-muted);">
+            国际与地缘政治 · INTERNATIONAL
+          </div>
+          <div id="container-world"></div>
+        </div>
+
+        <!-- 右栏（5列）：中国与粤港澳/广州本地 -->
+        <aside class="lg:col-span-5 lg:pl-9 mt-10 lg:mt-0">
+          <div class="p-5 sm:p-6 border rule-hairline" style="background-color: var(--bg-panel);">
+            <div class="font-monoData text-[11px] tracking-[0.16em] uppercase mb-5 pb-1.5 border-b rule-strong" style="color: var(--accent-crimson);">
+              中国与广州本地 · CHINA &amp; GUANGZHOU
+            </div>
+            <!-- 广州本地纪实代表图槽位 -->
+            <div id="slot-media-china" class="media-slot mb-5 empty:hidden"></div>
+            <div id="container-china" class="divide-y divide-[var(--rule-hairline)]"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 03 · 科技与商业（宽幅双列，1px 线框眉标 + 等宽 metric 数据锚点） -->
+    <section id="mod-tech" class="pt-7 pb-10 border-t rule-strong">
+      <div class="flex items-baseline justify-between border-b rule-hairline pb-2.5 mb-7">
+        <h2 class="font-monoData text-[11px] font-medium tracking-[0.16em] uppercase" style="color: var(--accent-crimson);">
+          03 · TECH &amp; BUSINESS · <span class="song-heading text-[15px] tracking-wider" style="color: var(--ink-primary);">科技与商业</span>
+        </h2>
+        <span class="font-monoData text-[10px] tracking-widest uppercase" style="color: var(--ink-muted);">TECHNOLOGY &amp; INDUSTRY</span>
+      </div>
+      <!-- 科技与商业板块纪实代表图槽位 -->
+      <div id="slot-media-tech" class="media-slot mb-7 empty:hidden"></div>
+      <div id="container-tech" class="grid grid-cols-1 md:grid-cols-2 border-b rule-hairline"></div>
+    </section>
+
+    <!-- 04 · 农业技术与智慧育种（松柏绿点缀，宽幅双列 + 等宽 metric 数据锚点） -->
+    <section id="mod-agritech" class="pt-7 pb-10 border-t rule-strong">
+      <div class="flex items-baseline justify-between border-b rule-hairline pb-2.5 mb-7">
+        <h2 class="font-monoData text-[11px] font-medium tracking-[0.16em] uppercase" style="color: var(--accent-botanical);">
+          04 · AGRITECH · <span class="song-heading text-[15px] tracking-wider" style="color: var(--ink-primary);">农业技术与智慧育种</span>
+        </h2>
+        <span class="font-monoData text-[10px] tracking-widest uppercase" style="color: var(--ink-muted);">SMART FARMING &amp; BREEDING</span>
+      </div>
+      <!-- 农业技术板块纪实代表图槽位 -->
+      <div id="slot-media-agri" class="media-slot mb-7 empty:hidden"></div>
+      <div id="container-agritech" class="grid grid-cols-1 md:grid-cols-2 border-b rule-hairline"></div>
+    </section>
+
+    <!-- 05 · 今日前瞻（CST 横向 3 列细线时间轴） -->
+    <section id="mod-ahead" class="pt-7 pb-10 border-t rule-strong">
+      <div class="flex items-baseline justify-between mb-5">
+        <h2 class="font-monoData text-[11px] font-medium tracking-[0.16em] uppercase" style="color: var(--accent-crimson);">
+          05 · DAY AHEAD · <span class="song-heading text-[15px] tracking-wider" style="color: var(--ink-primary);">今日前瞻</span>
+        </h2>
+        <span class="font-monoData text-[10px] tracking-widest uppercase" style="color: var(--ink-muted);">CST SCHEDULE</span>
+      </div>
+      <div id="container-ahead" class="grid grid-cols-1 md:grid-cols-3 border-t border-b rule-hairline divide-y md:divide-y-0 md:divide-x divide-[var(--rule-hairline)]"></div>
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+       4. 报尾落款（Colophon）
+       ======================================================================= -->
+  <footer class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+    <div class="colophon-double-rule"></div>
+    <div class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs" style="color: var(--ink-muted);">
+      <div>
+        <p class="song-heading text-[13px] tracking-wider" style="color: var(--ink-primary);">
+          每日晨报 · 广州天河定制版 · 06:00 CST
+        </p>
+        <p class="font-monoData text-[11px] mt-1">
+          Set in Playfair Display, Noto Serif SC, LXGW WenKai &amp; JetBrains Mono · Quiet Morning Reading.
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-monoData tabular-nums text-xs" id="footer-read-summary">
+          本期阅读进度：0/12 (0%)
+        </span>
+        <button id="btn-footer-reset" type="button" class="text-xs border-b rule-hairline pb-0.5 cursor-pointer hover:text-[var(--accent-crimson)] hover:border-[var(--accent-crimson)] transition-colors">
+          一键重置
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       5. 「导入今日简报」纸面弹窗（支持粘贴纯文本/Markdown 自动解析归档）
+       ======================================================================= -->
+  <div id="import-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background-color: rgba(20, 20, 19, 0.55);">
+    <div class="w-full max-w-2xl border rule-strong p-5 sm:p-6" style="background-color: var(--bg-paper);">
+      <div class="flex items-center justify-between pb-3 border-b rule-hairline">
+        <div>
+          <h3 class="song-heading text-lg" style="color: var(--ink-primary);">导入今日简报</h3>
+          <p class="text-xs mt-0.5" style="color: var(--ink-secondary);">直接粘贴早上 6:00 收到的纯文本或 Markdown 简报，自动识别板块并归档</p>
+        </div>
+        <button id="btn-close-import" type="button" class="px-2 py-1 text-xs border rule-hairline cursor-pointer hover:border-[var(--rule-strong)]" style="color: var(--ink-secondary);">关闭</button>
+      </div>
+
+      <div class="mt-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 text-xs">
+          <label for="import-date" style="color: var(--ink-secondary);">期号日期：</label>
+          <input id="import-date" type="date" class="px-2.5 py-1 border rule-hairline bg-transparent font-monoData text-xs focus:outline-none focus:border-[var(--rule-strong)]" style="color: var(--ink-primary); background-color: var(--bg-panel);" />
+          <span id="import-feedback" class="text-xs sm:ml-auto" style="color: var(--accent-crimson);"></span>
+        </div>
+
+        <textarea id="import-textarea" rows="10"
+                  placeholder="示例格式：&#10;### 国际与地缘政治&#10;- **标题一**：正文摘要内容...&#10;### 中国与广州&#10;- **标题二**：正文摘要内容...&#10;### 科技与商业&#10;- **标题三**：正文摘要内容...&#10;### 农业技术&#10;- **标题四**：正文摘要内容..."
+                  class="w-full p-3 text-sm leading-relaxed border rule-hairline focus:outline-none focus:border-[var(--rule-strong)] font-kaiti"
+                  style="background-color: var(--bg-panel); color: var(--ink-primary);"></textarea>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button id="btn-restore-default" type="button" class="px-3 py-1.5 text-xs border rule-hairline cursor-pointer hover:border-[var(--rule-strong)]" style="color: var(--ink-secondary);">
+            恢复默认示范期 (2026-12-16)
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="btn-parse-import" type="button" class="px-4 py-1.5 text-xs border rule-strong cursor-pointer transition-colors" style="background-color: var(--ink-primary); color: var(--bg-paper);">
+              解析并生成当期报纸
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. 默认示范期集中数据源（DEFAULT_ISSUE · 2026年12月16日 广州天河无股市版）
+     * =========================================================================
+     */
+    const DEFAULT_ISSUE = {
+      id: '2026-12-16',
+      dateLabel: '06:00 CST · 公历 2026年12月16日 星期三 · 农历冬月初八',
+      briefing: [
+        {
+          index: '01',
+          text: 'G20 迈阿密峰会闭幕并发布《多拉尔宣言》，中美首脑会晤聚焦经贸与能源创新，俄乌达成 9 天假日停火。',
+          targetId: 'news-1',
+          isAgri: false
+        },
+        {
+          index: '02',
+          text: '全球 AI 算力基础设施需求持续高涨，甲骨文与 Cloudflare 斩获长期大单，特斯拉智驾加速多区域落地。',
+          targetId: 'news-7',
+          isAgri: false
+        },
+        {
+          index: '03',
+          text: '岭南优质丝苗米分子设计育种亩产提升 12%，大湾区设施农业精准滴灌与低空多光谱巡田普及提速。',
+          targetId: 'news-10',
+          isAgri: true
+        }
+      ],
+      articles: [
+        // ---------- 02 左栏：国际与地缘政治（2 篇） ----------
+        {
+          id: 'news-1',
+          section: 'world',
+          isLead: true,
+          tag: 'HEADLINE · G20 迈阿密峰会',
+          title: 'G20 迈阿密峰会闭幕，中美首脑会晤聚焦经贸',
+          summary: '第 21 届 G20 领导人峰会于当地时间 15 日在美国迈阿密闭幕，白宫发布聚焦经济增长、能源转型与科技创新的《多拉尔宣言》。峰会期间，中美两国元首举行晚宴会晤，外界普遍预期双方将延长原定明年 1 月到期的贸易休战协议；美方同时与印度、越南签署双边经贸协作协议。',
+          source: '路透社',
+          url: ''
+        },
+        {
+          id: 'news-2',
+          section: 'world',
+          isLead: false,
+          tag: '地缘动态 · 9 天停火',
+          title: '俄乌延长假日停火至 9 天并推进大规模换俘',
+          summary: '俄乌双方同意将假日停火期延长至 9 天，覆盖圣诞节、新年及东正教圣诞节，范围涵盖前线交火及远程打击。美国特使于今日（16 日）前往白俄罗斯监督新一轮换俘，今明两天预计各交换 1,002 名被扣押人员，节前还将追加 1,400 人。',
+          source: '新华社',
+          url: ''
+        },
+
+        // ---------- 02 右栏：中国与粤港澳/广州本地（3 篇） ----------
+        {
+          id: 'news-3',
+          section: 'china',
+          roman: 'I.',
+          tag: '广州天河 · 科创产业',
+          title: '大湾区跨境算力与科创协同加速，广州天河智慧城落地多项数字底座项目',
+          summary: '粤港澳大湾区围绕科研数据合规流动与算力节点互联推出新一轮协同清单，广州天河智慧城集中落地多项智算中心与行业大模型公共服务平台，进一步强化华南科创策源功能。',
+          source: '南方日报',
+          url: ''
+        },
+        {
+          id: 'news-4',
+          section: 'china',
+          roman: 'II.',
+          tag: '天河本地 · 智慧农业与城市更新',
+          title: '天河推进都市智慧农业示范园与老旧片区微改造协同落地',
+          summary: '广州天河区发布岁末城市更新与都市现代农业融合推进方案，在东部生态廊道布局智慧温室与产销冷链节点，同步完善社区便民商业与慢行步道网络。',
+          source: '广州日报',
+          url: ''
+        },
+        {
+          id: 'news-5',
+          section: 'china',
+          roman: 'III.',
+          tag: '宏观观察 · 通胀与内需',
+          title: '岁末国内物价与内需结构观察：绿色消费与县域商业保持温和回暖',
+          summary: '受冬季生鲜保供顺畅与工业品供给充裕支撑，国内居民消费价格整体平稳；多地持续深化以旧换新与县域冷链物流建设，服务消费与绿色制造成为年末内需韧性的核心支点。',
+          source: '人民网',
+          url: ''
+        },
+
+        // ---------- 03 科技与商业（4 篇，完全不含股价涨跌幅） ----------
+        {
+          id: 'news-6',
+          section: 'tech',
+          tag: 'AI 芯片',
+          metric: '合规供应重审',
+          title: '英伟达应对出口管制不确定性，重新评估面向中国市场的合规芯片策略',
+          summary: '在出口管制政策变动与行业架构竞争加剧的背景下，英伟达正重新审视面向中国市场的合规芯片供应安排，下游云厂商与大模型团队同步加快异构算力生态适配。',
+          source: '科技日报',
+          url: ''
+        },
+        {
+          id: 'news-7',
+          section: 'tech',
+          tag: '云基建',
+          metric: '算力基建 +146%',
+          title: '甲骨文云基建高速扩容，Cloudflare 斩获 86 亿美元七年期 AI 网络大单',
+          summary: '全球企业级大模型训练与边缘推理需求持续攀升，甲骨文云基础设施收入同比大幅增长；Cloudflare 宣布与美国头部 AI 企业达成七年期、逾 86 亿美元的边缘算力与安全网络合作。',
+          source: '财新网',
+          url: ''
+        },
+        {
+          id: 'news-8',
+          section: 'tech',
+          tag: '智能驾驶',
+          metric: '欧盟获批落地',
+          title: '特斯拉辅助驾驶技术获欧盟监管批准，并筹划在华推出 FSD 月度订阅',
+          summary: '欧盟监管机构批准特斯拉新一代辅助驾驶功能分阶段落地；与此同时，特斯拉正筹划在中国市场推出 FSD 月度订阅制服务，以更低门槛推进高阶智驾本土路况验证与普及。',
+          source: '澎湃新闻',
+          url: ''
+        },
+        {
+          id: 'news-9',
+          section: 'tech',
+          tag: '生物医药',
+          metric: '2027 研发指引',
+          title: '辉瑞更新 2027 年研发管线与业绩展望，聚焦肿瘤与代谢创新药布局',
+          summary: '辉瑞发布 2027 年中长期研发与经营展望，明确将资源向下一代肿瘤免疫疗法、ADC 偶联药物及代谢疾病管线倾斜，同时推进全球生产网络精简与临床试验提效。',
+          source: '第一财经',
+          url: ''
+        },
+
+        // ---------- 04 农业技术与智慧育种（3 篇，松柏绿点缀） ----------
+        {
+          id: 'news-10',
+          section: 'agritech',
+          tag: '分子育种',
+          metric: '亩产 +12%',
+          title: '岭南优质丝苗米分子设计育种取得突破，抗倒伏与耐湿热性状同步增强',
+          summary: '华南农科团队依托全基因组选择与分子设计育种技术，培育出适配岭南双季稻作制度的新一代丝苗米品系，多点田间实测亩产提升 12%，米质保持细长油润与清香风味。',
+          source: '农业农村部信息中心',
+          url: ''
+        },
+        {
+          id: 'news-11',
+          section: 'agritech',
+          tag: '设施农业',
+          metric: '节水 18%',
+          title: '大湾区设施农业精准滴灌与智能水肥一体化系统实现规模化推广',
+          summary: '粤港澳大湾区多家现代设施园艺基地部署土壤墒情传感网与智能滴灌决策系统，按作物生育期动态调配水肥，实测综合节水达 18%，显著减少农田面源流失。',
+          source: '农民日报',
+          url: ''
+        },
+        {
+          id: 'news-12',
+          section: 'agritech',
+          tag: '低空农机',
+          metric: '识别率 96%',
+          title: '低空农用无人机多光谱病虫害监测在粤东粤北连片稻区落地应用',
+          summary: '搭载多光谱相机与轻量化边缘视觉模型的农用无人机投入冬季与早春田间巡检，可在病害潜伏期精准定位田块异常，病虫害早期识别率达 96%，助力精准减药作业。',
+          source: '中国农业信息网',
+          url: ''
+        }
+      ],
+      ahead: [
+        {
+          time: '09:30 CST · 广州天河',
+          title: '粤港澳大湾区智慧农科与产业协同交流会',
+          desc: '聚焦岭南丝苗米分子育种、设施农业传感网络与天河都市现代农业成果转化。',
+          isAgri: true
+        },
+        {
+          time: '15:00 CST · 白俄罗斯边境',
+          title: '俄乌新一轮大规模换俘现场监督启动',
+          desc: '美方特使现场监督，今明两日预计各交换 1,002 名被扣押人员，关注假日停火窗口落实进展。',
+          isAgri: false
+        },
+        {
+          time: '21:30 CST · 全球窗口',
+          title: '国际经贸协议细则与海外科技产业动态关注',
+          desc: '跟进 G20 峰会后续经贸磋商声明，以及全球 AI 算力基建与智能驾驶监管最新进展。',
+          isAgri: false
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * 1.5 方案 B 四板块纪实配图资产库（附双主题版画 SVG 作为离线防破图兜底）
+     * =========================================================================
+     */
+    const EDITORIAL_SVGS = {
+      // 国际头条版画 SVG (640x320)：迈阿密海滨峰会建筑柱廊 + 经纬地球弧线 + 朱砂红日出圆印
+      world: `
+        <svg viewBox="0 0 640 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="G20 迈阿密峰会与全球经纬版画插图">
+          <rect width="640" height="320" fill="var(--bg-paper)"/>
+          <!-- 细密版画天际排线 -->
+          <g stroke="var(--rule-hairline)" stroke-width="0.8">
+            <line x1="24" y1="42" x2="616" y2="42"/><line x1="24" y1="54" x2="616" y2="54"/>
+            <line x1="24" y1="66" x2="616" y2="66"/><line x1="24" y1="78" x2="616" y2="78"/>
+            <line x1="24" y1="90" x2="616" y2="90"/><line x1="24" y1="102" x2="616" y2="102"/>
+          </g>
+          <!-- 朱砂红太阳/圆印点缀 -->
+          <circle cx="486" cy="94" r="34" fill="var(--accent-crimson)" opacity="0.16"/>
+          <circle cx="486" cy="94" r="22" fill="var(--accent-crimson)" opacity="0.82"/>
+          <!-- 经纬地球弧线 -->
+          <g stroke="var(--ink-muted)" stroke-width="1" opacity="0.72">
+            <circle cx="320" cy="240" r="165" stroke-dasharray="3 3"/>
+            <ellipse cx="320" cy="240" rx="165" ry="62"/>
+            <ellipse cx="320" cy="240" rx="96" ry="165"/>
+            <line x1="155" y1="240" x2="485" y2="240"/>
+          </g>
+          <!-- 海滨峰会古典现代主义柱廊 -->
+          <g stroke="var(--ink-primary)" stroke-width="1.35" fill="var(--bg-paper)">
+            <rect x="88" y="142" width="464" height="14"/>
+            <rect x="104" y="156" width="432" height="92"/>
+            <!-- 柱廊立柱与排线阴影 -->
+            <line x1="140" y1="156" x2="140" y2="248"/><line x1="152" y1="156" x2="152" y2="248"/>
+            <line x1="196" y1="156" x2="196" y2="248"/><line x1="208" y1="156" x2="208" y2="248"/>
+            <line x1="252" y1="156" x2="252" y2="248"/><line x1="264" y1="156" x2="264" y2="248"/>
+            <line x1="376" y1="156" x2="376" y2="248"/><line x1="388" y1="156" x2="388" y2="248"/>
+            <line x1="432" y1="156" x2="432" y2="248"/><line x1="444" y1="156" x2="444" y2="248"/>
+            <line x1="488" y1="156" x2="488" y2="248"/><line x1="500" y1="156" x2="500" y2="248"/>
+            <!-- 中央拱门 -->
+            <path d="M292 248 V196 A28 28 0 0 1 348 196 V248" stroke="var(--accent-crimson)" stroke-width="1.5"/>
+          </g>
+          <!-- 迈阿密海面波纹细线 -->
+          <g stroke="var(--ink-muted)" stroke-width="1">
+            <line x1="40" y1="262" x2="600" y2="262"/>
+            <line x1="76" y1="274" x2="310" y2="274"/><line x1="340" y1="274" x2="564" y2="274"/>
+            <line x1="120" y1="286" x2="480" y2="286"/>
+            <line x1="190" y1="298" x2="430" y2="298"/>
+          </g>
+          <rect x="12" y="12" width="616" height="296" stroke="var(--rule-hairline)" stroke-width="1"/>
+        </svg>
+      `,
+      // 广州天河本地版画 SVG (480x260)：广州塔双曲面镂空轮廓 + 珠江水纹 + 天河城际线
+      china: `
+        <svg viewBox="0 0 480 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="广州塔与珠江新城天际线版画插图">
+          <rect width="480" height="260" fill="var(--bg-paper)"/>
+          <!-- 背景经纬网格 -->
+          <g stroke="var(--rule-hairline)" stroke-width="0.75">
+            <line x1="20" y1="52" x2="460" y2="52"/><line x1="20" y1="104" x2="460" y2="104"/>
+            <line x1="20" y1="156" x2="460" y2="156"/>
+          </g>
+          <!-- 朱砂红晨曦微印 -->
+          <circle cx="112" cy="76" r="18" fill="var(--accent-crimson)" opacity="0.78"/>
+          <!-- 天河珠江新城建筑天际线 -->
+          <g stroke="var(--ink-muted)" stroke-width="1.1" fill="var(--bg-paper)">
+            <rect x="44" y="124" width="32" height="72"/>
+            <rect x="84" y="96" width="38" height="100"/>
+            <line x1="94" y1="104" x2="94" y2="196"/><line x1="112" y1="104" x2="112" y2="196"/>
+            <rect x="132" y="138" width="28" height="58"/>
+            <rect x="336" y="112" width="36" height="84"/>
+            <rect x="380" y="88" width="42" height="108"/>
+            <line x1="392" y1="96" x2="392" y2="196"/><line x1="410" y1="96" x2="410" y2="196"/>
+            <rect x="428" y="142" width="24" height="54"/>
+          </g>
+          <!-- 广州塔（小蛮腰）双曲面镂空几何轮廓 -->
+          <g stroke="var(--ink-primary)" stroke-width="1.3">
+            <!-- 塔尖天线 -->
+            <line x1="240" y1="18" x2="240" y2="62" stroke="var(--accent-crimson)" stroke-width="1.4"/>
+            <!-- 双曲线左右轮廓 -->
+            <path d="M222 62 Q234 128 210 196"/>
+            <path d="M258 62 Q246 128 270 196"/>
+            <!-- 内部交叉钢构网格 -->
+            <path d="M224 74 L256 108 M256 74 L224 108" stroke-width="0.9"/>
+            <path d="M227 108 L254 146 M253 108 L226 146" stroke-width="0.9"/>
+            <path d="M224 146 L266 194 M256 146 L214 194" stroke-width="0.9"/>
+            <line x1="222" y1="62" x2="258" y2="62"/>
+            <line x1="228" y1="126" x2="252" y2="126" stroke="var(--accent-crimson)"/>
+          </g>
+          <!-- 珠江水纹细线 -->
+          <g stroke="var(--ink-muted)" stroke-width="1">
+            <line x1="24" y1="196" x2="456" y2="196" stroke="var(--ink-primary)"/>
+            <path d="M40 212 Q140 206 240 212 T440 212"/>
+            <path d="M68 226 Q160 221 252 226 T412 226" opacity="0.75"/>
+            <line x1="120" y1="240" x2="360" y2="240" opacity="0.5"/>
+          </g>
+          <rect x="10" y="10" width="460" height="240" stroke="var(--rule-hairline)" stroke-width="1"/>
+        </svg>
+      `,
+      // 科技与商业版画 SVG (480x240)：精密硅晶圆芯片内核 + 等距电路走线 + 算力矩阵节点
+      tech: `
+        <svg viewBox="0 0 480 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 算力芯片与电路矩阵版画插图">
+          <rect width="480" height="240" fill="var(--bg-paper)"/>
+          <!-- 等距细网格背景 -->
+          <g stroke="var(--rule-hairline)" stroke-width="0.75">
+            <line x1="24" y1="60" x2="456" y2="60"/><line x1="24" y1="120" x2="456" y2="120"/><line x1="24" y1="180" x2="456" y2="180"/>
+            <line x1="120" y1="20" x2="120" y2="220"/><line x1="240" y1="20" x2="240" y2="220"/><line x1="360" y1="20" x2="360" y2="220"/>
+          </g>
+          <!-- 电路走线与引脚 -->
+          <g stroke="var(--ink-muted)" stroke-width="1.15">
+            <path d="M56 76 H140 L164 100 H188"/>
+            <path d="M42 120 H188"/>
+            <path d="M56 164 H140 L164 140 H188"/>
+            <path d="M424 76 H340 L316 100 H292"/>
+            <path d="M438 120 H292"/>
+            <path d="M424 164 H340 L316 140 H292"/>
+            <path d="M214 32 V68"/><path d="M240 24 V68"/><path d="M266 32 V68"/>
+            <path d="M214 172 V208"/><path d="M240 172 V216"/><path d="M266 172 V208"/>
+          </g>
+          <!-- 节点圆点 -->
+          <g fill="var(--bg-paper)" stroke="var(--ink-primary)" stroke-width="1.2">
+            <circle cx="56" cy="76" r="4"/><circle cx="42" cy="120" r="4"/><circle cx="56" cy="164" r="4"/>
+            <circle cx="424" cy="76" r="4"/><circle cx="438" cy="120" r="4"/><circle cx="424" cy="164" r="4"/>
+          </g>
+          <!-- 中央硅晶圆内核 -->
+          <rect x="188" y="68" width="104" height="104" fill="var(--bg-paper)" stroke="var(--ink-primary)" stroke-width="1.5"/>
+          <rect x="202" y="82" width="76" height="76" stroke="var(--ink-muted)" stroke-width="1" stroke-dasharray="2 2"/>
+          <!-- 核心算力矩阵 3x3 -->
+          <g stroke="var(--ink-primary)" stroke-width="1.1">
+            <rect x="214" y="94" width="14" height="14"/><rect x="233" y="94" width="14" height="14"/><rect x="252" y="94" width="14" height="14"/>
+            <rect x="214" y="113" width="14" height="14"/><rect x="233" y="113" width="14" height="14" fill="var(--accent-crimson)" stroke="var(--accent-crimson)"/><rect x="252" y="113" width="14" height="14"/>
+            <rect x="214" y="132" width="14" height="14"/><rect x="233" y="132" width="14" height="14"/><rect x="252" y="132" width="14" height="14"/>
+          </g>
+          <rect x="10" y="10" width="460" height="220" stroke="var(--rule-hairline)" stroke-width="1"/>
+        </svg>
+      `,
+      // 农业技术版画 SVG (480x240)：古典植物图鉴水稻稻穗素描 + 梯田等高线 + 农用无人机轮廓（松柏绿套色）
+      agri: `
+        <svg viewBox="0 0 480 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="岭南水稻分子育种与智慧农机版画插图">
+          <rect width="480" height="240" fill="var(--bg-paper)"/>
+          <!-- 岭南梯田等高线 -->
+          <g stroke="var(--rule-hairline)" stroke-width="1">
+            <path d="M24 184 Q140 154 256 178 T456 168"/>
+            <path d="M24 202 Q150 172 270 196 T456 188"/>
+            <path d="M24 220 Q160 192 284 212 T456 206"/>
+          </g>
+          <!-- 左侧：古典植物图鉴风格水稻稻穗素描（松柏绿套色） -->
+          <g stroke="var(--accent-botanical)" stroke-width="1.35" stroke-linecap="round">
+            <!-- 稻秆与叶片 -->
+            <path d="M126 218 Q132 140 162 72"/>
+            <path d="M132 178 Q94 148 76 112" stroke-width="1.15"/>
+            <path d="M136 162 Q178 134 208 118" stroke-width="1.15"/>
+            <!-- 饱满垂穗与谷粒椭圆 -->
+            <path d="M162 72 Q196 58 228 84"/>
+            <ellipse cx="176" cy="68" rx="7" ry="3.2" transform="rotate(-18 176 68)" fill="var(--bg-paper)"/>
+            <ellipse cx="192" cy="67" rx="7" ry="3.2" transform="rotate(6 192 67)" fill="var(--bg-paper)"/>
+            <ellipse cx="208" cy="72" rx="7" ry="3.2" transform="rotate(24 208 72)" fill="var(--bg-paper)"/>
+            <ellipse cx="221" cy="82" rx="7" ry="3.2" transform="rotate(40 221 82)" fill="var(--bg-paper)"/>
+            <ellipse cx="182" cy="79" rx="6.5" ry="3" transform="rotate(14 182 79)" fill="var(--accent-botanical)" opacity="0.25"/>
+            <ellipse cx="199" cy="83" rx="6.5" ry="3" transform="rotate(28 199 83)" fill="var(--accent-botanical)" opacity="0.25"/>
+          </g>
+          <!-- 右侧：极简低空多光谱农用无人机轮廓与扫描波束 -->
+          <g stroke="var(--ink-primary)" stroke-width="1.25">
+            <line x1="304" y1="74" x2="396" y2="74"/>
+            <rect x="338" y="68" width="24" height="12" fill="var(--bg-paper)"/>
+            <!-- 旋翼 -->
+            <line x1="290" y1="64" x2="318" y2="64" stroke="var(--accent-botanical)"/>
+            <line x1="304" y1="64" x2="304" y2="74"/>
+            <line x1="382" y1="64" x2="410" y2="64" stroke="var(--accent-botanical)"/>
+            <line x1="396" y1="64" x2="396" y2="74"/>
+            <!-- 多光谱扫描扇形虚线 -->
+            <path d="M350 82 L308 164 M350 82 L392 164" stroke="var(--accent-botanical)" stroke-width="0.95" stroke-dasharray="3 3"/>
+            <line x1="316" y1="146" x2="384" y2="146" stroke="var(--accent-botanical)" stroke-width="0.9" opacity="0.65"/>
+          </g>
+          <rect x="10" y="10" width="460" height="220" stroke="var(--rule-hairline)" stroke-width="1"/>
+        </svg>
+      `
+    };
+
+    const MEDIA_ASSETS = {
+      world: {
+        photoUrl: 'https://images.unsplash.com/photo-1514214246283-d427a95c5d2f?auto=format&fit=crop&w=1200&q=80',
+        caption: '迈阿密海滨城市与国际会议中心天际线 · 纪实资料图 / Unsplash',
+        svgCaption: '报刊版画 · 迈阿密海滨峰会柱廊与全球经纬图谱',
+        aspectClass: 'aspect-[16/9]',
+        isAgri: false
+      },
+      china: {
+        photoUrl: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=960&q=80',
+        caption: '广州珠江新城与城市天际线 · 纪实资料图 / Unsplash',
+        svgCaption: '报刊版画 · 广州塔双曲面镂空与珠江天际线',
+        aspectClass: 'aspect-[16/10]',
+        isAgri: false
+      },
+      tech: {
+        photoUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+        caption: '精密算力芯片与现代数据基础设施 · 纪实资料图 / Unsplash',
+        svgCaption: '报刊版画 · 硅晶圆算力内核与等距电路矩阵',
+        aspectClass: 'aspect-[16/9] sm:aspect-[21/9] sm:max-h-[260px]',
+        isAgri: false
+      },
+      agri: {
+        photoUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+        caption: '现代稻田生态与智慧农作景观 · 纪实资料图 / Unsplash',
+        svgCaption: '植物图鉴版画 · 岭南丝苗米稻穗与多光谱农用无人机',
+        aspectClass: 'aspect-[16/9] sm:aspect-[21/9] sm:max-h-[260px]',
+        isAgri: true
+      }
+    };
+
+    // 全局防破图回调：当摄影图片因网络无法加载时，无缝切换为对应双主题版画 SVG
+    window.handleEditorialImgError = function (imgEl, slotKey) {
+      const fig = imgEl.closest('.editorial-figure');
+      if (!fig) return;
+      const svgMarkup = EDITORIAL_SVGS[slotKey] || '';
+      const meta = MEDIA_ASSETS[slotKey];
+      const mediaBox = imgEl.parentElement;
+      if (mediaBox) {
+        mediaBox.innerHTML = `<div class="editorial-svg-wrap">${svgMarkup}</div>`;
+      }
+      const cap = fig.querySelector('figcaption');
+      if (cap && meta) {
+        cap.textContent = `${meta.svgCaption}（已切换离线版画视图）`;
+      }
+    };
+
+    (function () {
+      // =========================================================================
+      // 2. 存储键与状态管理
+      // =========================================================================
+      const KEYS = {
+        theme: 'tianhe-brief-v4-theme',
+        font: 'tianhe-brief-v4-font',
+        mode: 'tianhe-brief-v4-mode',
+        showMedia: 'tianhe-brief-v4-show-media',
+        archives: 'tianhe-brief-v4-archives',
+        activeIssue: 'tianhe-brief-v4-active-issue',
+        weatherCache: 'tianhe-brief-v4-weather',
+        readPrefix: 'tianhe-brief-v4-read-'
+      };
+
+      const ICON_ARROW = `<svg class="link-arrow w-3 h-3 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5 11.5 4.5"/><path d="M5.5 4.5h6v6"/></svg>`;
+
+      function safeGet(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      function loadArchives() {
+        try {
+          const parsed = JSON.parse(safeGet(KEYS.archives, 'null'));
+          if (parsed && typeof parsed === 'object' && parsed[DEFAULT_ISSUE.id]) {
+            return parsed;
+          }
+        } catch (e) {}
+        return { [DEFAULT_ISSUE.id]: DEFAULT_ISSUE };
+      }
+
+      let archives = loadArchives();
+      let activeIssueId = safeGet(KEYS.activeIssue, DEFAULT_ISSUE.id);
+      if (!archives[activeIssueId]) activeIssueId = DEFAULT_ISSUE.id;
+
+      let currentTheme = safeGet(KEYS.theme, 'light');
+      let currentFont = safeGet(KEYS.font, 'normal');
+      let currentMode = safeGet(KEYS.mode, 'full');
+      let currentMedia = safeGet(KEYS.showMedia, 'on'); // 'on' | 'off'
+      let readSet = new Set();
+
+      function loadReadSet(issueId) {
+        try {
+          const arr = JSON.parse(safeGet(KEYS.readPrefix + issueId, '[]'));
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
+
+      function saveReadSet() {
+        safeSet(KEYS.readPrefix + activeIssueId, JSON.stringify(Array.from(readSet)));
+      }
+
+      // =========================================================================
+      // 3. 原文链接解析（优先真实直链，否则兜底国内可直达的必应新闻检索）
+      // =========================================================================
+      function resolveArticleUrl(item) {
+        if (item && typeof item.url === 'string' && /^https?:\/\//i.test(item.url.trim())) {
+          return item.url.trim();
+        }
+        const query = item && item.title ? item.title : '每日新闻';
+        return `https://cn.bing.com/news/search?q=${encodeURIComponent(query)}`;
+      }
+
+      // =========================================================================
+      // 4. 广州天河实时天气（Open-Meteo 免密钥接口 + 本地缓存兜底）
+      // =========================================================================
+      function mapWeatherCode(code) {
+        if (code === 0) return '晴朗';
+        if (code === 1 || code === 2) return '晴转多云';
+        if (code === 3) return '多云转阴';
+        if (code === 45 || code === 48) return '轻雾';
+        if ((code >= 51 && code <= 57) || (code >= 61 && code <= 63)) return '小雨';
+        if (code >= 65 && code <= 67) return '中到大雨';
+        if (code >= 80 && code <= 82) return '阵雨';
+        if (code >= 95) return '雷阵雨';
+        return '多云';
+      }
+
+      async function fetchTianheWeather() {
+        const el = document.getElementById('weather-display');
+        if (!el) return;
+
+        // 优先使用 1 小时内的本地缓存，避免重复请求
+        try {
+          const cached = JSON.parse(safeGet(KEYS.weatherCache, 'null'));
+          if (cached && cached.text && cached.ts && Date.now() - cached.ts < 3600 * 1000) {
+            el.textContent = cached.text;
+            return;
+          }
+        } catch (e) {}
+
+        try {
+          const url = 'https://api.open-meteo.com/v1/forecast?latitude=23.13&longitude=113.36&current=temperature_2m,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=1';
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('Weather HTTP ' + res.status);
+          const data = await res.json();
+
+          const tMin = Math.round(data.daily?.temperature_2m_min?.[0]);
+          const tMax = Math.round(data.daily?.temperature_2m_max?.[0]);
+          const humidity = Math.round(data.current?.relative_humidity_2m);
+          const desc = mapWeatherCode(data.current?.weather_code);
+          const rainProb = data.daily?.precipitation_probability_max?.[0] || 0;
+
+          if (!Number.isNaN(tMin) && !Number.isNaN(tMax)) {
+            const rainHint = rainProb >= 50 ? ` · 降水 ${rainProb}% 建议带伞` : '';
+            const text = `${tMin}°–${tMax}°C · 湿度 ${Number.isNaN(humidity) ? '--' : humidity}% · ${desc}${rainHint}`;
+            el.textContent = text;
+            safeSet(KEYS.weatherCache, JSON.stringify({ text, ts: Date.now() }));
+          }
+        } catch (e) {
+          // 网络不可用时保留报头默认天河天气文案，不中断页面
+        }
+      }
+
+      // =========================================================================
+      // 5. 渲染引擎：将当期数据渲染至 6 大纯净无股市模块 + 方案 B 四板块纪实配图
+      // =========================================================================
+      function buildMediaFigureHTML(slotKey) {
+        const asset = MEDIA_ASSETS[slotKey];
+        if (!asset) return '';
+        const agriClass = asset.isAgri ? 'is-agri' : '';
+
+        // 方案 B 定稿：四大核心板块降饱和度纪实摄影 + 防破图自动回退版画 SVG
+        return `
+          <figure class="editorial-figure ${agriClass}">
+            <div>
+              <img src="${asset.photoUrl}" alt="${asset.caption}" loading="lazy" referrerpolicy="no-referrer"
+                   class="${asset.aspectClass}"
+                   onerror="window.handleEditorialImgError(this, '${slotKey}')" />
+            </div>
+            <figcaption class="mt-2 flex items-center justify-between gap-2 text-[12px] leading-relaxed" style="color: var(--ink-muted);">
+              <span>${asset.caption}</span>
+              <span class="font-monoData text-[10px] uppercase tracking-wider shrink-0">PRESS PHOTO</span>
+            </figcaption>
+          </figure>
+        `;
+      }
+
+      function renderMetaFooter(item, isAgri) {
+        const href = resolveArticleUrl(item);
+        const isRead = readSet.has(item.id);
+        return `
+          <div class="meta-footer mt-3.5 pt-2.5 border-t rule-hairline flex items-center justify-between gap-3 text-[12.5px]">
+            <a href="${href}" target="_blank" rel="noopener noreferrer"
+               class="full-source-link source-link ${isAgri ? 'is-agri' : ''}"
+               onclick="event.stopPropagation()">
+              <span>${item.source || '综合资讯'} · 阅读原文</span>
+              ${ICON_ARROW}
+            </a>
+            <button type="button" class="read-toggle-btn text-xs cursor-pointer transition-colors hover:text-[var(--ink-primary)] ml-auto"
+                    style="color: ${isRead ? (isAgri ? 'var(--accent-botanical)' : 'var(--accent-crimson)') : 'var(--ink-muted)'};">
+              ${isRead ? '已读 · 撤销' : '标为已读'}
+            </button>
+          </div>
+        `;
+      }
+
+      function renderBriefInlineLink(item, isAgri) {
+        const href = resolveArticleUrl(item);
+        return `
+          <span class="brief-inline-link items-center ml-2 align-baseline">
+            <a href="${href}" target="_blank" rel="noopener noreferrer"
+               class="source-link text-[12px] font-normal ${isAgri ? 'is-agri' : ''}"
+               onclick="event.stopPropagation()">
+              <span>原文</span>
+              ${ICON_ARROW}
+            </a>
+          </span>
+        `;
+      }
+
+      function renderIssue() {
+        const issue = archives[activeIssueId] || DEFAULT_ISSUE;
+        readSet = loadReadSet(issue.id);
+
+        // 更新顶栏日期与报头日期行
+        document.getElementById('sticky-date').textContent = issue.id;
+        document.getElementById('masthead-date-line').textContent = issue.dateLabel;
+
+        // 渲染 01 · 今日导读
+        document.getElementById('container-brief').innerHTML = (issue.briefing || []).map(b => `
+          <li class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+            <div class="flex items-baseline gap-3">
+              <span class="song-heading tabular-nums text-sm shrink-0" style="color: ${b.isAgri ? 'var(--accent-botanical)' : 'var(--accent-crimson)'};">${b.index}</span>
+              <span>${b.text}</span>
+            </div>
+            <a href="#${b.targetId}" data-jump-target="${b.targetId}" class="anchor-jump ${b.isAgri ? 'is-agri' : ''} ml-7 sm:ml-0 shrink-0">定位正文 ↓</a>
+          </li>
+        `).join('');
+
+        // 渲染 02 左栏：国际与地缘政治
+        const worldItems = issue.articles.filter(a => a.section === 'world');
+        document.getElementById('container-world').innerHTML = worldItems.map((item, idx) => {
+          const isRead = readSet.has(item.id);
+          const leadMediaHTML = item.isLead ? buildMediaFigureHTML('world') : '';
+          return `
+            <article id="${item.id}" data-article-id="${item.id}" data-section="world"
+                     class="news-item ${isRead ? 'is-read' : ''} ${idx > 0 ? 'pt-7 border-t rule-hairline' : ''} ${idx < worldItems.length - 1 ? 'pb-7' : ''}">
+              <div class="font-monoData text-[11px] tracking-wider uppercase mb-2" style="color: ${item.isLead ? 'var(--accent-crimson)' : 'var(--ink-muted)'};">
+                ${item.tag || 'INTERNATIONAL'}
+              </div>
+              <h3 class="item-headline song-heading ${item.isLead ? 'text-[24px] sm:text-[28px] leading-[1.36]' : 'text-[19px] sm:text-[21px] leading-[1.42]'}" style="color: var(--ink-primary);">
+                ${item.title}${renderBriefInlineLink(item, false)}
+              </h3>
+              <div class="body-collapse">
+                <div>
+                  ${leadMediaHTML ? `<div class="media-slot mt-4 mb-1">${leadMediaHTML}</div>` : ''}
+                  <p class="article-body mt-3">${item.summary}</p>
+                </div>
+              </div>
+              ${renderMetaFooter(item, false)}
+            </article>
+          `;
+        }).join('');
+
+        // 渲染 02 右栏（广州本地代表图槽位）、03（科技代表图槽位）、04（农业代表图槽位）
+        document.getElementById('slot-media-china').innerHTML = buildMediaFigureHTML('china');
+        document.getElementById('slot-media-tech').innerHTML = buildMediaFigureHTML('tech');
+        document.getElementById('slot-media-agri').innerHTML = buildMediaFigureHTML('agri');
+
+        // 渲染 02 右栏：中国与广州本地
+        const chinaItems = issue.articles.filter(a => a.section === 'china');
+        document.getElementById('container-china').innerHTML = chinaItems.map((item, idx) => {
+          const isRead = readSet.has(item.id);
+          return `
+            <article id="${item.id}" data-article-id="${item.id}" data-section="china"
+                     class="news-item ${isRead ? 'is-read' : ''} ${idx === 0 ? 'pb-6' : idx === chinaItems.length - 1 ? 'pt-6' : 'py-6'}">
+              <div class="flex items-baseline gap-2 mb-1.5">
+                <span class="song-heading text-sm" style="color: var(--accent-crimson);">${item.roman || `${idx + 1}.`}</span>
+                <span class="font-monoData text-[11px] tracking-wider" style="color: var(--ink-muted);">${item.tag || 'CHINA'}</span>
+              </div>
+              <h3 class="item-headline song-heading text-[18px] leading-[1.44]" style="color: var(--ink-primary);">
+                ${item.title}${renderBriefInlineLink(item, false)}
+              </h3>
+              <div class="body-collapse">
+                <div>
+                  <p class="article-body mt-2.5">${item.summary}</p>
+                </div>
+              </div>
+              ${renderMetaFooter(item, false)}
+            </article>
+          `;
+        }).join('');
+
+        // 渲染 03 · 科技与商业（宽幅双列 + 等宽 metric 数据锚点）
+        const techItems = issue.articles.filter(a => a.section === 'tech');
+        document.getElementById('container-tech').innerHTML = techItems.map((item, idx) => {
+          const isRead = readSet.has(item.id);
+          const isLeft = idx % 2 === 0;
+          const isLastRow = idx >= techItems.length - (techItems.length % 2 === 0 ? 2 : 1);
+          const cellClass = [
+            isLeft ? 'md:pr-10 md:border-r' : 'md:pl-10',
+            idx >= 2 ? 'pt-7' : (idx === 1 ? 'pt-7 md:pt-0' : ''),
+            !isLastRow ? 'pb-7 border-b' : (isLeft ? 'pb-7 border-b md:border-b-0' : 'pb-7')
+          ].join(' ');
+          return `
+            <article id="${item.id}" data-article-id="${item.id}" data-section="tech"
+                     class="news-item rule-hairline ${isRead ? 'is-read' : ''} ${cellClass}">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block text-[11px] tracking-widest px-2 py-0.5 border rule-hairline" style="color: var(--ink-secondary);">
+                  ${item.tag || '科技商业'}
+                </span>
+                ${item.metric ? `<span class="font-monoData tabular-nums text-[11px] font-medium tracking-wide" style="color: var(--accent-crimson);">${item.metric}</span>` : ''}
+              </div>
+              <h3 class="item-headline song-heading text-[19px] leading-[1.42]" style="color: var(--ink-primary);">
+                ${item.title}${renderBriefInlineLink(item, false)}
+              </h3>
+              <div class="body-collapse">
+                <div>
+                  <p class="article-body mt-2.5">${item.summary}</p>
+                </div>
+              </div>
+              ${renderMetaFooter(item, false)}
+            </article>
+          `;
+        }).join('');
+
+        // 渲染 04 · 农业技术与智慧育种（松柏绿点缀 + 等宽 metric 数据锚点）
+        const agriItems = issue.articles.filter(a => a.section === 'agritech');
+        document.getElementById('container-agritech').innerHTML = agriItems.map((item, idx) => {
+          const isRead = readSet.has(item.id);
+          const isLeft = idx % 2 === 0;
+          const isLastRow = idx >= agriItems.length - (agriItems.length % 2 === 0 ? 2 : 1);
+          const cellClass = [
+            isLeft ? 'md:pr-10 md:border-r' : 'md:pl-10',
+            idx >= 2 ? 'pt-7' : (idx === 1 ? 'pt-7 md:pt-0' : ''),
+            !isLastRow ? 'pb-7 border-b' : (isLeft ? 'pb-7 border-b md:border-b-0' : 'pb-7')
+          ].join(' ');
+          return `
+            <article id="${item.id}" data-article-id="${item.id}" data-section="agritech"
+                     class="news-item rule-hairline ${isRead ? 'is-read' : ''} ${cellClass}">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block text-[11px] tracking-widest px-2 py-0.5 border" style="color: var(--accent-botanical); border-color: var(--accent-botanical);">
+                  ${item.tag || '农业技术'}
+                </span>
+                ${item.metric ? `<span class="font-monoData tabular-nums text-[11px] font-medium tracking-wide" style="color: var(--accent-botanical);">${item.metric}</span>` : ''}
+              </div>
+              <h3 class="item-headline song-heading text-[19px] leading-[1.42]" style="color: var(--ink-primary);">
+                ${item.title}${renderBriefInlineLink(item, true)}
+              </h3>
+              <div class="body-collapse">
+                <div>
+                  <p class="article-body mt-2.5">${item.summary}</p>
+                </div>
+              </div>
+              ${renderMetaFooter(item, true)}
+            </article>
+          `;
+        }).join('');
+
+        // 渲染 05 · 今日前瞻
+        document.getElementById('container-ahead').innerHTML = (issue.ahead || []).map((item, idx) => `
+          <div class="py-5 ${idx === 0 ? 'md:pr-7' : idx === 1 ? 'md:px-7' : 'md:pl-7'}">
+            <div class="font-monoData tabular-nums text-[11px] font-medium tracking-wider" style="color: ${item.isAgri ? 'var(--accent-botanical)' : 'var(--accent-crimson)'};">
+              ${item.time}
+            </div>
+            <h3 class="song-heading text-[17px] mt-1.5" style="color: var(--ink-primary);">${item.title}</h3>
+            <p class="text-[15.5px] leading-[1.82] mt-2" style="color: var(--ink-secondary);">${item.desc}</p>
+          </div>
+        `).join('');
+
+        syncIssueSelector();
+        updateReadCounters();
+      }
+
+      // =========================================================================
+      // 6. 同步期号下拉、主题、字号、视图与已读进度
+      // =========================================================================
+      function syncIssueSelector() {
+        const select = document.getElementById('issue-selector');
+        const ids = Object.keys(archives).sort().reverse();
+        select.innerHTML = ids.map(id => `<option value="${id}" ${id === activeIssueId ? 'selected' : ''}>${id}${id === DEFAULT_ISSUE.id ? '（默认示范期）' : '（已导入归档）'}</option>`).join('');
+      }
+
+      function updateReadCounters() {
+        const issue = archives[activeIssueId] || DEFAULT_ISSUE;
+        const total = issue.articles.length;
+        const count = readSet.size;
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+
+        document.getElementById('sticky-read-counter').textContent = `${count}/${total}`;
+        const footerEl = document.getElementById('footer-read-summary');
+        footerEl.textContent = count === total && total > 0
+          ? `本期 ${total} 篇已全部读完 (100%)`
+          : `本期阅读进度：${count}/${total} (${pct}%)`;
+        footerEl.style.color = count === total && total > 0 ? 'var(--accent-botanical)' : 'var(--ink-muted)';
+      }
+
+      function syncSettingsUI() {
+        const root = document.documentElement;
+        root.setAttribute('data-theme', currentTheme);
+        root.setAttribute('data-font', currentFont);
+        root.setAttribute('data-mode', currentMode);
+        root.setAttribute('data-media', currentMedia);
+
+        document.querySelectorAll('[data-set-theme]').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.setTheme === currentTheme);
+        });
+        document.querySelectorAll('[data-set-mode]').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.setMode === currentMode);
+        });
+        document.querySelectorAll('[data-set-font]').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.setFont === currentFont);
+        });
+        document.querySelectorAll('[data-set-media]').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.setMedia === currentMedia);
+        });
+
+        safeSet(KEYS.theme, currentTheme);
+        safeSet(KEYS.font, currentFont);
+        safeSet(KEYS.mode, currentMode);
+        safeSet(KEYS.showMedia, currentMedia);
+      }
+
+      // =========================================================================
+      // 7. 「导入今日简报」智能解析器（支持纯文本 / Markdown 自动分栏）
+      // =========================================================================
+      function parseImportedBrief(rawText, dateStr) {
+        const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        let currentSection = 'world';
+        const articles = [];
+        const ahead = [];
+        let idCounter = 1;
+
+        for (const line of lines) {
+          // 识别板块标题行（含正文冒号摘要且无 #/【/[ 标题标记的行不误判为板块标题）
+          const hasHeadingMarker = /^(#{1,6}\s*|【|\[)/.test(line);
+          const hasArticleBodyColon = /[：:]\s*\S+/.test(line);
+          const canBeSectionHeading = (hasHeadingMarker || !hasArticleBodyColon) && line.length < 30;
+          if (canBeSectionHeading && /^(#{1,6}|【|\[)?\s*(\d+\s*[·.、]?\s*)?(国际|地缘|全球|WORLD)/i.test(line)) {
+            currentSection = 'world';
+            continue;
+          }
+          if (canBeSectionHeading && /^(#{1,6}|【|\[)?\s*(\d+\s*[·.、]?\s*)?(中国|国内|广州|天河|粤港澳|本地|CHINA)/i.test(line)) {
+            currentSection = 'china';
+            continue;
+          }
+          if (canBeSectionHeading && /^(#{1,6}|【|\[)?\s*(\d+\s*[·.、]?\s*)?(科技|商业|产业|互联网|TECH)/i.test(line)) {
+            currentSection = 'tech';
+            continue;
+          }
+          if (canBeSectionHeading && /^(#{1,6}|【|\[)?\s*(\d+\s*[·.、]?\s*)?(农业|育种|农机|农科|AGRI)/i.test(line)) {
+            currentSection = 'agritech';
+            continue;
+          }
+          if (canBeSectionHeading && /^(#{1,6}|【|\[)?\s*(\d+\s*[·.、]?\s*)?(今日前瞻|前瞻|日程|预告|DAY\s*AHEAD|AHEAD)/i.test(line)) {
+            currentSection = 'ahead';
+            continue;
+          }
+
+          // 过滤分隔线或纯装饰行
+          if (/^[-=*_]{3,}$/.test(line)) continue;
+
+          // 清理列表符号与 Markdown 加粗（保留 09:00 等时间前缀）
+          const cleanLine = line.replace(/^(?:[-*•]+|\d+[.、)])\s*/, '').replace(/\*\*/g, '').trim();
+          if (!cleanLine) continue;
+
+          // 按冒号拆分为标题与摘要
+          const splitMatch = cleanLine.match(/^([^：:]{4,48})[：:]\s*(.+)$/);
+          const title = splitMatch ? splitMatch[1].trim() : cleanLine.slice(0, 36);
+          const summary = splitMatch ? splitMatch[2].trim() : cleanLine;
+
+          if (currentSection === 'ahead') {
+            const timeMatch = cleanLine.match(/^(\d{1,2}:\d{2}(?:\s*CST)?(?:\s*[·-]\s*[^：:]+)?)\s*[：:]\s*(.+)$/i);
+            const aheadTime = timeMatch ? timeMatch[1].trim() : `${dateStr} · CST`;
+            const aheadRest = timeMatch ? timeMatch[2].trim() : cleanLine;
+            const aheadSplit = aheadRest.match(/^([^：:]{2,48})[：:]\s*(.+)$/);
+            ahead.push({
+              time: aheadTime,
+              title: aheadSplit ? aheadSplit[1].trim() : (splitMatch ? title : aheadRest.slice(0, 36)),
+              desc: aheadSplit ? aheadSplit[2].trim() : (splitMatch ? summary : aheadRest),
+              isAgri: /农|育种|水稻|天河/.test(cleanLine)
+            });
+          } else {
+            articles.push({
+              id: `imp-${idCounter++}`,
+              section: currentSection,
+              isLead: currentSection === 'world' && articles.filter(a => a.section === 'world').length === 0,
+              tag: currentSection === 'agritech' ? '农业技术' : currentSection === 'tech' ? '科技商业' : currentSection === 'china' ? '中国与本地' : '国际动态',
+              title,
+              summary,
+              source: '每日简报',
+              url: ''
+            });
+          }
+        }
+
+        if (articles.length === 0) return null;
+
+        // 自动提取前 3 条作为今日导读
+        const briefing = articles.slice(0, 3).map((a, idx) => ({
+          index: `0${idx + 1}`,
+          text: `${a.title}。`,
+          targetId: a.id,
+          isAgri: a.section === 'agritech'
+        }));
+
+        const d = new Date(dateStr + 'T06:00:00+08:00');
+        const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+        const dateLabel = Number.isNaN(d.getTime())
+          ? `06:00 CST · ${dateStr}`
+          : `06:00 CST · 公历 ${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ${weekdays[d.getDay()]}`;
+
+        return {
+          id: dateStr,
+          dateLabel,
+          briefing,
+          articles,
+          ahead: ahead.length > 0 ? ahead.slice(0, 3) : DEFAULT_ISSUE.ahead
+        };
+      }
+
+      // =========================================================================
+      // 8. 交互事件绑定（事件委托，支持动态期号切换）
+      // =========================================================================
+      const popover = document.getElementById('layout-popover');
+      const toggleBtn = document.getElementById('btn-layout-toggle');
+
+      function closePopover() {
+        popover.classList.add('is-hidden');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = popover.classList.toggle('is-hidden');
+        toggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!popover.contains(e.target) && !toggleBtn.contains(e.target)) {
+          closePopover();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closePopover();
+          document.getElementById('import-modal').classList.add('hidden');
+          document.getElementById('import-modal').classList.remove('flex');
+        }
+      });
+
+      // 主题 / 视图 / 字号切换
+      popover.addEventListener('click', (e) => {
+        const themeBtn = e.target.closest('[data-set-theme]');
+        if (themeBtn) {
+          currentTheme = themeBtn.dataset.setTheme;
+          syncSettingsUI();
+          return;
+        }
+        const modeBtn = e.target.closest('[data-set-mode]');
+        if (modeBtn) {
+          currentMode = modeBtn.dataset.setMode;
+          if (currentMode === 'full') {
+            document.querySelectorAll('.news-item.is-expanded').forEach(el => el.classList.remove('is-expanded'));
+          }
+          syncSettingsUI();
+          return;
+        }
+        const fontBtn = e.target.closest('[data-set-font]');
+        if (fontBtn) {
+          currentFont = fontBtn.dataset.setFont;
+          syncSettingsUI();
+          return;
+        }
+        const mediaBtn = e.target.closest('[data-set-media]');
+        if (mediaBtn) {
+          currentMedia = mediaBtn.dataset.setMedia;
+          syncSettingsUI();
+        }
+      });
+
+      // 历史期号下拉切换
+      document.getElementById('issue-selector').addEventListener('change', (e) => {
+        const nextId = e.target.value;
+        if (nextId && archives[nextId]) {
+          activeIssueId = nextId;
+          safeSet(KEYS.activeIssue, activeIssueId);
+          renderIssue();
+          closePopover();
+        }
+      });
+
+      // 重置本期已读（浮层内 & 报尾落款）
+      function handleResetRead() {
+        readSet.clear();
+        saveReadSet();
+        renderIssue();
+        closePopover();
+      }
+      document.getElementById('btn-reset-read').addEventListener('click', handleResetRead);
+      document.getElementById('btn-footer-reset').addEventListener('click', handleResetRead);
+
+      // 正文区事件委托：标为已读 / 速览点击标题展开 / 导读定位
+      document.querySelector('main').addEventListener('click', (e) => {
+        // 1) 导读定位正文
+        const jumpLink = e.target.closest('[data-jump-target]');
+        if (jumpLink) {
+          e.preventDefault();
+          const targetEl = document.getElementById(jumpLink.dataset.jumpTarget);
+          if (!targetEl) return;
+          if (currentMode === 'brief') targetEl.classList.add('is-expanded');
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetEl.classList.remove('is-highlighted');
+          void targetEl.offsetWidth;
+          targetEl.classList.add('is-highlighted');
+          setTimeout(() => targetEl.classList.remove('is-highlighted'), 1200);
+          return;
+        }
+
+        // 2) 标为已读 / 撤销
+        const readBtn = e.target.closest('.read-toggle-btn');
+        if (readBtn) {
+          const article = readBtn.closest('.news-item');
+          if (!article) return;
+          const id = article.dataset.articleId;
+          const isAgri = article.dataset.section === 'agritech';
+          if (readSet.has(id)) {
+            readSet.delete(id);
+            article.classList.remove('is-read');
+            readBtn.textContent = '标为已读';
+            readBtn.style.color = 'var(--ink-muted)';
+          } else {
+            readSet.add(id);
+            article.classList.add('is-read');
+            readBtn.textContent = '已读 · 撤销';
+            readBtn.style.color = isAgri ? 'var(--accent-botanical)' : 'var(--accent-crimson)';
+          }
+          saveReadSet();
+          updateReadCounters();
+          return;
+        }
+
+        // 3) 30秒速览模式下点击标题单独临时展开
+        const headline = e.target.closest('.item-headline');
+        if (headline && currentMode === 'brief' && !e.target.closest('a')) {
+          const article = headline.closest('.news-item');
+          if (article) article.classList.toggle('is-expanded');
+        }
+      });
+
+      // 导入弹窗控制
+      const importModal = document.getElementById('import-modal');
+      const importDateInput = document.getElementById('import-date');
+      const importTextarea = document.getElementById('import-textarea');
+      const importFeedback = document.getElementById('import-feedback');
+
+      document.getElementById('btn-open-import').addEventListener('click', () => {
+        closePopover();
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        importDateInput.value = `${yyyy}-${mm}-${dd}`;
+        importFeedback.textContent = '';
+        importModal.classList.remove('hidden');
+        importModal.classList.add('flex');
+      });
+
+      document.getElementById('btn-close-import').addEventListener('click', () => {
+        importModal.classList.add('hidden');
+        importModal.classList.remove('flex');
+      });
+
+      document.getElementById('btn-restore-default').addEventListener('click', () => {
+        activeIssueId = DEFAULT_ISSUE.id;
+        safeSet(KEYS.activeIssue, activeIssueId);
+        renderIssue();
+        importModal.classList.add('hidden');
+        importModal.classList.remove('flex');
+      });
+
+      document.getElementById('btn-parse-import').addEventListener('click', () => {
+        const raw = importTextarea.value.trim();
+        const dateStr = importDateInput.value || DEFAULT_ISSUE.id;
+        if (!raw) {
+          importFeedback.textContent = '请先粘贴简报文本后再解析';
+          return;
+        }
+        const parsed = parseImportedBrief(raw, dateStr);
+        if (!parsed) {
+          importFeedback.textContent = '未能识别出有效新闻条目，请检查文本格式';
+          return;
+        }
+        archives[parsed.id] = parsed;
+        activeIssueId = parsed.id;
+        safeSet(KEYS.archives, JSON.stringify(archives));
+        safeSet(KEYS.activeIssue, activeIssueId);
+        renderIssue();
+        importTextarea.value = '';
+        importModal.classList.add('hidden');
+        importModal.classList.remove('flex');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // 顶部 2px 实时滚动阅读进度条
+      const progressEl = document.getElementById('reading-progress');
+      function updateScrollProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+        progressEl.style.width = `${pct}%`;
+      }
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      window.addEventListener('resize', updateScrollProgress, { passive: true });
+
+      // 初始化
+      syncSettingsUI();
+      renderIssue();
+      fetchTianheWeather();
+      updateScrollProgress();
+    })();
+  </script>
+</body>
+</html>

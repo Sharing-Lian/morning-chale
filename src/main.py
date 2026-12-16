@@ -16,6 +16,7 @@ from src.fetcher import fetch_all_feeds
 from src.history import load_history, record_sent_digest
 from src.mailer import send_email
 from src.renderer import build_email_subject, render_html, render_plain_text
+from src.web_publisher import DEFAULT_WEB_TEMPLATE_PATH, render_web_editorial
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -47,6 +48,7 @@ def run_pipeline(
     output_dir: Path | None = None,
     history_file: Path | None = None,
     use_history: bool = True,
+    web_output: Path | None = None,
 ) -> tuple[Path, Path]:
     """执行完整简报流水线：配置加载 -> 抓取（或模拟） -> 策展 -> 渲染 -> 保存/发信。"""
     load_dotenv(PROJECT_ROOT / ".env")
@@ -98,6 +100,14 @@ def run_pipeline(
     preview_path.write_text(html_content, encoding="utf-8")
     json_path.write_text(digest.model_dump_json(indent=2), encoding="utf-8")
     logging.info("已生成预览产物：%s 与 %s", preview_path, json_path)
+
+    target_web_path = web_output or (out_dir / "web_preview.html" if dry_run else None)
+    if target_web_path is not None:
+        if DEFAULT_WEB_TEMPLATE_PATH.exists():
+            render_web_editorial(DEFAULT_WEB_TEMPLATE_PATH, target_web_path, digest=digest)
+            logging.info("已生成交互版 Web 页面：%s", target_web_path)
+        else:
+            logging.warning("未找到 Web 模板 %s，跳过 Web 页面生成。", DEFAULT_WEB_TEMPLATE_PATH)
 
     if dry_run:
         logging.info("--dry-run 已启用，跳过真实邮件发送与历史记录写入。")
@@ -155,6 +165,12 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="禁用跨天历史去重",
     )
+    parser.add_argument(
+        "--web-output",
+        type=Path,
+        default=None,
+        help="输出广州天河版 Web 交互页面路径（例如 docs/index.html）",
+    )
     return parser.parse_args()
 
 
@@ -169,6 +185,7 @@ def main() -> int:
         output_dir=args.output_dir,
         history_file=args.history_file,
         use_history=not args.no_history,
+        web_output=args.web_output,
     )
     return 0
 
