@@ -12,27 +12,37 @@ from src.models import FinalDigest
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 _BOLD_PATTERN = re.compile(r"\*\*(.+?)\*\*")
 
+_WORLD_MEDIA = {
+    "url": "https://images.unsplash.com/photo-1514214246283-d427a95c5d2f?auto=format&fit=crop&w=1080&h=540&q=80",
+    "caption": "全球城市与国际会议天际线 · 纪实资料图 / Unsplash",
+    "accent": "#8C2318",
+}
+_CHINA_MEDIA = {
+    "url": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1080&h=540&q=80",
+    "caption": "广州珠江新城与城市天际线 · 纪实资料图 / Unsplash",
+    "accent": "#8C2318",
+}
+_TECH_MEDIA = {
+    "url": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1080&h=540&q=80",
+    "caption": "精密算力芯片与现代数据基础设施 · 纪实资料图 / Unsplash",
+    "accent": "#8C2318",
+}
+_AGRI_MEDIA = {
+    "url": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1080&h=540&q=80",
+    "caption": "现代稻田生态与智慧农作景观 · 纪实资料图 / Unsplash",
+    "accent": "#2D5A3D",
+}
+
 EMAIL_SECTION_MEDIA: dict[str, dict[str, str]] = {
-    "global": {
-        "url": "https://images.unsplash.com/photo-1514214246283-d427a95c5d2f?auto=format&fit=crop&w=1080&h=540&q=80",
-        "caption": "全球城市与国际会议天际线 · 纪实资料图",
-        "accent": "#8C2318",
-    },
-    "ai_tech": {
-        "url": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1080&h=540&q=80",
-        "caption": "精密算力芯片与现代数据基础设施 · 纪实资料图",
-        "accent": "#2D5A3D",
-    },
-    "business": {
-        "url": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1080&h=540&q=80",
-        "caption": "广州珠江新城与现代商业天际线 · 纪实资料图",
-        "accent": "#8C2318",
-    },
-    "horizon": {
-        "url": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1080&h=540&q=80",
-        "caption": "生态田野与自然前沿景观 · 纪实资料图",
-        "accent": "#2D5A3D",
-    },
+    "world": _WORLD_MEDIA,
+    "china": _CHINA_MEDIA,
+    "tech": _TECH_MEDIA,
+    "agritech": _AGRI_MEDIA,
+    # 兼容旧分类 key
+    "global": _WORLD_MEDIA,
+    "ai_tech": {**_TECH_MEDIA, "accent": "#2B5947"},
+    "business": _CHINA_MEDIA,
+    "horizon": _AGRI_MEDIA,
 }
 
 
@@ -71,13 +81,30 @@ def render_html(
 
 def render_plain_text(digest: FinalDigest) -> str:
     """生成纯文本回退版本，提升邮件送达率与无障碍兼容性。"""
+    date_line = f"{digest.issue_date_zh} {digest.weekday_zh}"
+    if digest.lunar_date_zh:
+        date_line += f" · {digest.lunar_date_zh}"
+
     lines: list[str] = [
-        f"{digest.brand_en} · {digest.brand_display}",
-        f"{digest.issue_date_zh} {digest.weekday_zh} | 约 {digest.estimated_read_minutes} 分钟阅读",
+        f"{digest.brand_en} · {digest.brand_display}（广州天河版）",
+        f"中国 · 广州天河 · {digest.weather_text}",
+        f"06:00 CST · {date_line} | 约 {digest.estimated_read_minutes} 分钟阅读",
+        *(
+            [f"浏览器交互版：{digest.web_url}"]
+            if digest.web_url
+            else []
+        ),
         "",
         f"今日脉搏：{digest.daily_pulse}",
-        "=" * 40,
     ]
+
+    if digest.briefing_points:
+        lines.extend(["", "【01 · 今日导读】"])
+        for idx, bp in enumerate(digest.briefing_points, 1):
+            lines.append(f"0{idx}. {bp.text}")
+
+    lines.append("=" * 40)
+
     for section in digest.sections:
         if not section.items:
             continue
@@ -85,10 +112,18 @@ def render_plain_text(digest: FinalDigest) -> str:
         for idx, item in enumerate(section.items, start=1):
             clean_summary = item.summary.replace("**", "")
             sources = " · ".join(f"{s.source_name} ({s.url})" for s in item.sources)
-            lines.append(f"{idx}. {item.title}")
+            meta_parts = [p for p in (item.tag, item.metric) if p]
+            meta_suffix = f" [{' | '.join(meta_parts)}]" if meta_parts else ""
+            lines.append(f"{idx}. {item.title}{meta_suffix}")
             lines.append(f"   {clean_summary}")
             lines.append(f"   来源：{sources}")
             lines.append("")
+
+    if digest.day_ahead:
+        lines.extend(["【05 · 今日前瞻】"])
+        for ahead in digest.day_ahead:
+            lines.append(f"- {ahead.time} | {ahead.title}：{ahead.desc}")
+        lines.append("")
 
     lines.extend(
         [

@@ -1079,7 +1079,8 @@
       function loadArchives() {
         try {
           const parsed = JSON.parse(safeGet(KEYS.archives, 'null'));
-          if (parsed && typeof parsed === 'object' && parsed[DEFAULT_ISSUE.id]) {
+          if (parsed && typeof parsed === 'object') {
+            parsed[DEFAULT_ISSUE.id] = DEFAULT_ISSUE;
             return parsed;
           }
         } catch (e) {}
@@ -1683,6 +1684,7 @@
       });
 
       document.getElementById('btn-restore-default').addEventListener('click', () => {
+        archives[DEFAULT_ISSUE.id] = DEFAULT_ISSUE;
         activeIssueId = DEFAULT_ISSUE.id;
         safeSet(KEYS.activeIssue, activeIssueId);
         renderIssue();

@@ -1,40 +1,44 @@
 publication:
   brand_en: "MORNING CHALE"
   brand_display: "Morning Chale"
-  tagline: "每日五分钟 · 与世界校准坐标"
+  tagline: "每日晨报 · 广州天河定制版 · 06:00 CST"
 
 categories:
-  - key: "global"
-    name: "全球与宏观"
-    accent_color: "#2C4A6E"
-    accent_bg: "#F3F5F7"
+  - key: "world"
+    name: "国际与地缘政治"
+    subtitle_en: "INTERNATIONAL"
+    accent_color: "#8C2318"
+    accent_bg: "#F3EDE3"
     quota: 2
     style: "feature"
-    description: "地缘政治、主要经济体宏观政策、重大国际转折"
+    description: "地缘政治博弈、主要经济体宏观政策、重大国际峰会与外交转折"
 
-  - key: "ai_tech"
-    name: "AI 与前沿科技"
-    accent_color: "#2B5947"
-    accent_bg: "#F2F6F4"
+  - key: "china"
+    name: "中国与广州本地"
+    subtitle_en: "CHINA & GUANGZHOU"
+    accent_color: "#8C2318"
+    accent_bg: "#F3EDE3"
     quota: 3
     style: "feature"
-    description: "基础模型演进、AI 基础设施、半导体与重要科技工程突破"
+    description: "中国宏观经济、粤港澳大湾区与科技城市政策、国内数字基础设施演进"
 
-  - key: "business"
-    name: "商业与产业"
-    accent_color: "#8A5A2B"
-    accent_bg: "#F7F4F0"
-    quota: 2
+  - key: "tech"
+    name: "科技与商业"
+    subtitle_en: "TECHNOLOGY & INDUSTRY"
+    accent_color: "#8C2318"
+    accent_bg: "#F3EDE3"
+    quota: 4
     style: "feature"
-    description: "金融市场趋势、产业供应链格局、关键财报与并购动态"
+    description: "基础模型与算力基建、半导体供应链、企业并购与真实产业变化（严禁纯粹股价涨跌幅播报）"
 
-  - key: "horizon"
-    name: "跨界与新视野"
-    accent_color: "#6B4E5E"
-    accent_bg: "#F6F3F5"
+  - key: "agritech"
+    name: "农业技术与智慧育种"
+    subtitle_en: "SMART FARMING & BREEDING"
+    accent_color: "#2D5A3D"
+    accent_bg: "#EEF3EF"
     quota: 3
-    style: "brief"
-    description: "基础科学发现、数字生活方法论、反直觉跨学科洞见（1~2 句一句话快讯）"
+    style: "feature"
+    description: "分子育种与种业科学、设施农业、作物抗逆研究、粮食安全与智慧农机"
 
 blocked_keywords:
   # 娱乐八卦与明星花边
@@ -87,3 +91,11 @@ blocked_keywords:
   - "刚刚！"
   - "爆！"
   - "泪目"
+  # 纯粹股市大盘收盘与涨跌幅播报（无股市版过滤）
+  - "股价大涨"
+  - "股价暴跌"
+  - "涨停"
+  - "跌停"
+  - "a股收盘"
+  - "道指收"
+  - "纳指收"

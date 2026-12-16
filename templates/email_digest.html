@@ -16,10 +16,10 @@
         border-radius: 0 !important;
       }
       .paper-inner {
-        padding: 22px 18px 28px 18px !important;
+        padding: 20px 18px 28px 18px !important;
       }
       .masthead-title {
-        font-size: 28px !important;
+        font-size: 30px !important;
         letter-spacing: 0.14em !important;
       }
     }
@@ -35,12 +35,12 @@
     <tr>
       <td align="center" class="outer-pad" style="padding:20px 12px 32px 12px;">
 
-        <!-- 600px 天河暖纸报刊单栏容器（直角、零 JS、全内联样式） -->
+        <!-- 600px 广州天河暖纸报刊单栏容器（零 JS、全内联样式、直角无阴影） -->
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="paper-shell" style="width:100%;max-width:600px;margin:0 auto;background-color:#FAF6F0;border:1px solid #DFD8CC;border-radius:0px;border-collapse:collapse;">
           <tr>
-            <td class="paper-inner" style="padding:28px 28px 30px 28px;word-break:break-word;overflow-wrap:anywhere;">
+            <td class="paper-inner" style="padding:26px 26px 30px 26px;word-break:break-word;overflow-wrap:anywhere;">
 
-              <!-- 1. 报刊双横线刊头 -->
+              <!-- 1. 报头双横线 + 广州天河实时天气 + 公历/农历日期 + 交互版直达入口 -->
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
                 <tr>
                   <td style="height:3px;line-height:3px;font-size:1px;background-color:#1C1B19;">&nbsp;</td>
@@ -52,16 +52,32 @@
                   <td style="height:1px;line-height:1px;font-size:1px;background-color:#1C1B19;">&nbsp;</td>
                 </tr>
                 <tr>
-                  <td align="center" style="padding:20px 0 16px 0;">
-                    <div class="masthead-title" style="font-family:'Songti SC','Noto Serif SC','STSong','SimSun',Georgia,serif;font-size:32px;font-weight:700;letter-spacing:0.18em;color:#1C1B19;line-height:1.25;">
+                  <td style="padding:10px 0;border-bottom:1px solid #DFD8CC;font-size:12px;line-height:1.65;color:#5E5A54;">
+                    <div>
+                      <strong style="color:#1C1B19;font-weight:700;">中国 · 广州天河</strong>
+                      <span style="color:#8A847A;"> · </span>
+                      <span>{{ digest.weather_text }}</span>
+                    </div>
+                    <div style="margin-top:2px;font-size:11.5px;color:#5E5A54;">
+                      06:00 CST · 公历 {{ digest.issue_date_zh }} {{ digest.weekday_zh }}{% if digest.lunar_date_zh %} · {{ digest.lunar_date_zh }}{% endif %} · 约 {{ digest.estimated_read_minutes }} 分钟阅读
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding:22px 0 18px 0;">
+                    <div class="masthead-title" style="font-family:'Songti SC','Noto Serif SC','STSong','SimSun',Georgia,serif;font-size:34px;font-weight:700;letter-spacing:0.18em;color:#1C1B19;line-height:1.2;">
                       每日晨报
                     </div>
-                    <div style="margin-top:6px;font-family:Georgia,'Times New Roman',serif;font-size:11px;font-weight:600;letter-spacing:0.22em;color:#8A847A;line-height:1.4;">
-                      {{ digest.brand_en }}
+                    <div style="margin-top:8px;font-family:Georgia,'Times New Roman',serif;font-size:11px;font-weight:600;letter-spacing:0.22em;color:#8A847A;line-height:1.4;">
+                      {{ digest.brand_en }} · TIANHE, GUANGZHOU
                     </div>
-                    <div style="margin-top:8px;font-size:12px;line-height:1.5;color:#5E5A54;letter-spacing:0.03em;">
-                      {{ digest.issue_date_zh }} · {{ digest.weekday_zh }} · 约 {{ digest.estimated_read_minutes }} 分钟阅读
+                    {% if digest.web_url %}
+                    <div style="margin-top:12px;">
+                      <a href="{{ digest.web_url }}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:6px 14px;border:1px solid #1C1B19;background-color:#F3EDE3;font-size:12px;font-weight:600;color:#1C1B19;text-decoration:none;letter-spacing:0.04em;">
+                        在浏览器打开完整交互版（暗夜模式 · 30秒速览 · 已读折叠）
+                      </a>
                     </div>
+                    {% endif %}
                   </td>
                 </tr>
                 <tr>
@@ -75,25 +91,43 @@
                 </tr>
               </table>
 
-              <!-- 2. 暖纸版今日脉搏导读盒 -->
+              <!-- 2. 01 · 今日导读（3 条编号要点 + 核心脉搏） -->
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:22px;background-color:#F3EDE3;border:1px solid #DFD8CC;border-collapse:collapse;">
                 <tr>
-                  <td style="border-left:3px solid #8C2318;padding:14px 16px 14px 15px;">
-                    <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#8C2318;line-height:1.4;margin-bottom:6px;">
-                      今日脉搏
+                  <td style="border-left:3px solid #8C2318;padding:15px 16px 15px 15px;">
+                    <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#8C2318;line-height:1.4;margin-bottom:8px;">
+                      01 · 今日导读
                     </div>
-                    <div style="font-size:15px;line-height:1.78;color:#1C1B19;font-weight:400;">
+                    <div style="font-size:14.5px;line-height:1.75;color:#1C1B19;margin-bottom:{% if digest.briefing_points %}10px{% else %}0{% endif %};">
                       {{ digest.daily_pulse }}
                     </div>
+                    {% if digest.briefing_points %}
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-top:1px solid #DFD8CC;border-collapse:collapse;">
+                      {% for bp in digest.briefing_points %}
+                      <tr>
+                        <td style="width:26px;vertical-align:top;padding-top:9px;font-family:Georgia,serif;font-size:13px;font-weight:700;color:{% if bp.section_key == 'agritech' %}#2D5A3D{% else %}#8C2318{% endif %};line-height:1.65;">
+                          0{{ loop.index }}
+                        </td>
+                        <td style="vertical-align:top;padding-top:9px;font-size:14px;line-height:1.7;color:#1C1B19;">
+                          {{ bp.text }}
+                        </td>
+                      </tr>
+                      {% endfor %}
+                    </table>
+                    {% endif %}
                   </td>
                 </tr>
               </table>
 
-              <!-- 3. 分类新闻与纪实配图区 -->
+              <!-- 3. 分类新闻与 4 板块纪实配图 -->
+              {% set roman_nums = ['I.', 'II.', 'III.', 'IV.', 'V.'] %}
               {% for section in digest.sections %}
                 {% if section.items %}
                 {% set media = section_media.get(section.key) if section_media else None %}
-                {% set sec_color = media.accent if media else section.accent_color %}
+                {% set sec_color = '#2D5A3D' if section.key == 'agritech' else (media.accent if media else section.accent_color) %}
+                {% set is_china = section.key == 'china' %}
+
+                <!-- 分类分隔头 -->
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:28px;border-collapse:collapse;">
                   <tr>
                     <td style="border-top:1.5px solid #1C1B19;padding-top:14px;padding-bottom:10px;">
@@ -101,7 +135,7 @@
                         <tr>
                           <td style="width:3px;height:14px;line-height:14px;font-size:1px;background-color:{{ sec_color }};vertical-align:middle;">&nbsp;</td>
                           <td style="width:8px;font-size:1px;">&nbsp;</td>
-                          <td style="font-family:'Songti SC','Noto Serif SC','STSong','SimSun',Georgia,serif;font-size:15px;font-weight:700;letter-spacing:0.06em;color:{{ sec_color }};line-height:1.35;vertical-align:middle;">
+                          <td style="font-family:'Songti SC','Noto Serif SC','STSong','SimSun',Georgia,serif;font-size:15.5px;font-weight:700;letter-spacing:0.06em;color:{{ sec_color }};line-height:1.35;vertical-align:middle;">
                             {{ section.name }}
                           </td>
                         </tr>
@@ -110,8 +144,55 @@
                   </tr>
                 </table>
 
+                {% if is_china %}
+                <!-- 02 右栏同款暖底专栏框：中国与广州本地 -->
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#F3EDE3;border:1px solid #DFD8CC;border-collapse:collapse;">
+                  <tr>
+                    <td style="padding:16px 16px 8px 16px;">
+                      {% if media %}
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-bottom:10px;background-color:#FAF6F0;border:1px solid #DFD8CC;border-collapse:collapse;">
+                        <tr>
+                          <td style="padding:5px;">
+                            <img src="{{ media.url }}" alt="{{ media.caption }}" width="500" style="width:100%;max-width:500px;height:auto;display:block;border:0;outline:none;text-decoration:none;" />
+                            <div style="padding:6px 2px 2px 2px;font-size:11px;line-height:1.5;color:#8A847A;">
+                              {{ media.caption }}
+                            </div>
+                          </td>
+                        </tr>
+                      </table>
+                      {% endif %}
+
+                      {% for item in section.items %}
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+                        <tr>
+                          <td style="{% if not loop.last %}border-bottom:1px solid #DFD8CC;{% endif %}padding:14px 0;">
+                            <div style="font-size:11.5px;line-height:1.4;color:#8A847A;margin-bottom:5px;letter-spacing:0.04em;">
+                              <strong style="font-family:Georgia,serif;font-size:13px;color:#8C2318;margin-right:6px;">{{ roman_nums[loop.index0] if loop.index0 < 5 else loop.index }}</strong>
+                              <span>{{ item.tag or '中国与本地' }}</span>
+                              {% if item.metric %}
+                              <span style="color:#8C2318;font-weight:700;margin-left:8px;">· {{ item.metric }}</span>
+                              {% endif %}
+                            </div>
+                            <div style="font-family:'Songti SC','Noto Serif SC','STSong','SimSun',Georgia,serif;font-size:17.5px;line-height:1.42;font-weight:700;color:#1C1B19;margin:0 0 8px 0;">
+                              {{ item.title }}
+                            </div>
+                            <div style="font-size:14.5px;line-height:1.8;color:#3D3A36;margin:0 0 10px 0;">
+                              {{ item.summary | emphasis }}
+                            </div>
+                            <div style="font-size:12px;line-height:1.6;color:#8A847A;">
+                              信源：{% for src in item.sources %}<a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" style="color:#5E5A54;text-decoration:none;border-bottom:1px solid #DFD8CC;">{{ src.source_name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+                            </div>
+                          </td>
+                        </tr>
+                      </table>
+                      {% endfor %}
+                    </td>
+                  </tr>
+                </table>
+
+                {% else %}
                 {% if media %}
-                <!-- 板块纪实摄影图框（600px 单栏适配，含 alt 回退文案） -->
+                <!-- 板块纪实摄影图框（适配 600px 单栏，含 alt 兜底说明） -->
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:2px;margin-bottom:8px;background-color:#F3EDE3;border:1px solid #DFD8CC;border-collapse:collapse;">
                   <tr>
                     <td style="padding:6px;">
@@ -124,57 +205,60 @@
                 </table>
                 {% endif %}
 
-                <!-- 分类条目列表 -->
                 {% for item in section.items %}
+                {% set is_world_lead = (section.key == 'world' and loop.first) %}
+                {% set item_accent = '#2D5A3D' if section.key == 'agritech' else '#8C2318' %}
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
                   <tr>
-                    <td style="{% if not loop.last %}border-bottom:1px solid #DFD8CC;{% endif %}{% if section.style == 'brief' %}padding:14px 0;{% else %}padding:18px 0;{% endif %}">
-                      {% if section.style == 'brief' %}
-                      <div style="font-family:'Songti SC','Noto Serif SC','STSong','SimSun',Georgia,serif;font-size:16px;line-height:1.45;font-weight:700;color:#1C1B19;margin:0 0 7px 0;">
-                        {{ item.title }}
-                      </div>
-                      <div style="font-size:14.5px;line-height:1.76;color:#3D3A36;margin:0 0 9px 0;">
-                        {{ item.summary | emphasis }}
-                      </div>
-                      <div style="font-size:12px;line-height:1.6;color:#8A847A;">
-                        信源：{% for src in item.sources %}<a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" style="color:#5E5A54;text-decoration:none;border-bottom:1px solid #DFD8CC;">{{ src.source_name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
-                      </div>
-                      {% else %}
-                      <div style="font-family:'Songti SC','Noto Serif SC','STSong','SimSun',Georgia,serif;font-size:18px;line-height:1.42;font-weight:700;color:#1C1B19;margin:0 0 9px 0;">
-                        {{ item.title }}
-                      </div>
-                      <div style="font-size:15px;line-height:1.8;color:#3D3A36;margin:0 0 11px 0;">
-                        {{ item.summary | emphasis }}
-                      </div>
-                      <div style="font-size:12px;line-height:1.6;color:#8A847A;">
-                        信源：{% for src in item.sources %}<a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" style="color:#5E5A54;text-decoration:none;border-bottom:1px solid #DFD8CC;">{{ src.source_name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
-                      </div>
+                    <td style="{% if not loop.last %}border-bottom:1px solid #DFD8CC;{% endif %}padding:17px 0;">
+                      {% if item.tag or item.metric %}
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-bottom:8px;border-collapse:collapse;">
+                        <tr>
+                          <td align="left" style="vertical-align:middle;">
+                            {% if item.tag %}
+                            <span style="display:inline-block;padding:2px 7px;border:1px solid {% if section.key == 'agritech' %}#2D5A3D{% else %}#DFD8CC{% endif %};font-size:11px;line-height:1.3;letter-spacing:0.06em;color:{% if section.key == 'agritech' %}#2D5A3D{% elif is_world_lead %}#8C2318{% else %}#5E5A54{% endif %};">
+                              {{ item.tag }}
+                            </span>
+                            {% endif %}
+                          </td>
+                          {% if item.metric %}
+                          <td align="right" style="vertical-align:middle;font-size:11.5px;font-weight:700;letter-spacing:0.04em;color:{{ item_accent }};white-space:nowrap;">
+                            {{ item.metric }}
+                          </td>
+                          {% endif %}
+                        </tr>
+                      </table>
                       {% endif %}
+
+                      <div style="font-family:'Songti SC','Noto Serif SC','STSong','SimSun',Georgia,serif;font-size:{% if is_world_lead %}21px{% else %}18px{% endif %};line-height:1.4;font-weight:700;color:#1C1B19;margin:0 0 9px 0;">
+                        {{ item.title }}
+                      </div>
+                      <div style="font-size:15px;line-height:1.82;color:#3D3A36;margin:0 0 11px 0;">
+                        {{ item.summary | emphasis }}
+                      </div>
+                      <div style="font-size:12px;line-height:1.6;color:#8A847A;">
+                        信源：{% for src in item.sources %}<a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" style="color:#5E5A54;text-decoration:none;border-bottom:1px solid #DFD8CC;">{{ src.source_name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+                      </div>
                     </td>
                   </tr>
                 </table>
                 {% endfor %}
                 {% endif %}
+
+                {% endif %}
               {% endfor %}
 
-              <!-- 4. 静谧的结尾数据切片 -->
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:26px;border-collapse:collapse;">
+              <!-- 4. 05 · 今日前瞻（CST 时间轴） -->
+              {% if digest.day_ahead %}
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:28px;border-collapse:collapse;">
                 <tr>
-                  <td style="border-top:1px solid #DFD8CC;padding-top:18px;">
-                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+                  <td style="border-top:1.5px solid #1C1B19;padding-top:14px;padding-bottom:8px;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
                       <tr>
-                        <td style="border-left:2px solid #DFD8CC;padding:2px 0 2px 14px;">
-                          <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:#8A847A;line-height:1.4;margin-bottom:5px;">
-                            {{ digest.closing_slice.label }}
-                          </div>
-                          <div style="font-size:14px;line-height:1.78;color:#3D3A36;">
-                            {{ digest.closing_slice.text }}
-                          </div>
-                          {% if digest.closing_slice.attribution %}
-                          <div style="margin-top:6px;font-size:12px;line-height:1.5;color:#8A847A;">
-                            —— {{ digest.closing_slice.attribution }}
-                          </div>
-                          {% endif %}
+                        <td style="width:3px;height:14px;line-height:14px;font-size:1px;background-color:#8C2318;vertical-align:middle;">&nbsp;</td>
+                        <td style="width:8px;font-size:1px;">&nbsp;</td>
+                        <td style="font-family:'Songti SC','Noto Serif SC','STSong','SimSun',Georgia,serif;font-size:15.5px;font-weight:700;letter-spacing:0.06em;color:#8C2318;line-height:1.35;vertical-align:middle;">
+                          05 · 今日前瞻
                         </td>
                       </tr>
                     </table>
@@ -182,11 +266,49 @@
                 </tr>
               </table>
 
-              <!-- 5. 极简刊尾与抓取统计 -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-top:1px solid #DFD8CC;border-bottom:1px solid #DFD8CC;border-collapse:collapse;">
+                {% for ahead in digest.day_ahead %}
+                <tr>
+                  <td style="{% if not loop.last %}border-bottom:1px solid #DFD8CC;{% endif %}padding:13px 0;">
+                    <div style="font-size:11.5px;font-weight:700;letter-spacing:0.05em;color:{% if ahead.is_agri %}#2D5A3D{% else %}#8C2318{% endif %};line-height:1.4;">
+                      {{ ahead.time }}
+                    </div>
+                    <div style="font-family:'Songti SC','Noto Serif SC','STSong','SimSun',Georgia,serif;font-size:16px;font-weight:700;color:#1C1B19;line-height:1.45;margin-top:4px;">
+                      {{ ahead.title }}
+                    </div>
+                    <div style="font-size:14px;line-height:1.75;color:#5E5A54;margin-top:4px;">
+                      {{ ahead.desc }}
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </table>
+              {% endif %}
+
+              <!-- 5. 静谧的结尾数据切片 -->
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:24px;border-collapse:collapse;">
                 <tr>
-                  <td style="border-top:1px solid #DFD8CC;padding-top:16px;font-size:12px;line-height:1.7;color:#8A847A;text-align:center;">
-                    <div style="color:#5E5A54;font-weight:600;">
+                  <td style="border-left:2px solid #DFD8CC;padding:2px 0 2px 14px;">
+                    <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:#8A847A;line-height:1.4;margin-bottom:5px;">
+                      {{ digest.closing_slice.label }}
+                    </div>
+                    <div style="font-size:14px;line-height:1.78;color:#3D3A36;">
+                      {{ digest.closing_slice.text }}
+                    </div>
+                    {% if digest.closing_slice.attribution %}
+                    <div style="margin-top:6px;font-size:12px;line-height:1.5;color:#8A847A;">
+                      —— {{ digest.closing_slice.attribution }}
+                    </div>
+                    {% endif %}
+                  </td>
+                </tr>
+              </table>
+
+              <!-- 6. 极简刊尾与抓取统计 -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:24px;border-collapse:collapse;">
+                <tr>
+                  <td style="border-top:1px solid #1C1B19;padding-top:16px;font-size:12px;line-height:1.75;color:#8A847A;text-align:center;">
+                    <div style="color:#1C1B19;font-weight:700;">
                       {{ digest.brand_display }} · {{ digest.tagline }}
                     </div>
                     <div style="margin-top:3px;">
@@ -195,6 +317,13 @@
                         （跳过 {{ digest.failed_feed_names | length }} 个暂不可达源）
                       {% endif %}
                     </div>
+                    {% if digest.web_url %}
+                    <div style="margin-top:6px;">
+                      <a href="{{ digest.web_url }}" target="_blank" rel="noopener noreferrer" style="color:#8C2318;text-decoration:none;border-bottom:1px solid #DFD8CC;">
+                        前往网页完整版切换暗夜主题 / 30秒速览
+                      </a>
+                    </div>
+                    {% endif %}
                   </td>
                 </tr>
               </table>

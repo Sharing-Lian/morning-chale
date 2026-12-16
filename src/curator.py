@@ -12,7 +12,9 @@ from google.genai import errors as genai_errors
 from google.genai import types
 
 from src.models import (
+    BriefingPointLLM,
     CuratedDigestLLM,
+    DayAheadItemLLM,
     DigestItem,
     DigestSection,
     FetchReport,
@@ -21,10 +23,16 @@ from src.models import (
     SourceLink,
     TaxonomyConfig,
 )
+from src.weather_lunar import (
+    DEFAULT_TIANHE_WEATHER,
+    fetch_tianhe_weather,
+    format_lunar_date_zh,
+)
 
 logger = logging.getLogger(__name__)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_WEB_URL = "https://sharing-lian.github.io/morning-chale/"
 _WEEKDAYS_ZH = ("星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日")
 
 
@@ -119,6 +127,8 @@ def resolve_and_validate_digest(
                 resolved_items.append(
                     DigestItem(
                         title=clean_title,
+                        tag=item.tag.strip(),
+                        metric=item.metric.strip(),
                         summary=item.summary.strip(),
                         sources=valid_sources,
                     )
@@ -137,7 +147,46 @@ def resolve_and_validate_digest(
         )
 
     issue_date_zh, weekday_zh = format_issue_date_zh(issue_dt)
+    lunar_date_zh = format_lunar_date_zh(issue_dt)
+    weather_text = DEFAULT_TIANHE_WEATHER if is_mock else fetch_tianhe_weather()
+    web_url = (os.getenv("WEB_DIGEST_URL") or DEFAULT_WEB_URL).strip()
     failed_names = [r.name for r in fetch_report.feed_results if not r.ok]
+
+    # 若模型未返回导读或前瞻，按正文板块自动兜底补齐 3 条，保证 6 模块稳定完整
+    briefing_points = list(llm_output.briefing_points[:3])
+    if not briefing_points:
+        fallback_order = ("world", "tech", "agritech")
+        sec_lookup = {sec.key: sec for sec in resolved_sections}
+        for sec_key in fallback_order:
+            sec = sec_lookup.get(sec_key)
+            if sec and sec.items:
+                briefing_points.append(
+                    BriefingPointLLM(text=sec.items[0].title, section_key=sec_key)  # type: ignore[arg-type]
+                )
+
+    day_ahead = list(llm_output.day_ahead[:3])
+    if not day_ahead:
+        date_short = issue_dt.strftime("%Y-%m-%d")
+        day_ahead = [
+            DayAheadItemLLM(
+                time="09:30 CST · 广州天河",
+                title="粤港澳大湾区科创与智慧农科动态跟进",
+                desc="关注华南地区智慧育种田间转化与数字基础设施落地进展。",
+                is_agri=True,
+            ),
+            DayAheadItemLLM(
+                time="15:00 CST · 亚欧窗口",
+                title="跨国经贸协调与科技供应链规则观察",
+                desc="跟踪欧洲与亚太主要经济体监管声明及产业合作动向。",
+                is_agri=False,
+            ),
+            DayAheadItemLLM(
+                time=f"{date_short} · {llm_output.closing_slice.label}",
+                title=llm_output.closing_slice.label,
+                desc=llm_output.closing_slice.text,
+                is_agri=False,
+            ),
+        ]
 
     return FinalDigest(
         brand_en=taxonomy.publication.brand_en,
@@ -145,10 +194,15 @@ def resolve_and_validate_digest(
         tagline=taxonomy.publication.tagline,
         issue_date_zh=issue_date_zh,
         weekday_zh=weekday_zh,
+        lunar_date_zh=lunar_date_zh,
+        weather_text=weather_text,
+        web_url=web_url,
         generated_at_iso=issue_dt.isoformat(),
         estimated_read_minutes=max(3, min(8, llm_output.estimated_read_minutes)),
         daily_pulse=llm_output.daily_pulse.strip(),
+        briefing_points=briefing_points,
         sections=resolved_sections,
+        day_ahead=day_ahead,
         closing_slice=llm_output.closing_slice,
         total_feeds=fetch_report.total_feeds,
         succeeded_feeds=fetch_report.succeeded_feeds,

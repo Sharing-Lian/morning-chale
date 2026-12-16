@@ -648,178 +648,176 @@
      * =========================================================================
      */
     const DEFAULT_ISSUE = {
-      id: '2026-12-16',
-      dateLabel: '06:00 CST · 公历 2026年12月16日 星期三 · 农历冬月初八',
-      briefing: [
-        {
-          index: '01',
-          text: 'G20 迈阿密峰会闭幕并发布《多拉尔宣言》，中美首脑会晤聚焦经贸与能源创新，俄乌达成 9 天假日停火。',
-          targetId: 'news-1',
-          isAgri: false
-        },
-        {
-          index: '02',
-          text: '全球 AI 算力基础设施需求持续高涨，甲骨文与 Cloudflare 斩获长期大单，特斯拉智驾加速多区域落地。',
-          targetId: 'news-7',
-          isAgri: false
-        },
-        {
-          index: '03',
-          text: '岭南优质丝苗米分子设计育种亩产提升 12%，大湾区设施农业精准滴灌与低空多光谱巡田普及提速。',
-          targetId: 'news-10',
-          isAgri: true
-        }
+      "id": "2026-12-16",
+      "dateLabel": "06:00 CST · 公历 2026年12月16日 星期三 · 农历冬月初八",
+      "briefing": [
+            {
+                  "index": "01",
+                  "text": "中美元首举行会晤探讨芯片出口与台海局势，香港拟立法强加数据泄露通报时限。",
+                  "targetId": "news-3",
+                  "isAgri": false
+            },
+            {
+                  "index": "02",
+                  "text": "DeepSeek 推出新模型刷新编程榜单，研究显示医疗 AI 在真实 CT 诊断中仍存短板。",
+                  "targetId": "news-6",
+                  "isAgri": false
+            },
+            {
+                  "index": "03",
+                  "text": "小麦单性生殖育种取得基因表达突破，中国系统性探索饮食与农业净零排放路径。",
+                  "targetId": "news-10",
+                  "isAgri": true
+            }
       ],
-      articles: [
-        // ---------- 02 左栏：国际与地缘政治（2 篇） ----------
-        {
-          id: 'news-1',
-          section: 'world',
-          isLead: true,
-          tag: 'HEADLINE · G20 迈阿密峰会',
-          title: 'G20 迈阿密峰会闭幕，中美首脑会晤聚焦经贸',
-          summary: '第 21 届 G20 领导人峰会于当地时间 15 日在美国迈阿密闭幕，白宫发布聚焦经济增长、能源转型与科技创新的《多拉尔宣言》。峰会期间，中美两国元首举行晚宴会晤，外界普遍预期双方将延长原定明年 1 月到期的贸易休战协议；美方同时与印度、越南签署双边经贸协作协议。',
-          source: '路透社',
-          url: ''
-        },
-        {
-          id: 'news-2',
-          section: 'world',
-          isLead: false,
-          tag: '地缘动态 · 9 天停火',
-          title: '俄乌延长假日停火至 9 天并推进大规模换俘',
-          summary: '俄乌双方同意将假日停火期延长至 9 天，覆盖圣诞节、新年及东正教圣诞节，范围涵盖前线交火及远程打击。美国特使于今日（16 日）前往白俄罗斯监督新一轮换俘，今明两天预计各交换 1,002 名被扣押人员，节前还将追加 1,400 人。',
-          source: '新华社',
-          url: ''
-        },
-
-        // ---------- 02 右栏：中国与粤港澳/广州本地（3 篇） ----------
-        {
-          id: 'news-3',
-          section: 'china',
-          roman: 'I.',
-          tag: '广州天河 · 科创产业',
-          title: '大湾区跨境算力与科创协同加速，广州天河智慧城落地多项数字底座项目',
-          summary: '粤港澳大湾区围绕科研数据合规流动与算力节点互联推出新一轮协同清单，广州天河智慧城集中落地多项智算中心与行业大模型公共服务平台，进一步强化华南科创策源功能。',
-          source: '南方日报',
-          url: ''
-        },
-        {
-          id: 'news-4',
-          section: 'china',
-          roman: 'II.',
-          tag: '天河本地 · 智慧农业与城市更新',
-          title: '天河推进都市智慧农业示范园与老旧片区微改造协同落地',
-          summary: '广州天河区发布岁末城市更新与都市现代农业融合推进方案，在东部生态廊道布局智慧温室与产销冷链节点，同步完善社区便民商业与慢行步道网络。',
-          source: '广州日报',
-          url: ''
-        },
-        {
-          id: 'news-5',
-          section: 'china',
-          roman: 'III.',
-          tag: '宏观观察 · 通胀与内需',
-          title: '岁末国内物价与内需结构观察：绿色消费与县域商业保持温和回暖',
-          summary: '受冬季生鲜保供顺畅与工业品供给充裕支撑，国内居民消费价格整体平稳；多地持续深化以旧换新与县域冷链物流建设，服务消费与绿色制造成为年末内需韧性的核心支点。',
-          source: '人民网',
-          url: ''
-        },
-
-        // ---------- 03 科技与商业（4 篇，完全不含股价涨跌幅） ----------
-        {
-          id: 'news-6',
-          section: 'tech',
-          tag: 'AI 芯片',
-          metric: '合规供应重审',
-          title: '英伟达应对出口管制不确定性，重新评估面向中国市场的合规芯片策略',
-          summary: '在出口管制政策变动与行业架构竞争加剧的背景下，英伟达正重新审视面向中国市场的合规芯片供应安排，下游云厂商与大模型团队同步加快异构算力生态适配。',
-          source: '科技日报',
-          url: ''
-        },
-        {
-          id: 'news-7',
-          section: 'tech',
-          tag: '云基建',
-          metric: '算力基建 +146%',
-          title: '甲骨文云基建高速扩容，Cloudflare 斩获 86 亿美元七年期 AI 网络大单',
-          summary: '全球企业级大模型训练与边缘推理需求持续攀升，甲骨文云基础设施收入同比大幅增长；Cloudflare 宣布与美国头部 AI 企业达成七年期、逾 86 亿美元的边缘算力与安全网络合作。',
-          source: '财新网',
-          url: ''
-        },
-        {
-          id: 'news-8',
-          section: 'tech',
-          tag: '智能驾驶',
-          metric: '欧盟获批落地',
-          title: '特斯拉辅助驾驶技术获欧盟监管批准，并筹划在华推出 FSD 月度订阅',
-          summary: '欧盟监管机构批准特斯拉新一代辅助驾驶功能分阶段落地；与此同时，特斯拉正筹划在中国市场推出 FSD 月度订阅制服务，以更低门槛推进高阶智驾本土路况验证与普及。',
-          source: '澎湃新闻',
-          url: ''
-        },
-        {
-          id: 'news-9',
-          section: 'tech',
-          tag: '生物医药',
-          metric: '2027 研发指引',
-          title: '辉瑞更新 2027 年研发管线与业绩展望，聚焦肿瘤与代谢创新药布局',
-          summary: '辉瑞发布 2027 年中长期研发与经营展望，明确将资源向下一代肿瘤免疫疗法、ADC 偶联药物及代谢疾病管线倾斜，同时推进全球生产网络精简与临床试验提效。',
-          source: '第一财经',
-          url: ''
-        },
-
-        // ---------- 04 农业技术与智慧育种（3 篇，松柏绿点缀） ----------
-        {
-          id: 'news-10',
-          section: 'agritech',
-          tag: '分子育种',
-          metric: '亩产 +12%',
-          title: '岭南优质丝苗米分子设计育种取得突破，抗倒伏与耐湿热性状同步增强',
-          summary: '华南农科团队依托全基因组选择与分子设计育种技术，培育出适配岭南双季稻作制度的新一代丝苗米品系，多点田间实测亩产提升 12%，米质保持细长油润与清香风味。',
-          source: '农业农村部信息中心',
-          url: ''
-        },
-        {
-          id: 'news-11',
-          section: 'agritech',
-          tag: '设施农业',
-          metric: '节水 18%',
-          title: '大湾区设施农业精准滴灌与智能水肥一体化系统实现规模化推广',
-          summary: '粤港澳大湾区多家现代设施园艺基地部署土壤墒情传感网与智能滴灌决策系统，按作物生育期动态调配水肥，实测综合节水达 18%，显著减少农田面源流失。',
-          source: '农民日报',
-          url: ''
-        },
-        {
-          id: 'news-12',
-          section: 'agritech',
-          tag: '低空农机',
-          metric: '识别率 96%',
-          title: '低空农用无人机多光谱病虫害监测在粤东粤北连片稻区落地应用',
-          summary: '搭载多光谱相机与轻量化边缘视觉模型的农用无人机投入冬季与早春田间巡检，可在病害潜伏期精准定位田块异常，病虫害早期识别率达 96%，助力精准减药作业。',
-          source: '中国农业信息网',
-          url: ''
-        }
+      "articles": [
+            {
+                  "id": "news-1",
+                  "section": "world",
+                  "tag": "地缘动态",
+                  "title": "美特使现场见证俄乌史上最大规模交换战俘",
+                  "summary": "美国总统特使史蒂夫·维特考夫与贾里德·库什纳抵达白俄罗斯，现场监督俄乌两国展开开战以来规模最大的战俘交换。美方特使参与调解旨在展示外交突破成果。与此同时，乌克兰总统泽连斯基前往巴黎与法国总统马克龙会晤，欧洲地缘局势仍面临多方复杂博弈。",
+                  "source": "The Guardian World · NYT World · BBC News World",
+                  "url": "https://www.theguardian.com/us-news/live/2026/dec/16/g20-trump-putin-zelenskyy-ai-china-republicans-democrats-congress-politics-latest-news-updates",
+                  "isLead": true,
+                  "metric": "规模历史新高"
+            },
+            {
+                  "id": "news-2",
+                  "section": "world",
+                  "tag": "数字监管",
+                  "title": "意大利立法禁止 13 岁以下未成年人使用社交媒体",
+                  "summary": "意大利正式出台新规，全面禁止 13 岁以下儿童及青少年注册和使用各类社交媒体平台。欧洲多国正密集掀起未成年人网络保护立法潮。尽管监管机构寄希望于年龄核验机制，但具体执行成效与技术防绕过能力仍有待后续观察。",
+                  "source": "NYT World",
+                  "url": "https://www.nytimes.com/2026/12/16/world/europe/social-media-bans-italy.html",
+                  "isLead": false,
+                  "metric": "门槛 13 岁"
+            },
+            {
+                  "id": "news-3",
+                  "section": "china",
+                  "tag": "大国外交",
+                  "title": "中美元首 G20 期间举行会晤 承诺推进芯片领域合作",
+                  "summary": "中美两国元首在迈阿密 G20 峰会期间举行了长达两小时半的私人晚宴。美方表达了扩大对华芯片出口的意愿并重申台湾政策未变。双方同意在半导体产业保持沟通，以在人工智能时代实现互利共赢与风险管控。",
+                  "source": "SCMP China",
+                  "url": "https://www.scmp.com/plus/news/china/diplomacy/article/3378323/xi-trump-agree-chip-cooperation-ai-risks-hang-over-g20-summit",
+                  "roman": "I.",
+                  "metric": "会晤 2.5 小时"
+            },
+            {
+                  "id": "news-4",
+                  "section": "china",
+                  "tag": "网络安全",
+                  "title": "香港拟强制企业 48 小时内通报数据泄露 最高可罚 800 万港元",
+                  "summary": "针对近期频繁发生的网络攻击事件，香港特区政府提出《个人资料（私隐）条例》修例建议。机构必须在发现数据泄露后 48 小时内通报。违规企业将面临最高 800 万港元或全球营业额 10% 的高额罚款。",
+                  "source": "SCMP GBA & HK",
+                  "url": "https://www.scmp.com/news/hong-kong/law-and-crime/article/3378262/hong-kong-proposes-48-hour-data-breach-notification-rule-fines-hk8m",
+                  "roman": "II.",
+                  "metric": "通报窗口 48h"
+            },
+            {
+                  "id": "news-5",
+                  "section": "china",
+                  "tag": "大湾区产业",
+                  "title": "新鸿基地产财团获批启德高架智慧轻轨造价 33 亿港元",
+                  "summary": "由新鸿基地产领衔的财团成功中标香港启德高架智慧绿色集体运输系统项目。财团将全资建造并运营该条连接邮轮码头与港铁站的轻轨。特区政府将赋予项目周边土地开发权，以保障线路的长期财务可持续性。",
+                  "source": "SCMP GBA & HK",
+                  "url": "https://www.scmp.com/news/hong-kong/transport/article/3378328/sun-hung-kai-led-consortium-wins-bid-hk33-billion-kai-tak-monorail",
+                  "roman": "III.",
+                  "metric": "投资 33 亿港元"
+            },
+            {
+                  "id": "news-6",
+                  "section": "tech",
+                  "tag": "AI 模型",
+                  "title": "DeepSeek Flash 迎来更新 编程能力榜单大幅提升",
+                  "summary": "DeepSeek 发布的最新轻量化模型 DeepSeek Flash 在 Artificial Analysis 编程 Agent 指标中大放异彩。该模型在主流代码生成基准测试中单次提升 12 分。这标志着端侧与高性价比推理模型在复杂编程任务上的可用性进一步增强。",
+                  "source": "Hacker News",
+                  "url": "https://twitter.com/ArtificialAnlys/status/2133008110524805444",
+                  "metric": "得分 +12"
+            },
+            {
+                  "id": "news-7",
+                  "section": "tech",
+                  "tag": "智能汽车",
+                  "title": "美众议院通过法案 拟禁止进口中国智能网联汽车",
+                  "summary": "美国众议院高票通过《2026 年网联汽车安全法案》，试图封堵中国智能网联汽车进入美国市场。法案拟将中国产智能汽车的进口禁令延长至 2042 年。尽管该法案仍需参议院表决，但已引发底特律传统车企与供应链对技术封锁的深度关切。",
+                  "source": "The Verge",
+                  "url": "https://www.theverge.com/transportation/1057014/congress-ban-chinese-cars-ev-protectionism-privacy",
+                  "metric": "禁令至 2042"
+            },
+            {
+                  "id": "news-8",
+                  "section": "tech",
+                  "tag": "医疗科技",
+                  "title": "研究揭示医疗 AI 局限性 诊断完整 CT 报告失败率超 80%",
+                  "summary": "最新发表在 Radaibench 上的评估报告表明，当面对真实世界的复杂全套 CT 检查时，现有顶级医疗 AI 模型表现欠佳。AI 在完整放射科报告评测中的失败率高达 81% 至 93%。研究人员指出，从单图分类迈向综合临床推理仍存在巨大技术鸿沟。",
+                  "source": "Hacker News",
+                  "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
+                  "metric": "失败率 81-93%"
+            },
+            {
+                  "id": "news-9",
+                  "section": "tech",
+                  "tag": "网络安全",
+                  "title": "安全报告称朝鲜黑客组织涉足全球 83% 加密货币盗窃案",
+                  "summary": "网络安全机构发布 2026 年度加密资产安全报告，披露了全球去中心化金融领域的犯罪动向。朝鲜背景的黑客组织占据了全年加密货币盗窃总额的 83%。攻击者主要通过针对交易所员工的社会工程学手段和智能合约漏洞实施精准打击。",
+                  "source": "Hacker News",
+                  "url": "https://www.upi.com/Top_News/World-News/2026/12/16/North-Korea-crypto-theft-2026-83-percent-hacking-Binance/8841797409775/",
+                  "metric": "涉案占比 83%"
+            },
+            {
+                  "id": "news-10",
+                  "section": "agritech",
+                  "tag": "分子育种",
+                  "title": "科学家掌控 TaBBM1A 基因表达 突破小麦单性生殖育种",
+                  "summary": "发表于《Nature Plants》的研究表明，科研人员通过调控未受精卵细胞中 TaBBM1A 基因的表达，成功诱发了小麦单性生殖。延迟授粉与环境诱导显著提升了小麦单倍体的培育效率。这一技术为实现高产优质小麦的快速纯系育种与双单倍体繁育奠定了关键分子基础。",
+                  "source": "Nature Plants",
+                  "url": "https://www.nature.com/articles/s41477-026-02504-4",
+                  "metric": "单倍体诱导突破"
+            },
+            {
+                  "id": "news-11",
+                  "section": "agritech",
+                  "tag": "农业生态",
+                  "title": "Nature Food 研究：适度饮食调整可助中国农业实现净零排放",
+                  "summary": "《Nature Food》刊发关于中国食物系统碳减排的最新全产业链分析。研究指出仅需适度的膳食结构优化即可达成农业净零目标。结合生产端技术减排与土壤固碳措施，中国无需对国民饮食进行颠覆性改变即可兼顾粮食安全与双碳愿景。",
+                  "source": "Nature Food",
+                  "url": "https://www.nature.com/articles/s43016-026-01478-y",
+                  "metric": "供应链净零"
+            },
+            {
+                  "id": "news-12",
+                  "section": "agritech",
+                  "tag": "绿色农药",
+                  "title": "香港岭南大学开发菠萝废料环保酵素 显著降低番茄病害",
+                  "summary": "香港岭南大学科研团队回收当地果汁厂的菠萝皮与菠萝心废料，发酵制成具有抑菌活性的环保酵素。在元朗农场的试验显示叶面喷施可显著缩小番茄病斑。该技术既降低了农业对化学杀菌剂的依赖，又实现了有机固废的高值化循环利用。",
+                  "source": "Phys.org Agriculture",
+                  "url": "https://phys.org/news/2026-12-fermented-pineapple-diseased-tomato-sunlight.html",
+                  "metric": "病害面积降 20%+"
+            }
       ],
-      ahead: [
-        {
-          time: '09:30 CST · 广州天河',
-          title: '粤港澳大湾区智慧农科与产业协同交流会',
-          desc: '聚焦岭南丝苗米分子育种、设施农业传感网络与天河都市现代农业成果转化。',
-          isAgri: true
-        },
-        {
-          time: '15:00 CST · 白俄罗斯边境',
-          title: '俄乌新一轮大规模换俘现场监督启动',
-          desc: '美方特使现场监督，今明两日预计各交换 1,002 名被扣押人员，关注假日停火窗口落实进展。',
-          isAgri: false
-        },
-        {
-          time: '21:30 CST · 全球窗口',
-          title: '国际经贸协议细则与海外科技产业动态关注',
-          desc: '跟进 G20 峰会后续经贸磋商声明，以及全球 AI 算力基建与智能驾驶监管最新进展。',
-          isAgri: false
-        }
+      "ahead": [
+            {
+                  "time": "09:30 CST · 广州天河",
+                  "title": "大湾区数据安全与跨境合规研讨",
+                  "desc": "结合香港拟推出的 48 小时数据泄露通报新规，探讨跨国与大湾区企业合规架构演进。",
+                  "isAgri": false
+            },
+            {
+                  "time": "15:00 CST · 欧洲窗口",
+                  "title": "布鲁塞尔欧盟未成年人数字隐私法案听证",
+                  "desc": "追踪意大利出台未成年人社交媒体禁令后，欧盟层面在数字服务法案下的统筹动作。",
+                  "isAgri": false
+            },
+            {
+                  "time": "21:30 CST · 全球窗口",
+                  "title": "粮农组织低碳农业与育种技术线上论坛",
+                  "desc": "评估作物单性生殖突破与全产业链碳减排路径对全球南方的实际应用推广前景。",
+                  "isAgri": true
+            }
       ]
-    };
+};
 
     /**
      * =========================================================================
@@ -1079,7 +1077,8 @@
       function loadArchives() {
         try {
           const parsed = JSON.parse(safeGet(KEYS.archives, 'null'));
-          if (parsed && typeof parsed === 'object' && parsed[DEFAULT_ISSUE.id]) {
+          if (parsed && typeof parsed === 'object') {
+            parsed[DEFAULT_ISSUE.id] = DEFAULT_ISSUE;
             return parsed;
           }
         } catch (e) {}
@@ -1683,6 +1682,7 @@
       });
 
       document.getElementById('btn-restore-default').addEventListener('click', () => {
+        archives[DEFAULT_ISSUE.id] = DEFAULT_ISSUE;
         activeIssueId = DEFAULT_ISSUE.id;
         safeSet(KEYS.activeIssue, activeIssueId);
         renderIssue();

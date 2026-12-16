@@ -15,9 +15,7 @@ DEFAULT_WEB_TEMPLATE_PATH = (
 )
 
 _DEFAULT_ISSUE_PATTERN = re.compile(r"const\s+DEFAULT_ISSUE\s*=\s*\{")
-_AGRI_PATTERN = re.compile(r"农|稻|育种|种植|作物|耕|粮食|基因|农业|无人机|生态")
-_CHINA_PATTERN = re.compile(r"中国|广州|天河|大湾区|粤港澳|华南")
-_ROMAN_NUMERALS = ["I.", "II.", "III.", "IV.", "V."]
+_ROMAN_NUMERALS = ("I.", "II.", "III.", "IV.", "V.")
 
 
 def _find_default_issue_span(template_html: str) -> tuple[int, int]:
@@ -192,19 +190,18 @@ def _strip_markdown_emphasis(text: str) -> str:
 def _to_web_article(
     item: DigestItem,
     section: str,
-    tag: str,
+    default_tag: str,
     *,
     is_lead: bool = False,
     roman: str | None = None,
-    metric: str | None = None,
 ) -> dict[str, Any]:
-    """将单条 `DigestItem` 转换为 Web 页面条目格式，保留真实信源链接。"""
+    """将单条 `DigestItem` 转换为 Web 页面条目格式，保留真实信源链接与标签。"""
     source_names = " · ".join(s.source_name for s in item.sources if s.source_name)
     primary_url = next((s.url for s in item.sources if s.url), "")
     article: dict[str, Any] = {
         "id": "",
         "section": section,
-        "tag": tag,
+        "tag": item.tag.strip() or default_tag,
         "title": item.title.strip(),
         "summary": _strip_markdown_emphasis(item.summary),
         "source": source_names or "综合信源",
@@ -214,159 +211,127 @@ def _to_web_article(
         article["isLead"] = is_lead
     if roman:
         article["roman"] = roman
-    if metric:
-        article["metric"] = metric
+    if item.metric.strip():
+        article["metric"] = item.metric.strip()
     return article
-
-
-def _is_agri_item(item: DigestItem) -> bool:
-    return bool(_AGRI_PATTERN.search(f"{item.title} {item.summary}"))
-
-
-def _is_china_item(item: DigestItem) -> bool:
-    return bool(_CHINA_PATTERN.search(f"{item.title} {item.summary}"))
 
 
 def build_web_issue_from_digest(
     digest: FinalDigest,
     base_issue: dict[str, Any],
 ) -> dict[str, Any]:
-    """将 `FinalDigest` 无损映射为广州天河版 6 模块 `DEFAULT_ISSUE` 结构。"""
+    """将天河版 `FinalDigest` 与 4 板块 1:1 映射为页面 `DEFAULT_ISSUE` 结构。"""
     issue_id = (
         digest.generated_at_iso[:10]
-        if len(digest.generated_at_iso) >= 10 and re.match(r"^\d{4}-\d{2}-\d{2}$", digest.generated_at_iso[:10])
+        if len(digest.generated_at_iso) >= 10
+        and re.match(r"^\d{4}-\d{2}-\d{2}$", digest.generated_at_iso[:10])
         else str(base_issue["id"])
     )
-    date_label = (
-        f"06:00 CST · 公历 {digest.issue_date_zh} {digest.weekday_zh} · 约 {digest.estimated_read_minutes} 分钟阅读"
-        if digest.issue_date_zh
-        else str(base_issue["dateLabel"])
-    )
+
+    date_parts = [f"06:00 CST · 公历 {digest.issue_date_zh} {digest.weekday_zh}"] if digest.issue_date_zh else []
+    if digest.lunar_date_zh:
+        date_parts.append(digest.lunar_date_zh)
+    date_label = " · ".join(date_parts) if date_parts else str(base_issue["dateLabel"])
 
     sections_by_key = {sec.key: sec for sec in digest.sections}
     base_articles: list[dict[str, Any]] = copy.deepcopy(base_issue.get("articles", []))
 
-    world_articles: list[dict[str, Any]] = []
-    china_articles: list[dict[str, Any]] = []
-    tech_articles: list[dict[str, Any]] = []
-    agri_articles: list[dict[str, Any]] = []
+    def _collect_section(
+        primary_key: str,
+        legacy_key: str | None,
+        web_section: str,
+        default_tag: str,
+    ) -> list[dict[str, Any]]:
+        sec = sections_by_key.get(primary_key) or (
+            sections_by_key.get(legacy_key) if legacy_key else None
+        )
+        if not sec or not sec.items:
+            return [a for a in base_articles if a.get("section") == web_section]
 
-    global_sec = sections_by_key.get("global")
-    if global_sec and global_sec.items:
-        for idx, item in enumerate(global_sec.items):
-            tag = "HEADLINE · 全球与宏观" if idx == 0 else "国际与地缘"
-            world_articles.append(
-                _to_web_article(item, "world", tag, is_lead=(idx == 0))
+        items_out: list[dict[str, Any]] = []
+        for idx, item in enumerate(sec.items):
+            roman = _ROMAN_NUMERALS[idx] if web_section == "china" and idx < len(_ROMAN_NUMERALS) else None
+            tag = ("HEADLINE · " + (item.tag or "全球与宏观")) if (web_section == "world" and idx == 0) else default_tag
+            items_out.append(
+                _to_web_article(
+                    item,
+                    web_section,
+                    tag,
+                    is_lead=(web_section == "world" and idx == 0),
+                    roman=roman,
+                )
             )
+        return items_out
 
-    ai_sec = sections_by_key.get("ai_tech")
-    if ai_sec and ai_sec.items:
-        for item in ai_sec.items:
-            tech_articles.append(
-                _to_web_article(item, "tech", "AI 与前沿科技", metric="前沿追踪")
-            )
+    world_articles = _collect_section("world", "global", "world", "国际动态")
+    china_articles = _collect_section("china", None, "china", "中国与本地")
+    tech_articles = _collect_section("tech", "ai_tech", "tech", "科技商业")
+    agri_articles = _collect_section("agritech", "horizon", "agritech", "农业技术")
 
+    # 兼容旧版 4 分类（含 business）传入
     biz_sec = sections_by_key.get("business")
-    if biz_sec and biz_sec.items:
+    if biz_sec and biz_sec.items and "tech" not in sections_by_key:
         for item in biz_sec.items:
-            if _is_china_item(item) and len(china_articles) < 3:
-                roman = _ROMAN_NUMERALS[len(china_articles)]
-                china_articles.append(
-                    _to_web_article(item, "china", "中国与产业观察", roman=roman)
-                )
-            else:
-                tech_articles.append(
-                    _to_web_article(item, "tech", "商业与产业", metric="产业动态")
-                )
-
-    horizon_sec = sections_by_key.get("horizon")
-    if horizon_sec and horizon_sec.items:
-        for item in horizon_sec.items:
-            if _is_agri_item(item):
-                agri_articles.append(
-                    _to_web_article(item, "agritech", "农科与生态", metric="新视野")
-                )
-            elif _is_china_item(item) and len(china_articles) < 3:
-                roman = _ROMAN_NUMERALS[len(china_articles)]
-                china_articles.append(
-                    _to_web_article(item, "china", "中国与本地视野", roman=roman)
-                )
-            else:
-                tech_articles.append(
-                    _to_web_article(item, "tech", "跨界与新视野", metric="科学前沿")
-                )
-
-    # 若 RSS 暂未覆盖特定本土/农科版块，使用基准示范条目补齐，确保 6 大模块与 4 张配图完整呈现
-    if not world_articles:
-        world_articles = [a for a in base_articles if a.get("section") == "world"]
-    if not china_articles:
-        china_articles = [a for a in base_articles if a.get("section") == "china"]
-    if not tech_articles:
-        tech_articles = [a for a in base_articles if a.get("section") == "tech"]
-    if len(agri_articles) < 2:
-        existing_titles = {a["title"] for a in agri_articles}
-        for base_a in base_articles:
-            if base_a.get("section") == "agritech" and base_a.get("title") not in existing_titles:
-                agri_articles.append(base_a)
-            if len(agri_articles) >= 3:
-                break
+            tech_articles.append(_to_web_article(item, "tech", "商业与产业"))
 
     combined_articles = world_articles + china_articles + tech_articles + agri_articles
     for idx, art in enumerate(combined_articles, 1):
         art["id"] = f"news-{idx}"
 
-    briefing: list[dict[str, Any]] = []
-    if world_articles:
-        pulse_text = _strip_markdown_emphasis(digest.daily_pulse) or world_articles[0]["title"]
-        briefing.append(
-            {
-                "index": "01",
-                "text": pulse_text,
-                "targetId": world_articles[0]["id"],
-                "isAgri": False,
-            }
-        )
-    if tech_articles:
-        briefing.append(
-            {
-                "index": "02",
-                "text": tech_articles[0]["title"],
-                "targetId": tech_articles[0]["id"],
-                "isAgri": False,
-            }
-        )
-    if agri_articles:
-        briefing.append(
-            {
-                "index": "03",
-                "text": agri_articles[0]["title"],
-                "targetId": agri_articles[0]["id"],
-                "isAgri": True,
-            }
-        )
+    first_by_section: dict[str, str] = {}
+    for art in combined_articles:
+        first_by_section.setdefault(art["section"], art["id"])
 
-    ahead = copy.deepcopy(base_issue.get("ahead", []))
-    if digest.closing_slice and digest.closing_slice.text:
-        slice_desc = digest.closing_slice.text.strip()
-        if digest.closing_slice.attribution:
-            slice_desc = f"{slice_desc} —— {digest.closing_slice.attribution.strip()}"
-        slice_card = {
-            "time": f"{issue_id} · {digest.closing_slice.label}",
-            "title": digest.closing_slice.label,
-            "desc": slice_desc,
-            "isAgri": False,
-        }
-        if len(ahead) >= 3:
-            ahead[2] = slice_card
-        else:
-            ahead.append(slice_card)
+    briefing: list[dict[str, Any]] = []
+    if digest.briefing_points:
+        for idx, bp in enumerate(digest.briefing_points[:3], 1):
+            sec_key = bp.section_key
+            target_id = first_by_section.get(sec_key) or combined_articles[0]["id"]
+            briefing.append(
+                {
+                    "index": f"0{idx}",
+                    "text": bp.text.strip(),
+                    "targetId": target_id,
+                    "isAgri": sec_key == "agritech",
+                }
+            )
+    else:
+        for idx, sec_key in enumerate(("world", "tech", "agritech"), 1):
+            arts = [a for a in combined_articles if a["section"] == sec_key]
+            if arts:
+                text = (
+                    _strip_markdown_emphasis(digest.daily_pulse)
+                    if idx == 1 and digest.daily_pulse
+                    else arts[0]["title"]
+                )
+                briefing.append(
+                    {
+                        "index": f"0{idx}",
+                        "text": text,
+                        "targetId": arts[0]["id"],
+                        "isAgri": sec_key == "agritech",
+                    }
+                )
+
+    if digest.day_ahead:
+        ahead = [
+            {
+                "time": item.time.strip(),
+                "title": item.title.strip(),
+                "desc": item.desc.strip(),
+                "isAgri": bool(item.is_agri),
+            }
+            for item in digest.day_ahead[:3]
+        ]
+    else:
+        ahead = copy.deepcopy(base_issue.get("ahead", []))[:3]
 
     return {
         "id": issue_id,
         "dateLabel": date_label,
         "briefing": briefing,
         "articles": combined_articles,
-        "ahead": ahead[:3],
+        "ahead": ahead,
     }
 
 

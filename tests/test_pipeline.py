@@ -31,14 +31,14 @@ def test_configs_match_spec() -> None:
     feeds = load_feeds()
     taxonomy = load_taxonomy()
 
-    assert len(feeds) == 14
+    assert len(feeds) == 18
     assert [c.key for c in taxonomy.categories] == [
-        "global",
-        "ai_tech",
-        "business",
-        "horizon",
+        "world",
+        "china",
+        "tech",
+        "agritech",
     ]
-    assert [c.quota for c in taxonomy.categories] == [2, 3, 2, 3]
+    assert [c.quota for c in taxonomy.categories] == [2, 3, 4, 3]
     assert taxonomy.publication.brand_display == "Morning Chale"
 
 
@@ -116,7 +116,7 @@ def test_anti_hallucination_url_lookup() -> None:
         estimated_read_minutes=5,
         sections=[
             CuratedSectionLLM(
-                category_key="global",
+                category_key="world",
                 items=[
                     CuratedItemLLM(
                         title="有效新闻合并假编号过滤",
@@ -135,10 +135,10 @@ def test_anti_hallucination_url_lookup() -> None:
     )
 
     digest = resolve_and_validate_digest(llm_output, report, taxonomy, issue_dt)
-    global_sec = next(s for s in digest.sections if s.key == "global")
-    assert len(global_sec.items) == 1
-    assert len(global_sec.items[0].sources) == 1
-    assert global_sec.items[0].sources[0].url == "https://feeds.bbci.co.uk/news/world-europe-mock-ecb-rates"
+    world_sec = next(s for s in digest.sections if s.key == "world")
+    assert len(world_sec.items) == 1
+    assert len(world_sec.items[0].sources) == 1
+    assert world_sec.items[0].sources[0].url == "https://feeds.bbci.co.uk/news/world-europe-mock-ecb-rates"
 
 
 def test_renderer_escapes_html_and_builds_mobile_email(tmp_path: Path) -> None:
@@ -155,8 +155,17 @@ def test_renderer_escapes_html_and_builds_mobile_email(tmp_path: Path) -> None:
     plain_doc = render_plain_text(digest)
     assert "MORNING CHALE" in html_doc
     assert "max-width:600px" in html_doc
-    assert "成功抓取 14 / 14 个原生信源" in html_doc
+    assert "成功抓取 18 / 18 个原生信源" in html_doc
     assert "Morning Chale" in plain_doc
+
+    # 天河 6 模块 + 天气 + 农历 + 网页跳转完整断言
+    assert "中国 · 广州天河" in html_doc
+    assert "农历冬月初八" in html_doc
+    assert "01 · 今日导读" in html_doc
+    assert "中国与广州本地" in html_doc
+    assert "农业技术与智慧育种" in html_doc
+    assert "05 · 今日前瞻" in html_doc
+    assert "https://sharing-lian.github.io/morning-chale/" in html_doc
 
     # 去 AI / 去 SaaS 纸媒约束断言
     assert "border-radius:999px" not in html_doc
@@ -198,7 +207,7 @@ def test_same_source_dedup_and_title_period_strip() -> None:
         url="https://feeds.bbci.co.uk/news/world-europe-mock-video",
         summary="Follow up clip.",
         source_name="BBC News World",
-        category="global",
+        category="world",
         language="en",
         published_at=issue_dt,
     )
@@ -209,7 +218,7 @@ def test_same_source_dedup_and_title_period_strip() -> None:
         estimated_read_minutes=5,
         sections=[
             CuratedSectionLLM(
-                category_key="global",
+                category_key="world",
                 items=[
                     CuratedItemLLM(
                         title="欧洲央行放缓降息节奏。",
@@ -223,9 +232,9 @@ def test_same_source_dedup_and_title_period_strip() -> None:
     )
 
     digest = resolve_and_validate_digest(llm_output, report, taxonomy, issue_dt)
-    global_sec = next(s for s in digest.sections if s.key == "global")
-    assert global_sec.items[0].title == "欧洲央行放缓降息节奏"
-    assert [s.source_name for s in global_sec.items[0].sources] == [
+    world_sec = next(s for s in digest.sections if s.key == "world")
+    assert world_sec.items[0].title == "欧洲央行放缓降息节奏"
+    assert [s.source_name for s in world_sec.items[0].sources] == [
         "BBC News World",
         "The Guardian World",
     ]
@@ -234,8 +243,8 @@ def test_same_source_dedup_and_title_period_strip() -> None:
 def test_per_feed_lookback_hours_config() -> None:
     feeds = {f.name: f for f in load_feeds()}
     assert feeds["The Economist"].lookback_hours == 168
-    assert feeds["Quanta Magazine"].lookback_hours == 168
-    assert feeds["Nature"].lookback_hours == 96
+    assert feeds["Nature Plants"].lookback_hours == 168
+    assert feeds["Phys.org Agriculture"].lookback_hours == 72
     assert feeds["FT中文网"].lookback_hours == 72
     assert feeds["BBC News World"].lookback_hours is None
 
@@ -357,4 +366,21 @@ def test_web_editorial_build_and_inject_from_digest(tmp_path: Path) -> None:
     assert preview_path.exists()
     assert json_path.exists()
     assert web_cli_out.exists()
+
+
+def test_weather_and_lunar_calendar_helpers() -> None:
+    from datetime import date
+    from src.weather_lunar import format_lunar_date_zh, format_open_meteo_payload
+
+    assert format_lunar_date_zh(date(2026, 12, 16)) == "农历冬月初八"
+    assert format_lunar_date_zh(date(2026, 2, 17)) == "农历正月初一"
+    payload = {
+        "current": {"relative_humidity_2m": 82, "weather_code": 61},
+        "daily": {
+            "temperature_2m_min": [11.4],
+            "temperature_2m_max": [14.2],
+            "precipitation_probability_max": [90],
+        },
+    }
+    assert format_open_meteo_payload(payload) == "11°–14°C · 湿度 82% · 小雨 · 降水 90% 建议带伞"
 

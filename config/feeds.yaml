@@ -1,30 +1,30 @@
 feeds:
   # ==========================================
-  # 全球与宏观 (global)
+  # 02 左栏：国际与地缘政治 (world)
   # ==========================================
   - name: "BBC News World"
-    category: "global"
+    category: "world"
     url: "https://feeds.bbci.co.uk/news/world/rss.xml"
     language: "en"
     enabled: true
     timeout_seconds: 10
 
   - name: "The Guardian World"
-    category: "global"
+    category: "world"
     url: "https://www.theguardian.com/world/rss"
     language: "en"
     enabled: true
     timeout_seconds: 10
 
   - name: "NYT World"
-    category: "global"
+    category: "world"
     url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
     language: "en"
     enabled: true
     timeout_seconds: 10
 
   - name: "The Economist"
-    category: "global"
+    category: "world"
     url: "https://www.economist.com/the-world-this-week/rss.xml"
     language: "en"
     enabled: true
@@ -32,17 +32,50 @@ feeds:
     lookback_hours: 168
 
   # ==========================================
-  # AI 与前沿科技 (ai_tech)
+  # 02 右栏：中国与广州本地 / 粤港澳大湾区 (china)
+  # ==========================================
+  - name: "FT中文网"
+    category: "china"
+    url: "https://www.ftchinese.com/rss/news"
+    language: "zh"
+    enabled: true
+    timeout_seconds: 10
+    lookback_hours: 72
+
+  - name: "SCMP China"
+    category: "china"
+    url: "https://www.scmp.com/rss/4/feed"
+    language: "en"
+    enabled: true
+    timeout_seconds: 10
+
+  - name: "SCMP GBA & HK"
+    category: "china"
+    url: "https://www.scmp.com/rss/2/feed"
+    language: "en"
+    enabled: true
+    timeout_seconds: 10
+
+  - name: "少数派"
+    category: "china"
+    url: "https://sspai.com/feed"
+    language: "zh"
+    enabled: true
+    timeout_seconds: 10
+    lookback_hours: 72
+
+  # ==========================================
+  # 03 科技与商业 (tech，完全不含股市行情播报)
   # ==========================================
   - name: "Hacker News"
-    category: "ai_tech"
+    category: "tech"
     url: "https://hnrss.org/frontpage"
     language: "en"
     enabled: true
     timeout_seconds: 10
 
   - name: "MIT Technology Review"
-    category: "ai_tech"
+    category: "tech"
     url: "https://www.technologyreview.com/feed"
     language: "en"
     enabled: true
@@ -50,67 +83,64 @@ feeds:
     lookback_hours: 72
 
   - name: "TechCrunch"
-    category: "ai_tech"
+    category: "tech"
     url: "https://techcrunch.com/feed/"
     language: "en"
     enabled: true
     timeout_seconds: 10
 
   - name: "The Verge"
-    category: "ai_tech"
+    category: "tech"
     url: "https://www.theverge.com/rss/index.xml"
     language: "en"
     enabled: true
     timeout_seconds: 10
 
-  # ==========================================
-  # 商业与产业 (business)
-  # ==========================================
   - name: "WSJ Markets"
-    category: "business"
+    category: "tech"
     url: "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain"
     language: "en"
     enabled: true
     timeout_seconds: 10
 
   - name: "CNBC Finance"
-    category: "business"
+    category: "tech"
     url: "https://www.cnbc.com/id/10000664/device/rss/rss.html"
     language: "en"
     enabled: true
     timeout_seconds: 10
 
-  - name: "FT中文网"
-    category: "business"
-    url: "https://www.ftchinese.com/rss/news"
-    language: "zh"
+  # ==========================================
+  # 04 农业技术与智慧育种 (agritech)
+  # ==========================================
+  - name: "Phys.org Agriculture"
+    category: "agritech"
+    url: "https://phys.org/rss-feed/biology-news/agriculture/"
+    language: "en"
     enabled: true
     timeout_seconds: 10
     lookback_hours: 72
 
-  # ==========================================
-  # 跨界与新视野 (horizon)
-  # ==========================================
-  - name: "Nature"
-    category: "horizon"
-    url: "https://www.nature.com/nature.rss"
+  - name: "ScienceDaily Agriculture"
+    category: "agritech"
+    url: "https://www.sciencedaily.com/rss/plants_animals/agriculture_and_food.xml"
     language: "en"
     enabled: true
     timeout_seconds: 10
-    lookback_hours: 96
+    lookback_hours: 72
 
-  - name: "Quanta Magazine"
-    category: "horizon"
-    url: "https://api.quantamagazine.org/feed/"
+  - name: "Nature Plants"
+    category: "agritech"
+    url: "https://www.nature.com/nplants.rss"
     language: "en"
     enabled: true
     timeout_seconds: 10
     lookback_hours: 168
 
-  - name: "少数派"
-    category: "horizon"
-    url: "https://sspai.com/feed"
-    language: "zh"
+  - name: "Nature Food"
+    category: "agritech"
+    url: "https://www.nature.com/natfood.rss"
+    language: "en"
     enabled: true
     timeout_seconds: 10
-    lookback_hours: 72
+    lookback_hours: 168

@@ -26,7 +26,7 @@ jobs:
   send-digest:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -65,8 +65,9 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           DIGEST_TIMEZONE: ${{ vars.DIGEST_TIMEZONE || 'Asia/Shanghai' }}
           DIGEST_LOOKBACK_HOURS: ${{ vars.DIGEST_LOOKBACK_HOURS || '36' }}
+          WEB_DIGEST_URL: ${{ vars.WEB_DIGEST_URL || 'https://sharing-lian.github.io/morning-chale/' }}
         run: |
-          FLAGS=""
+          FLAGS="--web-output docs/index.html"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ "${{ inputs.dry_run }}" = "true" ]; then
               FLAGS="$FLAGS --dry-run"
@@ -76,6 +77,17 @@ jobs:
             fi
           fi
           python -m src.main $FLAGS
+
+      - name: Publish updated Web editorial edition
+        if: ${{ github.event_name != 'workflow_dispatch' || (inputs.dry_run != true && inputs.use_mock != true) }}
+        run: |
+          if [ -n "$(git status --porcelain docs/index.html)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/index.html
+            git commit -m "chore(web): update daily Tianhe web digest [skip ci]"
+            git push
+          fi
 
       - name: Upload digest artifacts and run log
         if: always()
