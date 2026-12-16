@@ -1,0 +1,110 @@
+feeds:
+  # ==========================================
+  # 全球与宏观 (global)
+  # ==========================================
+  - name: "BBC News World"
+    category: "global"
+    url: "https://feeds.bbci.co.uk/news/world/rss.xml"
+    language: "en"
+    enabled: true
+    timeout_seconds: 10
+
+  - name: "The Guardian World"
+    category: "global"
+    url: "https://www.theguardian.com/world/rss"
+    language: "en"
+    enabled: true
+    timeout_seconds: 10
+
+  - name: "NYT World"
+    category: "global"
+    url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
+    language: "en"
+    enabled: true
+    timeout_seconds: 10
+
+  - name: "The Economist"
+    category: "global"
+    url: "https://www.economist.com/the-world-this-week/rss.xml"
+    language: "en"
+    enabled: true
+    timeout_seconds: 10
+
+  # ==========================================
+  # AI 与前沿科技 (ai_tech)
+  # ==========================================
+  - name: "Hacker News"
+    category: "ai_tech"
+    url: "https://hnrss.org/frontpage"
+    language: "en"
+    enabled: true
+    timeout_seconds: 10
+
+  - name: "MIT Technology Review"
+    category: "ai_tech"
+    url: "https://www.technologyreview.com/feed"
+    language: "en"
+    enabled: true
+    timeout_seconds: 10
+
+  - name: "TechCrunch"
+    category: "ai_tech"
+    url: "https://techcrunch.com/feed/"
+    language: "en"
+    enabled: true
+    timeout_seconds: 10
+
+  - name: "The Verge"
+    category: "ai_tech"
+    url: "https://www.theverge.com/rss/index.xml"
+    language: "en"
+    enabled: true
+    timeout_seconds: 10
+
+  # ==========================================
+  # 商业与产业 (business)
+  # ==========================================
+  - name: "WSJ Markets"
+    category: "business"
+    url: "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain"
+    language: "en"
+    enabled: true
+    timeout_seconds: 10
+
+  - name: "CNBC Finance"
+    category: "business"
+    url: "https://www.cnbc.com/id/10000664/device/rss/rss.html"
+    language: "en"
+    enabled: true
+    timeout_seconds: 10
+
+  - name: "FT中文网"
+    category: "business"
+    url: "https://www.ftchinese.com/rss/news"
+    language: "zh"
+    enabled: true
+    timeout_seconds: 10
+
+  # ==========================================
+  # 跨界与新视野 (horizon)
+  # ==========================================
+  - name: "Nature"
+    category: "horizon"
+    url: "https://www.nature.com/nature.rss"
+    language: "en"
+    enabled: true
+    timeout_seconds: 10
+
+  - name: "Quanta Magazine"
+    category: "horizon"
+    url: "https://api.quantamagazine.org/feed/"
+    language: "en"
+    enabled: true
+    timeout_seconds: 10
+
+  - name: "少数派"
+    category: "horizon"
+    url: "https://sspai.com/feed"
+    language: "zh"
+    enabled: true
+    timeout_seconds: 10

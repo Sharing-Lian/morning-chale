@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>{{ digest.brand_display }} · {{ digest.issue_date_zh }}</title>
+  <style type="text/css">
+    @media only screen and (max-width: 480px) {
+      .outer-pad {
+        padding: 0 !important;
+      }
+      .paper-shell {
+        border: 0 !important;
+        border-radius: 0 !important;
+      }
+      .paper-inner {
+        padding: 24px 20px 28px 20px !important;
+      }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#F2F0EB;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#262523;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+  <!-- 收件箱列表预览摘要 -->
+  <div style="display:none;font-size:1px;color:#F2F0EB;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">
+    {{ digest.daily_pulse }}
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin:0;padding:0;background-color:#F2F0EB;border-collapse:collapse;">
+    <tr>
+      <td align="center" class="outer-pad" style="padding:20px 12px 32px 12px;">
+
+        <!-- 600px 报刊单栏纸面容器（直角、无阴影） -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="paper-shell" style="width:100%;max-width:600px;margin:0 auto;background-color:#FCFBFA;border:1px solid #E6E3DC;border-radius:0px;border-collapse:collapse;">
+          <tr>
+            <td class="paper-inner" style="padding:28px 28px 30px 28px;word-break:break-word;overflow-wrap:anywhere;">
+
+              <!-- 1. 报刊双细线轻量化刊头 -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+                <tr>
+                  <td style="height:2px;line-height:2px;font-size:1px;background-color:#1C1B19;">&nbsp;</td>
+                </tr>
+                <tr>
+                  <td style="height:3px;line-height:3px;font-size:1px;">&nbsp;</td>
+                </tr>
+                <tr>
+                  <td style="height:1px;line-height:1px;font-size:1px;background-color:#D8D4CC;">&nbsp;</td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding:18px 0 16px 0;border-bottom:1px solid #E8E5DE;">
+                    <div style="font-family:Georgia,'Times New Roman','Songti SC','Noto Serif SC',serif;font-size:24px;font-weight:700;letter-spacing:0.16em;color:#1C1B19;line-height:1.25;">
+                      {{ digest.brand_en }}
+                    </div>
+                    <div style="margin-top:8px;font-size:12px;line-height:1.5;color:#6B6A66;letter-spacing:0.03em;">
+                      {{ digest.issue_date_zh }} · {{ digest.weekday_zh }} · 约 {{ digest.estimated_read_minutes }} 分钟阅读
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- 2. 安静的今日脉搏导语 -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:20px;border-collapse:collapse;">
+                <tr>
+                  <td style="border-left:2px solid #D5CEC0;padding:2px 0 2px 14px;">
+                    <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:#7A7872;line-height:1.4;margin-bottom:5px;">
+                      今日脉搏
+                    </div>
+                    <div style="font-size:15px;line-height:1.75;color:#262523;font-weight:400;">
+                      {{ digest.daily_pulse }}
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- 3. 统一克制的分类新闻区 -->
+              {% for section in digest.sections %}
+                {% if section.items %}
+                <!-- 分类顶部分割线 + 3px 竖向色块 + 纯中文分类名 -->
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:28px;border-collapse:collapse;">
+                  <tr>
+                    <td style="border-top:1px solid #E4E0D8;padding-top:14px;padding-bottom:6px;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                        <tr>
+                          <td style="width:3px;height:14px;line-height:14px;font-size:1px;background-color:{{ section.accent_color }};vertical-align:middle;">&nbsp;</td>
+                          <td style="width:8px;font-size:1px;">&nbsp;</td>
+                          <td style="font-size:13px;font-weight:700;letter-spacing:0.06em;color:{{ section.accent_color }};line-height:1.35;vertical-align:middle;">
+                            {{ section.name }}
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+
+                <!-- 分类条目列表 -->
+                {% for item in section.items %}
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+                  <tr>
+                    <td style="{% if not loop.last %}border-bottom:1px solid #ECEAE4;{% endif %}{% if section.style == 'brief' %}padding:14px 0;{% else %}padding:18px 0;{% endif %}">
+                      {% if section.style == 'brief' %}
+                      <div style="font-size:16px;line-height:1.45;font-weight:700;color:#1C1B19;margin:0 0 7px 0;">
+                        {{ item.title }}
+                      </div>
+                      <div style="font-size:14.5px;line-height:1.74;color:#262523;margin:0 0 9px 0;">
+                        {{ item.summary | emphasis }}
+                      </div>
+                      <div style="font-size:12px;line-height:1.6;color:#7A7872;">
+                        信源：{% for src in item.sources %}<a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" style="color:#5B6470;text-decoration:none;border-bottom:1px solid #D6D3CB;">{{ src.source_name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+                      </div>
+                      {% else %}
+                      <div style="font-size:18px;line-height:1.4;font-weight:700;color:#1C1B19;margin:0 0 9px 0;">
+                        {{ item.title }}
+                      </div>
+                      <div style="font-size:15px;line-height:1.78;color:#262523;margin:0 0 11px 0;">
+                        {{ item.summary | emphasis }}
+                      </div>
+                      <div style="font-size:12px;line-height:1.6;color:#7A7872;">
+                        信源：{% for src in item.sources %}<a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" style="color:#5B6470;text-decoration:none;border-bottom:1px solid #D6D3CB;">{{ src.source_name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+                      </div>
+                      {% endif %}
+                    </td>
+                  </tr>
+                </table>
+                {% endfor %}
+                {% endif %}
+              {% endfor %}
+
+              <!-- 4. 静谧的结尾数据切片 -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:26px;border-collapse:collapse;">
+                <tr>
+                  <td style="border-top:1px solid #E4E0D8;padding-top:18px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+                      <tr>
+                        <td style="border-left:2px solid #D5CEC0;padding:2px 0 2px 14px;">
+                          <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:#7A7872;line-height:1.4;margin-bottom:5px;">
+                            {{ digest.closing_slice.label }}
+                          </div>
+                          <div style="font-size:14px;line-height:1.75;color:#3A3835;">
+                            {{ digest.closing_slice.text }}
+                          </div>
+                          {% if digest.closing_slice.attribution %}
+                          <div style="margin-top:6px;font-size:12px;line-height:1.5;color:#7A7872;">
+                            —— {{ digest.closing_slice.attribution }}
+                          </div>
+                          {% endif %}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- 5. 极简刊尾与抓取统计 -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:24px;border-collapse:collapse;">
+                <tr>
+                  <td style="border-top:1px solid #ECEAE4;padding-top:16px;font-size:12px;line-height:1.7;color:#8C8A84;text-align:center;">
+                    <div style="color:#6B6A66;font-weight:600;">
+                      {{ digest.brand_display }} · {{ digest.tagline }}
+                    </div>
+                    <div style="margin-top:3px;">
+                      今日成功抓取 {{ digest.succeeded_feeds }} / {{ digest.total_feeds }} 个原生信源
+                      {% if digest.failed_feed_names %}
+                        （跳过 {{ digest.failed_feed_names | length }} 个暂不可达源）
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
