@@ -43,10 +43,18 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Restore cross-day dedup history
+        uses: actions/cache@v4
+        with:
+          path: data/sent_history.json
+          key: morning-chale-history-${{ github.run_id }}
+          restore-keys: |
+            morning-chale-history-
+
       - name: Run Morning Chale pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash' }}
           MAIL_PROVIDER: ${{ secrets.MAIL_PROVIDER || 'resend' }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           MAIL_FROM: ${{ secrets.MAIL_FROM || 'Morning Chale <onboarding@resend.dev>' }}

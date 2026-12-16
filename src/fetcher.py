@@ -7,34 +7,16 @@ import html
 import logging
 import re
 from datetime import datetime, timedelta, timezone
-from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 import feedparser
 import httpx
 from bs4 import BeautifulSoup
 
+from src.history import filter_previously_sent
 from src.models import FeedConfig, FeedFetchResult, FetchReport, RawArticle, TaxonomyConfig
+from src.text_utils import canonicalize_url, normalize_title
 
 logger = logging.getLogger(__name__)
-
-_TRACKING_PARAMS = {
-    "utm_source",
-    "utm_medium",
-    "utm_campaign",
-    "utm_term",
-    "utm_content",
-    "utm_id",
-    "ref",
-    "source",
-    "from",
-    "fbclid",
-    "gclid",
-    "mc_cid",
-    "mc_eid",
-    "spm",
-    "ocid",
-    "cmpid",
-}
 
 _DEFAULT_HEADERS = {
     "User-Agent": (
@@ -45,7 +27,7 @@ _DEFAULT_HEADERS = {
 }
 
 
-def clean_html(raw_html: str | None, max_len: int = 420) -> str:
+def clean_html(raw_html: str | None, max_len: int = 650) -> str:
     """清除 HTML 标签、反转义实体并规范空白字符。"""
     if not raw_html:
         return ""
@@ -61,40 +43,6 @@ def clean_html(raw_html: str | None, max_len: int = 420) -> str:
     if len(truncated) < max_len * 0.6:
         truncated = text[:max_len].strip()
     return f"{truncated}..."
-
-
-def canonicalize_url(url: str) -> str:
-    """移除常见追踪参数以做规范化 URL 去重，保留原始链接用于最终展示。"""
-    raw = (url or "").strip()
-    if not raw:
-        return ""
-    try:
-        parsed = urlparse(raw)
-    except ValueError:
-        return raw
-    filtered_query = [
-        (k, v)
-        for k, v in parse_qsl(parsed.query, keep_blank_values=False)
-        if k.lower() not in _TRACKING_PARAMS and not k.lower().startswith("utm_")
-    ]
-    cleaned_path = parsed.path.rstrip("/") or "/"
-    return urlunparse(
-        (
-            parsed.scheme.lower(),
-            parsed.netloc.lower(),
-            cleaned_path,
-            "",
-            urlencode(filtered_query),
-            "",
-        )
-    )
-
-
-def normalize_title(title: str) -> str:
-    """标准化标题，降低标点与大小写对相似度对比的干扰。"""
-    lowered = html.unescape(title or "").lower()
-    cleaned = re.sub(r"[^\w\u4e00-\u9fff]+", " ", lowered)
-    return re.sub(r"\s+", " ", cleaned).strip()
 
 
 def is_blocked(title: str, summary: str, blocked_keywords: list[str]) -> bool:
@@ -211,8 +159,14 @@ async def fetch_single_feed(
     client: httpx.AsyncClient,
     feed: FeedConfig,
     cutoff_utc: datetime,
+    now_utc: datetime | None = None,
 ) -> tuple[list[RawArticle], FeedFetchResult]:
     """单源并发抓取，发生超时、HTTP 错误或解析异常时仅记录 warning 并跳过。"""
+    effective_cutoff = cutoff_utc
+    if feed.lookback_hours is not None:
+        ref_now = now_utc or datetime.now(timezone.utc)
+        effective_cutoff = ref_now - timedelta(hours=feed.lookback_hours)
+
     try:
         response = await client.get(
             feed.url,
@@ -220,7 +174,7 @@ async def fetch_single_feed(
             follow_redirects=True,
         )
         response.raise_for_status()
-        articles, raw_count = parse_feed_bytes(response.content, feed, cutoff_utc)
+        articles, raw_count = parse_feed_bytes(response.content, feed, effective_cutoff)
         return articles, FeedFetchResult(
             name=feed.name,
             category=feed.category,
@@ -246,13 +200,17 @@ async def fetch_all_feeds(
     taxonomy: TaxonomyConfig,
     lookback_hours: int = 36,
     max_per_category: int = 25,
+    history_entries: list[dict[str, str]] | None = None,
 ) -> FetchReport:
-    """并发抓取所有启用 RSS 源，执行时间窗过滤、屏蔽词过滤、预去重并编号。"""
+    """并发抓取所有启用 RSS 源，执行时间窗过滤、屏蔽词过滤、跨天历史去重、预去重并编号。"""
     now_utc = datetime.now(timezone.utc)
     cutoff_utc = now_utc - timedelta(hours=lookback_hours)
 
     async with httpx.AsyncClient(headers=_DEFAULT_HEADERS) as client:
-        tasks = [fetch_single_feed(client, feed, cutoff_utc) for feed in feeds]
+        tasks = [
+            fetch_single_feed(client, feed, cutoff_utc, now_utc=now_utc)
+            for feed in feeds
+        ]
         results = await asyncio.gather(*tasks, return_exceptions=True)
 
     feed_results: list[FeedFetchResult] = []
@@ -285,10 +243,14 @@ async def fetch_all_feeds(
             continue
         unblocked.append(art)
 
+    fresh_articles, history_removed = filter_previously_sent(
+        unblocked, history_entries or []
+    )
+
     # 按分类分组、排序、去重、限流，并分配稳定 ID
     category_order = [c.key for c in taxonomy.categories]
     grouped: dict[str, list[RawArticle]] = {k: [] for k in category_order}
-    for art in unblocked:
+    for art in fresh_articles:
         grouped.setdefault(art.category, []).append(art)
 
     final_articles: list[RawArticle] = []
@@ -318,6 +280,7 @@ async def fetch_all_feeds(
         failed_feeds=failed,
         total_raw_items=total_raw_items,
         filtered_blocked_count=blocked_count,
+        filtered_history_count=history_removed,
         deduped_count=deduped_removed,
         feed_results=feed_results,
         articles=final_articles,

@@ -18,6 +18,7 @@ class FeedConfig(BaseModel):
     language: str = "en"
     enabled: bool = True
     timeout_seconds: int = Field(default=10, ge=1, le=60)
+    lookback_hours: int | None = Field(default=None, ge=1, le=720)
 
 
 class FeedsFile(BaseModel):
@@ -81,6 +82,7 @@ class FetchReport(BaseModel):
     failed_feeds: int
     total_raw_items: int
     filtered_blocked_count: int
+    filtered_history_count: int = 0
     deduped_count: int
     feed_results: list[FeedFetchResult]
     articles: list[RawArticle]

@@ -13,6 +13,7 @@ from src.fetcher import (
     is_blocked,
     parse_feed_bytes,
 )
+from src.history import filter_previously_sent, load_history, record_sent_digest
 from src.main import run_pipeline
 from src.models import (
     ClosingSliceLLM,
@@ -178,3 +179,101 @@ def test_renderer_escapes_html_and_builds_mobile_email(tmp_path: Path) -> None:
     preview_path, json_path = run_pipeline(dry_run=True, use_mock=True, output_dir=tmp_path)
     assert preview_path.exists() and preview_path.stat().st_size > 2000
     assert json_path.exists() and json_path.stat().st_size > 1000
+
+
+def test_same_source_dedup_and_title_period_strip() -> None:
+    taxonomy = load_taxonomy()
+    issue_dt = datetime(2026, 12, 16, 7, 0, tzinfo=timezone(timedelta(hours=8)))
+    report = get_mock_fetch_report(issue_dt)
+    # 添加一条同源（BBC News World）不同 URL 的候选文章，验证同一条新闻只保留 1 个代表链接
+    extra = RawArticle(
+        article_id="N099",
+        title="ECB rate path follow-up video",
+        url="https://feeds.bbci.co.uk/news/world-europe-mock-video",
+        summary="Follow up clip.",
+        source_name="BBC News World",
+        category="global",
+        language="en",
+        published_at=issue_dt,
+    )
+    report = report.model_copy(update={"articles": [*report.articles, extra]})
+
+    llm_output = CuratedDigestLLM(
+        daily_pulse="测试同源去重与标题清洗。",
+        estimated_read_minutes=5,
+        sections=[
+            CuratedSectionLLM(
+                category_key="global",
+                items=[
+                    CuratedItemLLM(
+                        title="欧洲央行放缓降息节奏。",
+                        summary="摘要正文。**核心结论。**",
+                        source_ids=["N001", "N099", "N002"],
+                    )
+                ],
+            )
+        ],
+        closing_slice=ClosingSliceLLM(label="今日切片", text="测试。"),
+    )
+
+    digest = resolve_and_validate_digest(llm_output, report, taxonomy, issue_dt)
+    global_sec = next(s for s in digest.sections if s.key == "global")
+    assert global_sec.items[0].title == "欧洲央行放缓降息节奏"
+    assert [s.source_name for s in global_sec.items[0].sources] == [
+        "BBC News World",
+        "The Guardian World",
+    ]
+
+
+def test_per_feed_lookback_hours_config() -> None:
+    feeds = {f.name: f for f in load_feeds()}
+    assert feeds["The Economist"].lookback_hours == 168
+    assert feeds["Quanta Magazine"].lookback_hours == 168
+    assert feeds["Nature"].lookback_hours == 96
+    assert feeds["FT中文网"].lookback_hours == 72
+    assert feeds["BBC News World"].lookback_hours is None
+
+
+def test_cross_day_history_dedup_and_pruning(tmp_path: Path) -> None:
+    hist_path = tmp_path / "sent_history.json"
+    now_utc = datetime(2026, 12, 16, 6, 0, tzinfo=timezone.utc)
+    taxonomy = load_taxonomy()
+    digest = curate_mock(taxonomy=taxonomy, issue_dt=now_utc)
+
+    record_sent_digest(hist_path, digest, retention_days=3, now_utc=now_utc)
+    loaded = load_history(hist_path, retention_days=3, now_utc=now_utc)
+    assert len(loaded) >= 10
+
+    # 3 天内相同 URL（含追踪参数）与相似标题均应被过滤，全新新闻保留
+    candidates = [
+        RawArticle(
+            title="Unrelated Fresh Story",
+            url="https://feeds.bbci.co.uk/news/world-europe-mock-ecb-rates?utm_source=rss",
+            summary="Same URL.",
+            source_name="BBC News World",
+            category="global",
+        ),
+        RawArticle(
+            title="服务业薪资粘性未消，欧洲央行放缓降息节奏！",
+            url="https://example.com/similar-title",
+            summary="Similar title.",
+            source_name="NYT World",
+            category="global",
+        ),
+        RawArticle(
+            title="Solid-state battery pilot line reaches 92% yield in Tokyo",
+            url="https://example.com/brand-new-story",
+            summary="Brand new story.",
+            source_name="MIT Technology Review",
+            category="ai_tech",
+        ),
+    ]
+    kept, removed = filter_previously_sent(candidates, loaded)
+    assert removed == 2
+    assert len(kept) == 1
+    assert kept[0].url == "https://example.com/brand-new-story"
+
+    # 超过 3 天后历史记录应自动过期裁剪
+    future_utc = now_utc + timedelta(days=4)
+    expired = load_history(hist_path, retention_days=3, now_utc=future_utc)
+    assert expired == []

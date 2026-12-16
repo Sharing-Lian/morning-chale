@@ -93,15 +93,18 @@ def resolve_and_validate_digest(
         if raw_sec:
             for item in raw_sec.items[: cat.quota]:
                 seen_urls: set[str] = set()
+                seen_sources: set[str] = set()
                 valid_sources: list[SourceLink] = []
                 for sid in item.source_ids:
                     art = article_index.get(sid.strip())
                     if art is None:
                         logger.warning("模型返回了无效的 source_id=%r，已丢弃", sid)
                         continue
-                    if art.url in seen_urls:
+                    source_key = art.source_name.strip().lower()
+                    if art.url in seen_urls or source_key in seen_sources:
                         continue
                     seen_urls.add(art.url)
+                    seen_sources.add(source_key)
                     valid_sources.append(
                         SourceLink(source_name=art.source_name, url=art.url)
                     )
@@ -112,9 +115,10 @@ def resolve_and_validate_digest(
                     )
                     continue
 
+                clean_title = item.title.strip().rstrip("。.")
                 resolved_items.append(
                     DigestItem(
-                        title=item.title.strip(),
+                        title=clean_title,
                         summary=item.summary.strip(),
                         sources=valid_sources,
                     )
@@ -168,8 +172,8 @@ def curate_with_gemini(
     if not api_key:
         raise RuntimeError("缺少 GEMINI_API_KEY 环境变量。本地调试请先配置或使用 --mock。")
 
-    chosen_model = (model_name or os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite").strip()
-    fallback_models = ("gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash")
+    chosen_model = (model_name or os.getenv("GEMINI_MODEL") or "gemini-3.5-flash").strip()
+    fallback_models = ("gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite")
     candidate_models = list(dict.fromkeys([chosen_model, *fallback_models]))
 
     system_prompt_file = (
@@ -197,6 +201,7 @@ def curate_with_gemini(
                 contents=user_content,
                 config=gen_config,
             )
+            logger.info("Gemini 策展成功，使用模型：%s", candidate)
             break
         except (genai_errors.ServerError, genai_errors.ClientError) as exc:
             last_exc = exc

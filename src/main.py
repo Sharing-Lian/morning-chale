@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 from src.config_loader import load_feeds, load_taxonomy
 from src.curator import curate_mock, curate_with_gemini
 from src.fetcher import fetch_all_feeds
+from src.history import load_history, record_sent_digest
 from src.mailer import send_email
 from src.renderer import build_email_subject, render_html, render_plain_text
 
@@ -44,11 +45,14 @@ def run_pipeline(
     use_mock: bool = False,
     lookback_hours: int | None = None,
     output_dir: Path | None = None,
+    history_file: Path | None = None,
+    use_history: bool = True,
 ) -> tuple[Path, Path]:
     """执行完整简报流水线：配置加载 -> 抓取（或模拟） -> 策展 -> 渲染 -> 保存/发信。"""
     load_dotenv(PROJECT_ROOT / ".env")
     out_dir = output_dir or (PROJECT_ROOT / "output")
     out_dir.mkdir(parents=True, exist_ok=True)
+    hist_path = history_file or (PROJECT_ROOT / "data" / "sent_history.json")
 
     tz_name = os.getenv("DIGEST_TIMEZONE", "Asia/Shanghai").strip() or "Asia/Shanghai"
     hours = lookback_hours or int(os.getenv("DIGEST_LOOKBACK_HOURS", "36") or "36")
@@ -61,16 +65,23 @@ def run_pipeline(
         logging.info("运行模式：--mock（使用内置模拟新闻数据，跳过外部网络与大模型调用）")
         digest = curate_mock(taxonomy=taxonomy, issue_dt=issue_dt)
     else:
-        logging.info("开始并发抓取 %d 个原生 RSS 信源（时间窗 %d 小时）...", len(feeds), hours)
+        history_entries = load_history(hist_path) if use_history else []
+        logging.info("开始并发抓取 %d 个原生 RSS 信源（默认时间窗 %d 小时）...", len(feeds), hours)
         fetch_report = asyncio.run(
-            fetch_all_feeds(feeds=feeds, taxonomy=taxonomy, lookback_hours=hours)
+            fetch_all_feeds(
+                feeds=feeds,
+                taxonomy=taxonomy,
+                lookback_hours=hours,
+                history_entries=history_entries,
+            )
         )
         logging.info(
-            "抓取完成：成功 %d / %d 个源，保留候选条目 %d 条（屏蔽 %d 条，去重 %d 条）",
+            "抓取完成：成功 %d / %d 个源，保留候选条目 %d 条（屏蔽 %d 条，跨天去重 %d 条，同天去重 %d 条）",
             fetch_report.succeeded_feeds,
             fetch_report.total_feeds,
             len(fetch_report.articles),
             fetch_report.filtered_blocked_count,
+            fetch_report.filtered_history_count,
             fetch_report.deduped_count,
         )
         digest = curate_with_gemini(
@@ -89,10 +100,13 @@ def run_pipeline(
     logging.info("已生成预览产物：%s 与 %s", preview_path, json_path)
 
     if dry_run:
-        logging.info("--dry-run 已启用，跳过真实邮件发送。")
+        logging.info("--dry-run 已启用，跳过真实邮件发送与历史记录写入。")
     else:
         subject = build_email_subject(digest)
         send_email(subject=subject, html_body=html_content, plain_body=plain_content)
+        if not use_mock and use_history:
+            record_sent_digest(hist_path, digest)
+            logging.info("已更新 3 天跨天去重记录：%s", hist_path)
 
     return preview_path, json_path
 
@@ -130,6 +144,17 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="将运行日志同时写入指定文件",
     )
+    parser.add_argument(
+        "--history-file",
+        type=Path,
+        default=None,
+        help="自定义跨天去重记录路径（默认 data/sent_history.json）",
+    )
+    parser.add_argument(
+        "--no-history",
+        action="store_true",
+        help="禁用跨天历史去重",
+    )
     return parser.parse_args()
 
 
@@ -142,6 +167,8 @@ def main() -> int:
         use_mock=args.mock,
         lookback_hours=args.hours,
         output_dir=args.output_dir,
+        history_file=args.history_file,
+        use_history=not args.no_history,
     )
     return 0
 

@@ -29,6 +29,7 @@ feeds:
     language: "en"
     enabled: true
     timeout_seconds: 10
+    lookback_hours: 168
 
   # ==========================================
   # AI 与前沿科技 (ai_tech)
@@ -46,6 +47,7 @@ feeds:
     language: "en"
     enabled: true
     timeout_seconds: 10
+    lookback_hours: 72
 
   - name: "TechCrunch"
     category: "ai_tech"
@@ -84,6 +86,7 @@ feeds:
     language: "zh"
     enabled: true
     timeout_seconds: 10
+    lookback_hours: 72
 
   # ==========================================
   # 跨界与新视野 (horizon)
@@ -94,6 +97,7 @@ feeds:
     language: "en"
     enabled: true
     timeout_seconds: 10
+    lookback_hours: 96
 
   - name: "Quanta Magazine"
     category: "horizon"
@@ -101,6 +105,7 @@ feeds:
     language: "en"
     enabled: true
     timeout_seconds: 10
+    lookback_hours: 168
 
   - name: "少数派"
     category: "horizon"
@@ -108,3 +113,4 @@ feeds:
     language: "zh"
     enabled: true
     timeout_seconds: 10
+    lookback_hours: 72
