@@ -168,6 +168,12 @@ def test_renderer_escapes_html_and_builds_mobile_email(tmp_path: Path) -> None:
     assert "&#8599;" not in html_doc
     assert "↗" not in html_doc
 
+    # 天河暖纸邮件视觉与 4 张纪实配图断言（零 <script> 标签）
+    assert "#FAF6F0" in html_doc
+    assert "#8C2318" in html_doc
+    assert "<script" not in html_doc.lower()
+    assert html_doc.count("https://images.unsplash.com/photo-") == 4
+
     # 焦点条目单次加粗且不超过 25 字
     for section in digest.sections:
         for item in section.items:

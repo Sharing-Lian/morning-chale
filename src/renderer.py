@@ -12,6 +12,29 @@ from src.models import FinalDigest
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 _BOLD_PATTERN = re.compile(r"\*\*(.+?)\*\*")
 
+EMAIL_SECTION_MEDIA: dict[str, dict[str, str]] = {
+    "global": {
+        "url": "https://images.unsplash.com/photo-1514214246283-d427a95c5d2f?auto=format&fit=crop&w=1080&h=540&q=80",
+        "caption": "全球城市与国际会议天际线 · 纪实资料图",
+        "accent": "#8C2318",
+    },
+    "ai_tech": {
+        "url": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1080&h=540&q=80",
+        "caption": "精密算力芯片与现代数据基础设施 · 纪实资料图",
+        "accent": "#2D5A3D",
+    },
+    "business": {
+        "url": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1080&h=540&q=80",
+        "caption": "广州珠江新城与现代商业天际线 · 纪实资料图",
+        "accent": "#8C2318",
+    },
+    "horizon": {
+        "url": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1080&h=540&q=80",
+        "caption": "生态田野与自然前沿景观 · 纪实资料图",
+        "accent": "#2D5A3D",
+    },
+}
+
 
 def format_inline_emphasis(text: str) -> Markup:
     """先做 HTML 转义防止注入，再仅将 **...** 转为克制的纸媒加粗排版。"""
@@ -43,7 +66,7 @@ def render_html(
     )
     env.filters["emphasis"] = format_inline_emphasis
     template = env.get_template("email_digest.html")
-    return template.render(digest=digest)
+    return template.render(digest=digest, section_media=EMAIL_SECTION_MEDIA)
 
 
 def render_plain_text(digest: FinalDigest) -> str:
