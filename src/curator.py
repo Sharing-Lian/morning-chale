@@ -3,10 +3,12 @@ from __future__ import annotations
 import json
 import logging
 import os
+import time
 from datetime import datetime
 from pathlib import Path
 
 from google import genai
+from google.genai import errors as genai_errors
 from google.genai import types
 
 from src.models import (
@@ -167,6 +169,9 @@ def curate_with_gemini(
         raise RuntimeError("缺少 GEMINI_API_KEY 环境变量。本地调试请先配置或使用 --mock。")
 
     chosen_model = (model_name or os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite").strip()
+    fallback_models = ("gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash")
+    candidate_models = list(dict.fromkeys([chosen_model, *fallback_models]))
+
     system_prompt_file = (
         Path(prompt_path) if prompt_path else PROJECT_ROOT / "prompts" / "editor_prompt.md"
     )
@@ -174,16 +179,36 @@ def curate_with_gemini(
     user_content = build_curator_input(fetch_report, taxonomy)
 
     client = genai.Client(api_key=api_key)
-    response = client.models.generate_content(
-        model=chosen_model,
-        contents=user_content,
-        config=types.GenerateContentConfig(
-            system_instruction=system_instruction,
-            response_mime_type="application/json",
-            response_schema=CuratedDigestLLM,
-            temperature=0.35,
-        ),
+    gen_config = types.GenerateContentConfig(
+        system_instruction=system_instruction,
+        response_mime_type="application/json",
+        response_schema=CuratedDigestLLM,
+        temperature=0.35,
     )
+
+    response = None
+    last_exc: Exception | None = None
+    for idx, candidate in enumerate(candidate_models):
+        try:
+            if idx > 0:
+                logger.info("切换备用 Gemini 模型重试：%s", candidate)
+            response = client.models.generate_content(
+                model=candidate,
+                contents=user_content,
+                config=gen_config,
+            )
+            break
+        except (genai_errors.ServerError, genai_errors.ClientError) as exc:
+            last_exc = exc
+            code = getattr(exc, "code", None)
+            if isinstance(exc, genai_errors.ClientError) and code not in (404, 429):
+                raise
+            logger.warning("Gemini 模型 [%s] 暂不可用 (code=%s)，准备回退重试: %s", candidate, code, exc)
+            if idx < len(candidate_models) - 1:
+                time.sleep(3)
+
+    if response is None:
+        raise last_exc or RuntimeError("所有候选 Gemini 模型均调用失败。")
 
     parsed: CuratedDigestLLM | None = getattr(response, "parsed", None)
     if parsed is None:
