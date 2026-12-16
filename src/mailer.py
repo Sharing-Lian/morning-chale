@@ -93,7 +93,7 @@ def send_via_smtp(
 def send_email(subject: str, html_body: str, plain_body: str) -> None:
     """按环境变量 MAIL_PROVIDER 分发邮件。"""
     provider = (os.getenv("MAIL_PROVIDER") or "resend").strip().lower()
-    mail_from = (os.getenv("MAIL_FROM") or "Morning Chale <onboarding@resend.dev>").strip()
+    mail_from = (os.getenv("MAIL_FROM") or "Chale Xie <onboarding@resend.dev>").strip()
     recipients = _parse_recipients(os.getenv("MAIL_TO") or "")
 
     if provider == "resend":
