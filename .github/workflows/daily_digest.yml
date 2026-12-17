@@ -85,7 +85,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/index.html
-            git commit -m "chore(web): update daily Tianhe web digest [skip ci]"
+            git commit -m "chore(web): update daily Tianhe web digest"
             git push
           fi
 
