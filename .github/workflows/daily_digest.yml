@@ -1,13 +1,11 @@
 name: Morning Chale Daily Digest
 
 on:
-  schedule:
-    # 每天 UTC 22:28 触发一次（GitHub Actions cron 最小精度为分钟，不支持秒级配置）：
-    #   - 北京时间 (UTC+8) = 次日 06:28
-    #   - 东京时间 (UTC+9) = 次日 07:28
-    # 换算公式：目标北京时间(24h制) - 8 = UTC 小时（跨日则 +24）。
-    # 例如想改到北京时间 07:00 -> '0 23 * * *'；想改到北京时间 08:30 -> '30 0 * * *'。
-    - cron: "28 22 * * *"
+  # 已改由外部云端定时服务 cron-job.org 每天 06:28 (Asia/Shanghai) 准点调用 workflow_dispatch 触发，
+  # 以避免 GitHub Actions 免费 schedule 高峰延迟（曾延迟 3 小时）并防止重复发送两封邮件。
+  # 如需改回 GitHub 内置定时，取消下方 schedule 注释即可：
+  # schedule:
+  #   - cron: "28 22 * * *"
 
   workflow_dispatch:
     inputs:
