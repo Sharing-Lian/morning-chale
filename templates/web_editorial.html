@@ -1175,22 +1175,44 @@
       // =========================================================================
       // 5. 渲染引擎：将当期数据渲染至 6 大纯净无股市模块 + 方案 B 四板块纪实配图
       // =========================================================================
-      function buildMediaFigureHTML(slotKey) {
+      function escapeHtmlAttr(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function buildMediaFigureHTML(slotKey, issue) {
         const asset = MEDIA_ASSETS[slotKey];
         if (!asset) return '';
         const agriClass = asset.isAgri ? 'is-agri' : '';
+        const override = issue && issue.media && issue.media[slotKey];
+        const photoUrl = (override && typeof override.photoUrl === 'string' && /^https:\/\//i.test(override.photoUrl.trim()))
+          ? override.photoUrl.trim()
+          : asset.photoUrl;
+        const caption = (override && typeof override.caption === 'string' && override.caption.trim())
+          ? override.caption.trim()
+          : asset.caption;
+        const badge = (override && typeof override.badge === 'string' && override.badge.trim())
+          ? override.badge.trim()
+          : 'PRESS PHOTO';
+        const safeUrl = escapeHtmlAttr(photoUrl);
+        const safeCaption = escapeHtmlAttr(caption);
+        const safeBadge = escapeHtmlAttr(badge);
 
-        // 方案 B 定稿：四大核心板块降饱和度纪实摄影 + 防破图自动回退版画 SVG
+        // 方案 B 定稿：优先当期动态新闻原图 / 每日轮换纪实图 + 防破图自动回退版画 SVG
         return `
           <figure class="editorial-figure ${agriClass}">
             <div>
-              <img src="${asset.photoUrl}" alt="${asset.caption}" loading="lazy" referrerpolicy="no-referrer"
+              <img src="${safeUrl}" alt="${safeCaption}" loading="lazy" referrerpolicy="no-referrer"
                    class="${asset.aspectClass}"
                    onerror="window.handleEditorialImgError(this, '${slotKey}')" />
             </div>
             <figcaption class="mt-2 flex items-center justify-between gap-2 text-[12px] leading-relaxed" style="color: var(--ink-muted);">
-              <span>${asset.caption}</span>
-              <span class="font-monoData text-[10px] uppercase tracking-wider shrink-0">PRESS PHOTO</span>
+              <span>${safeCaption}</span>
+              <span class="font-monoData text-[10px] uppercase tracking-wider shrink-0">${safeBadge}</span>
             </figcaption>
           </figure>
         `;
@@ -1252,7 +1274,7 @@
         const worldItems = issue.articles.filter(a => a.section === 'world');
         document.getElementById('container-world').innerHTML = worldItems.map((item, idx) => {
           const isRead = readSet.has(item.id);
-          const leadMediaHTML = item.isLead ? buildMediaFigureHTML('world') : '';
+          const leadMediaHTML = item.isLead ? buildMediaFigureHTML('world', issue) : '';
           return `
             <article id="${item.id}" data-article-id="${item.id}" data-section="world"
                      class="news-item ${isRead ? 'is-read' : ''} ${idx > 0 ? 'pt-7 border-t rule-hairline' : ''} ${idx < worldItems.length - 1 ? 'pb-7' : ''}">
@@ -1274,9 +1296,9 @@
         }).join('');
 
         // 渲染 02 右栏（广州本地代表图槽位）、03（科技代表图槽位）、04（农业代表图槽位）
-        document.getElementById('slot-media-china').innerHTML = buildMediaFigureHTML('china');
-        document.getElementById('slot-media-tech').innerHTML = buildMediaFigureHTML('tech');
-        document.getElementById('slot-media-agri').innerHTML = buildMediaFigureHTML('agri');
+        document.getElementById('slot-media-china').innerHTML = buildMediaFigureHTML('china', issue);
+        document.getElementById('slot-media-tech').innerHTML = buildMediaFigureHTML('tech', issue);
+        document.getElementById('slot-media-agri').innerHTML = buildMediaFigureHTML('agri', issue);
 
         // 渲染 02 右栏：中国与广州本地
         const chinaItems = issue.articles.filter(a => a.section === 'china');

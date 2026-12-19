@@ -11,6 +11,7 @@ from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
 
+from src.media_resolver import build_fallback_section_media
 from src.models import (
     BriefingPointLLM,
     CuratedDigestLLM,
@@ -114,7 +115,11 @@ def resolve_and_validate_digest(
                     seen_urls.add(art.url)
                     seen_sources.add(source_key)
                     valid_sources.append(
-                        SourceLink(source_name=art.source_name, url=art.url)
+                        SourceLink(
+                            source_name=art.source_name,
+                            url=art.url,
+                            image_url=art.image_url,
+                        )
                     )
 
                 if not valid_sources:
@@ -207,6 +212,7 @@ def resolve_and_validate_digest(
         total_feeds=fetch_report.total_feeds,
         succeeded_feeds=fetch_report.succeeded_feeds,
         failed_feed_names=failed_names,
+        section_media=build_fallback_section_media(issue_dt),
         is_mock=is_mock,
     )
 

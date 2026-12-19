@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import html
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
+from src.media_resolver import build_fallback_section_media
 from src.models import FinalDigest
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -62,6 +64,36 @@ def build_email_subject(digest: FinalDigest) -> str:
     return f"{prefix}{digest.brand_display}｜{digest.issue_date_zh} · {digest.daily_pulse[:28]}"
 
 
+def _build_template_section_media(digest: FinalDigest) -> dict[str, dict[str, str]]:
+    """优先使用当期已解析的动态配图（新闻原图优先），缺失时按生成日期轮换精选图池。"""
+    source_map = digest.section_media
+    if not source_map:
+        try:
+            ref_dt = datetime.fromisoformat(digest.generated_at_iso)
+        except Exception:
+            ref_dt = datetime.now(timezone.utc)
+        source_map = build_fallback_section_media(ref_dt)
+
+    rendered: dict[str, dict[str, str]] = {}
+    for key, media in source_map.items():
+        rendered[key] = {
+            "url": media.url,
+            "caption": media.caption,
+            "accent": media.accent,
+        }
+
+    # 兼容旧分类 key
+    if "world" in rendered and "global" not in rendered:
+        rendered["global"] = rendered["world"]
+    if "tech" in rendered and "ai_tech" not in rendered:
+        rendered["ai_tech"] = {**rendered["tech"], "accent": "#2B5947"}
+    if "china" in rendered and "business" not in rendered:
+        rendered["business"] = rendered["china"]
+    if "agritech" in rendered and "horizon" not in rendered:
+        rendered["horizon"] = rendered["agritech"]
+    return rendered
+
+
 def render_html(
     digest: FinalDigest,
     template_dir: Path | str | None = None,
@@ -76,7 +108,10 @@ def render_html(
     )
     env.filters["emphasis"] = format_inline_emphasis
     template = env.get_template("email_digest.html")
-    return template.render(digest=digest, section_media=EMAIL_SECTION_MEDIA)
+    return template.render(
+        digest=digest,
+        section_media=_build_template_section_media(digest),
+    )
 
 
 def render_plain_text(digest: FinalDigest) -> str:

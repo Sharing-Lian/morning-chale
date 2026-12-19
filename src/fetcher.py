@@ -7,6 +7,7 @@ import html
 import logging
 import re
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlparse
 
 import feedparser
 import httpx
@@ -25,6 +26,154 @@ _DEFAULT_HEADERS = {
     ),
     "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
 }
+
+
+_JUNK_IMAGE_KEYWORDS = (
+    "pixel",
+    "tracker",
+    "beacon",
+    "doubleclick",
+    "gravatar",
+    "avatar",
+    "emoji",
+    "smilies",
+    "1x1",
+    "spacer",
+    "scorecardresearch",
+    "feeds.feedburner.com",
+    "/logo",
+    "/icon",
+    "favicon",
+    "badge",
+)
+_BLOCKED_IMAGE_EXTS = (".svg", ".ico", ".gif")
+_NON_IMAGE_EXTS = (".mp4", ".webm", ".mov", ".mp3", ".wav", ".m4a", ".ogg", ".pdf", ".xml", ".json", ".html")
+
+
+def _parse_dim(val: object) -> int | None:
+    if val is None:
+        return None
+    m = re.search(r"\d+", str(val))
+    if not m:
+        return None
+    try:
+        return int(m.group(0))
+    except ValueError:
+        return None
+
+
+def is_candidate_image_url(url: str | None) -> bool:
+    """过滤非 HTTPS、矢量/动图/图标及广告追踪像素等低质量图片 URL。"""
+    if not url:
+        return False
+    cleaned = url.strip()
+    if not cleaned:
+        return False
+    lower = cleaned.lower()
+    if "data:" in lower or not lower.startswith("https://"):
+        return False
+    parsed = urlparse(cleaned)
+    if not parsed.netloc:
+        return False
+    path_lower = (parsed.path or "").lower()
+    if path_lower.endswith(_BLOCKED_IMAGE_EXTS) or path_lower.endswith(_NON_IMAGE_EXTS):
+        return False
+    haystack = f"{parsed.netloc.lower()}{path_lower}?{(parsed.query or '').lower()}"
+    if any(kw in haystack for kw in _JUNK_IMAGE_KEYWORDS):
+        return False
+    return True
+
+
+def _extract_entry_image(entry: dict) -> str:
+    """按优先级提取单条 RSS/Atom 条目自带的高质量新闻配图 URL。"""
+    # 1. media:content（优先显式 image 且尺寸最大）
+    media_content = entry.get("media_content") or []
+    mc_candidates: list[tuple[int, str]] = []
+    if isinstance(media_content, list):
+        for item in media_content:
+            if not isinstance(item, dict):
+                continue
+            url = str(item.get("url") or "").strip()
+            if not is_candidate_image_url(url):
+                continue
+            medium = str(item.get("medium") or "").lower()
+            mime = str(item.get("type") or "").lower()
+            if medium and medium != "image":
+                continue
+            if mime and not mime.startswith("image/"):
+                continue
+            width = _parse_dim(item.get("width"))
+            height = _parse_dim(item.get("height"))
+            if (width is not None and width < 280) or (height is not None and height < 160):
+                continue
+            mc_candidates.append((width or 0, url))
+    if mc_candidates:
+        mc_candidates.sort(key=lambda pair: pair[0], reverse=True)
+        return mc_candidates[0][1]
+
+    # 2. media:thumbnail（优先尺寸最大）
+    media_thumbs = entry.get("media_thumbnail") or []
+    mt_candidates: list[tuple[int, str]] = []
+    if isinstance(media_thumbs, list):
+        for item in media_thumbs:
+            if not isinstance(item, dict):
+                continue
+            url = str(item.get("url") or "").strip()
+            if not is_candidate_image_url(url):
+                continue
+            width = _parse_dim(item.get("width"))
+            height = _parse_dim(item.get("height"))
+            if (width is not None and width < 280) or (height is not None and height < 160):
+                continue
+            mt_candidates.append((width or 0, url))
+    if mt_candidates:
+        mt_candidates.sort(key=lambda pair: pair[0], reverse=True)
+        return mt_candidates[0][1]
+
+    # 3. enclosures 与 links(rel=enclosure) 图片
+    for list_key in ("enclosures", "links"):
+        items = entry.get(list_key) or []
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            if list_key == "links" and str(item.get("rel") or "").lower() != "enclosure":
+                continue
+            mime = str(item.get("type") or "").lower()
+            if not mime.startswith("image/"):
+                continue
+            url = str(item.get("href") or item.get("url") or "").strip()
+            if is_candidate_image_url(url):
+                return url
+
+    # 4. 正文 HTML 首张合规 <img>
+    html_blobs: list[str] = []
+    contents = entry.get("content") or []
+    if isinstance(contents, list) and contents and isinstance(contents[0], dict):
+        val = contents[0].get("value")
+        if val:
+            html_blobs.append(str(val))
+    for field in ("summary", "description"):
+        val = entry.get(field)
+        if val:
+            html_blobs.append(str(val))
+
+    for blob in html_blobs:
+        if "<img" not in blob.lower():
+            continue
+        soup = BeautifulSoup(blob, "html.parser")
+        for img in soup.find_all("img"):
+            width = _parse_dim(img.get("width"))
+            height = _parse_dim(img.get("height"))
+            if (width is not None and width < 280) or (height is not None and height < 160):
+                continue
+            for attr in ("src", "data-src"):
+                raw_src = img.get(attr)
+                if raw_src and is_candidate_image_url(str(raw_src)):
+                    return str(raw_src).strip()
+
+    return ""
 
 
 def clean_html(raw_html: str | None, max_len: int = 650) -> str:
@@ -56,13 +205,19 @@ def is_blocked(title: str, summary: str, blocked_keywords: list[str]) -> bool:
 def deduplicate_articles(
     articles: list[RawArticle], similarity_threshold: float = 0.78
 ) -> list[RawArticle]:
-    """按规范化 URL 精确去重 + 标题相似度模糊去重，保留摘要更丰富的一条。"""
+    """按规范化 URL 精确去重 + 标题相似度模糊去重，保留摘要更丰富的一条，并尽量保留可用配图。"""
     by_url: dict[str, RawArticle] = {}
     for article in articles:
         canon = canonicalize_url(article.url) or article.url
         existing = by_url.get(canon)
-        if existing is None or len(article.summary) > len(existing.summary):
+        if existing is None:
             by_url[canon] = article
+        elif len(article.summary) > len(existing.summary):
+            if not article.image_url and existing.image_url:
+                article = article.model_copy(update={"image_url": existing.image_url})
+            by_url[canon] = article
+        elif not existing.image_url and article.image_url:
+            by_url[canon] = existing.model_copy(update={"image_url": article.image_url})
 
     kept: list[RawArticle] = []
     kept_norm_titles: list[str] = []
@@ -83,9 +238,14 @@ def deduplicate_articles(
             kept.append(candidate)
             kept_norm_titles.append(norm_title)
         else:
-            if len(candidate.summary) > len(kept[matched_idx].summary):
+            existing = kept[matched_idx]
+            if len(candidate.summary) > len(existing.summary):
+                if not candidate.image_url and existing.image_url:
+                    candidate = candidate.model_copy(update={"image_url": existing.image_url})
                 kept[matched_idx] = candidate
                 kept_norm_titles[matched_idx] = norm_title
+            elif not existing.image_url and candidate.image_url:
+                kept[matched_idx] = existing.model_copy(update={"image_url": candidate.image_url})
 
     return kept
 
@@ -142,6 +302,7 @@ def parse_feed_bytes(
             category=feed.category,
             language=feed.language,
             published_at=published_at,
+            image_url=_extract_entry_image(entry),
         )
         if published_at is None:
             undated_articles.append(article)

@@ -15,6 +15,7 @@ from src.curator import curate_mock, curate_with_gemini
 from src.fetcher import fetch_all_feeds
 from src.history import load_history, record_sent_digest
 from src.mailer import send_email
+from src.media_resolver import resolve_section_media
 from src.renderer import build_email_subject, render_html, render_plain_text
 from src.web_publisher import DEFAULT_WEB_TEMPLATE_PATH, render_web_editorial
 
@@ -91,6 +92,10 @@ def run_pipeline(
             taxonomy=taxonomy,
             issue_dt=issue_dt,
         )
+        resolved_media = asyncio.run(
+            resolve_section_media(digest=digest, issue_dt=issue_dt)
+        )
+        digest = digest.model_copy(update={"section_media": resolved_media})
 
     html_content = render_html(digest)
     plain_content = render_plain_text(digest)

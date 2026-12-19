@@ -326,13 +326,34 @@ def build_web_issue_from_digest(
     else:
         ahead = copy.deepcopy(base_issue.get("ahead", []))[:3]
 
-    return {
+    web_issue: dict[str, Any] = {
         "id": issue_id,
         "dateLabel": date_label,
         "briefing": briefing,
         "articles": combined_articles,
         "ahead": ahead,
     }
+
+    if digest.section_media:
+        web_key_map = {
+            "world": "world",
+            "china": "china",
+            "tech": "tech",
+            "agritech": "agri",
+        }
+        media_payload: dict[str, dict[str, str]] = {}
+        for py_key, web_key in web_key_map.items():
+            sec_media = digest.section_media.get(py_key)
+            if sec_media is not None and sec_media.url:
+                media_payload[web_key] = {
+                    "photoUrl": sec_media.url,
+                    "caption": sec_media.caption,
+                    "badge": "NEWS PHOTO" if sec_media.is_live_photo else "PRESS PHOTO",
+                }
+        if media_payload:
+            web_issue["media"] = media_payload
+
+    return web_issue
 
 
 def render_web_editorial(

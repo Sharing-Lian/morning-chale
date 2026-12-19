@@ -384,3 +384,194 @@ def test_weather_and_lunar_calendar_helpers() -> None:
     }
     assert format_open_meteo_payload(payload) == "11°–14°C · 湿度 82% · 小雨 · 降水 90% 建议带伞"
 
+
+def test_rss_image_extraction_and_junk_filter() -> None:
+    from src.fetcher import is_candidate_image_url
+
+    assert not is_candidate_image_url("http://insecure.example.com/a.jpg")
+    assert not is_candidate_image_url("https://example.com/logo.svg")
+    assert not is_candidate_image_url("https://example.com/images/pixel.png")
+    assert not is_candidate_image_url("https://feeds.feedburner.com/~r/test/1.jpg")
+    assert is_candidate_image_url("https://media.example.com/news/photo-1200.jpg")
+
+    rss_xml = b"""<?xml version="1.0" encoding="UTF-8"?>
+    <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>ImgFeed</title>
+      <item>
+        <title>Story With Media Content</title>
+        <link>https://example.com/s1</link>
+        <description>Body text</description>
+        <pubDate>Wed, 16 Dec 2026 02:00:00 GMT</pubDate>
+        <media:content url="https://cdn.example.com/small.jpg" medium="image" width="120" height="80"/>
+        <media:content url="https://cdn.example.com/mid.jpg" medium="image" width="600" height="338"/>
+        <media:content url="https://cdn.example.com/hero.jpg" medium="image" width="1200" height="675"/>
+      </item>
+      <item>
+        <title>Story With Thumbnail</title>
+        <link>https://example.com/s2</link>
+        <description>Body text</description>
+        <pubDate>Wed, 16 Dec 2026 02:00:00 GMT</pubDate>
+        <media:thumbnail url="https://cdn.example.com/thumb.jpg" width="800" height="450"/>
+      </item>
+      <item>
+        <title>Story With Enclosure</title>
+        <link>https://example.com/s3</link>
+        <description>Body text</description>
+        <pubDate>Wed, 16 Dec 2026 02:00:00 GMT</pubDate>
+        <enclosure url="https://cdn.example.com/enc.jpg" length="12345" type="image/jpeg"/>
+      </item>
+      <item>
+        <title>Story With Inline Img</title>
+        <link>https://example.com/s4</link>
+        <description>&lt;img src="https://cdn.example.com/pixel.png" width="1"/&gt;&lt;img src="https://cdn.example.com/logo.svg"/&gt;&lt;img src="https://cdn.example.com/inline-hero.jpg" width="640"/&gt;&lt;p&gt;Body&lt;/p&gt;</description>
+        <pubDate>Wed, 16 Dec 2026 02:00:00 GMT</pubDate>
+      </item>
+    </channel></rss>"""
+
+    feed = FeedConfig(name="ImgFeed", category="world", url="https://example.com/rss")
+    cutoff = datetime(2026, 12, 15, 0, 0, tzinfo=timezone.utc)
+    articles, raw_count = parse_feed_bytes(rss_xml, feed, cutoff)
+    assert raw_count == 4
+    by_title = {a.title: a.image_url for a in articles}
+    assert by_title["Story With Media Content"] == "https://cdn.example.com/hero.jpg"
+    assert by_title["Story With Thumbnail"] == "https://cdn.example.com/thumb.jpg"
+    assert by_title["Story With Enclosure"] == "https://cdn.example.com/enc.jpg"
+    assert by_title["Story With Inline Img"] == "https://cdn.example.com/inline-hero.jpg"
+
+    # 去重合并时应保留可用配图
+    a_no_img = RawArticle(
+        title="Global semiconductor supply chain agreement announced today",
+        url="https://example.com/chip-1",
+        summary="A much longer detailed summary text for this semiconductor agreement.",
+        source_name="Source A",
+        category="tech",
+    )
+    a_with_img = RawArticle(
+        title="Global semiconductor supply chain agreement announced today!",
+        url="https://example.com/chip-2",
+        summary="Short.",
+        source_name="Source B",
+        category="tech",
+        image_url="https://cdn.example.com/chip.jpg",
+    )
+    merged = deduplicate_articles([a_no_img, a_with_img])
+    assert len(merged) == 1
+    assert merged[0].image_url == "https://cdn.example.com/chip.jpg"
+
+
+def test_curated_pool_daily_rotation() -> None:
+    from datetime import date
+    from src.media_resolver import CURATED_PHOTO_POOLS, build_fallback_section_media
+
+    for key in ("world", "china", "tech", "agritech"):
+        assert len(CURATED_PHOTO_POOLS[key]) == 6
+
+    day1 = build_fallback_section_media(date(2026, 12, 16))
+    day2 = build_fallback_section_media(date(2026, 12, 17))
+    assert set(day1.keys()) == {"world", "china", "tech", "agritech"}
+    for key in ("world", "china", "tech", "agritech"):
+        assert day1[key].url != day2[key].url
+        assert day1[key].is_live_photo is False
+        assert "Unsplash" in day1[key].caption
+
+
+def test_media_resolver_live_priority_og_fallback_and_dedup() -> None:
+    import asyncio
+    import httpx
+    from src.media_resolver import resolve_section_media
+
+    taxonomy = load_taxonomy()
+    issue_dt = datetime(2026, 12, 19, 6, 30, tzinfo=timezone(timedelta(hours=8)))
+    digest = curate_mock(taxonomy=taxonomy, issue_dt=issue_dt)
+
+    # 设定 4 个场景：
+    # - world: RSS 直接提供有效 JPEG 原图
+    # - china: RSS 无图，文章页 og:image 提供有效 PNG 原图
+    # - tech: RSS 提供的图与 world 相同（应被去重），次条是损坏的 HTML 伪图 -> 回退图池
+    # - agritech: RSS 提供过小追踪图 (<8KB) 且文章页无 og:image -> 回退图池
+    world_img = "https://img.example.com/world-live.jpg"
+    china_page = "https://news.example.com/china-lead"
+    china_og_img = "https://img.example.com/china-og.png"
+    tech_dup_img = world_img
+    tech_bad_img = "https://img.example.com/not-an-image.jpg"
+    agri_tiny_img = "https://img.example.com/tiny.jpg"
+
+    sec_map = {s.key: s for s in digest.sections}
+    sec_map["world"].items[0].sources[0].image_url = world_img
+    sec_map["china"].items[0].sources[0].url = china_page
+    sec_map["china"].items[0].sources[0].image_url = ""
+    sec_map["tech"].items[0].sources[0].image_url = tech_dup_img
+    sec_map["tech"].items[0].sources[0].url = "https://news.example.com/tech-lead"
+    sec_map["tech"].items[1].sources[0].image_url = tech_bad_img
+    sec_map["tech"].items[1].sources[0].url = "https://news.example.com/tech-2"
+    sec_map["agritech"].items[0].sources[0].image_url = agri_tiny_img
+    sec_map["agritech"].items[0].sources[0].url = "https://news.example.com/agri-lead"
+    sec_map["agritech"].items[1].sources[0].url = "https://news.example.com/agri-2"
+
+    jpeg_payload = b"\xff\xd8\xff\xe0" + b"0" * 12000
+    png_payload = b"\x89PNG\r\n\x1a\n" + b"0" * 12000
+    tiny_jpeg = b"\xff\xd8\xff\xe0" + b"0" * 200
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        u = str(request.url)
+        if u == world_img:
+            return httpx.Response(200, headers={"content-type": "image/jpeg"}, content=jpeg_payload)
+        if u == china_page:
+            html = f'<html><head><meta property="og:image" content="{china_og_img}"/></head></html>'
+            return httpx.Response(200, headers={"content-type": "text/html; charset=utf-8"}, text=html)
+        if u == china_og_img:
+            return httpx.Response(200, headers={"content-type": "image/png"}, content=png_payload)
+        if u == tech_bad_img:
+            return httpx.Response(200, headers={"content-type": "text/html"}, text="<html>blocked</html>")
+        if u == agri_tiny_img:
+            return httpx.Response(200, headers={"content-type": "image/jpeg"}, content=tiny_jpeg)
+        return httpx.Response(404)
+
+    async def _run() -> dict:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as mock_client:
+            return await resolve_section_media(digest, issue_dt, client=mock_client)
+
+    resolved = asyncio.run(_run())
+    assert resolved["world"].url == world_img
+    assert resolved["world"].is_live_photo is True
+    assert resolved["world"].caption.startswith("新闻现场 · ")
+
+    assert resolved["china"].url == china_og_img
+    assert resolved["china"].is_live_photo is True
+
+    assert resolved["tech"].is_live_photo is False
+    assert resolved["tech"].url != world_img
+    assert "images.unsplash.com/photo-" in resolved["tech"].url
+
+    assert resolved["agritech"].is_live_photo is False
+    assert "images.unsplash.com/photo-" in resolved["agritech"].url
+    assert resolved["agritech"].accent == "#2D5A3D"
+
+
+def test_web_editorial_injects_dynamic_media(tmp_path: Path) -> None:
+    from src.models import SectionMedia
+    from src.web_publisher import DEFAULT_WEB_TEMPLATE_PATH, extract_default_issue, render_web_editorial
+
+    taxonomy = load_taxonomy()
+    issue_dt = datetime(2026, 12, 19, 6, 30, tzinfo=timezone(timedelta(hours=8)))
+    digest = curate_mock(taxonomy=taxonomy, issue_dt=issue_dt)
+    digest.section_media["world"] = SectionMedia(
+        url="https://img.example.com/live-world.jpg",
+        caption='新闻现场 · 《测试"转义"》 / BBC',
+        accent="#8C2318",
+        is_live_photo=True,
+        source_name="BBC",
+    )
+
+    out_path = tmp_path / "dynamic_web.html"
+    render_web_editorial(DEFAULT_WEB_TEMPLATE_PATH, out_path, digest=digest)
+    html_text = out_path.read_text(encoding="utf-8")
+    issue = extract_default_issue(html_text)
+    assert issue["media"]["world"]["photoUrl"] == "https://img.example.com/live-world.jpg"
+    assert issue["media"]["world"]["badge"] == "NEWS PHOTO"
+    assert issue["media"]["agri"]["badge"] == "PRESS PHOTO"
+    assert "escapeHtmlAttr" in html_text
+    assert "MEDIA_ASSETS" in html_text
+    assert "EDITORIAL_SVGS" in html_text
+    assert "handleEditorialImgError" in html_text
+    assert "buildMediaFigureHTML('world', issue)" in html_text
+

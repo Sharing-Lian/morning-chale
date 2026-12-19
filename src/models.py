@@ -62,6 +62,7 @@ class RawArticle(BaseModel):
     category: str
     language: str = "en"
     published_at: datetime | None = None
+    image_url: str = ""
 
 
 class FeedFetchResult(BaseModel):
@@ -197,6 +198,15 @@ class CuratedDigestLLM(BaseModel):
 class SourceLink(BaseModel):
     source_name: str
     url: str
+    image_url: str = ""
+
+
+class SectionMedia(BaseModel):
+    url: str
+    caption: str
+    accent: str = "#8C2318"
+    is_live_photo: bool = False
+    source_name: str = ""
 
 
 class DigestItem(BaseModel):
@@ -236,4 +246,5 @@ class FinalDigest(BaseModel):
     total_feeds: int
     succeeded_feeds: int
     failed_feed_names: list[str] = Field(default_factory=list)
+    section_media: dict[str, SectionMedia] = Field(default_factory=dict)
     is_mock: bool = False
