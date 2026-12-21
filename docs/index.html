@@ -648,24 +648,24 @@
      * =========================================================================
      */
     const DEFAULT_ISSUE = {
-      "id": "2026-12-21",
-      "dateLabel": "06:00 CST · 公历 2026年12月21日 星期一 · 农历冬月十三",
+      "id": "2026-12-22",
+      "dateLabel": "06:00 CST · 公历 2026年12月22日 星期二 · 农历冬月十四",
       "briefing": [
             {
                   "index": "01",
-                  "text": "乌军袭击克里米亚大桥致铁路中断，贝鲁特爆发大规模示威；中国深化科研资助体制治理。",
+                  "text": "美国国会两党全票通过出口管制法案封堵高端 AI 芯片，联合国秘书长遴选僵局迎过渡人选。",
                   "targetId": "news-1",
                   "isAgri": false
             },
             {
                   "index": "02",
-                  "text": "美参院通过半导体出口管制法案，DeepSeek 开源 3FS 系统，OpenAI 挑战数学难题。",
+                  "text": "微软罕见抨击头部 AI 实验室安全失职，开发工具首度遭遇零点击代码执行漏洞威胁。",
                   "targetId": "news-6",
                   "isAgri": false
             },
             {
                   "index": "03",
-                  "text": "《Nature Food》评估 GLP-1 药物对食物系统碳排放影响，研究揭示野生肉类病原体局部化特征。",
+                  "text": "生物育种成功让高产能源作物茎叶产油，精准花粉营养方案使越冬蜂群损失率几近减半。",
                   "targetId": "news-10",
                   "isAgri": true
             }
@@ -675,168 +675,166 @@
                   "id": "news-1",
                   "section": "world",
                   "tag": "地缘动态",
-                  "title": "乌军再度袭击克里米亚大桥 铁路交通全面暂停",
-                  "summary": "乌克兰军方对连接俄罗斯本土与克里米亚半岛的克里米亚大桥发动了新一轮轮番打击。大桥铁路交通已全面暂停，救援与检测团队正在评估关键结构的破坏程度，这使得俄军在前线的后勤补给链路再次面临严峻挑战。",
-                  "source": "BBC News World · NYT World",
-                  "url": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
+                  "title": "美众议院全票通过出口管制现代化法案 进一步封堵先进 AI 芯片与制造设备",
+                  "summary": "美国众议院紧随参议院步伐，全票表决通过《出口管制现代化法案》（Export Controls Modernization Act），旨在全面收紧对华尖端人工智能（AI）芯片及半导体制造设备的出口审批。该立法直接承接此前英伟达（Nvidia）合规风波所引发的国会反弹，展现出华盛顿两党在构筑先进算力技术高墙上的高度共识。该法案彻底固化了对先进制程技术的跨党派严管态势，分析人士普遍认为这将加速全球硬科技供应链的阵营分化。",
+                  "source": "The Guardian World · BBC News World",
+                  "url": "https://www.theguardian.com/us-news/live/2026/dec/21/house-vote-chips-nvidia-huang-schumer-warren-booker-trump-china-ai-security-latest-news-updates",
                   "isLead": true,
-                  "metric": "铁路交通暂停"
+                  "metric": "两党一致通过"
             },
             {
                   "id": "news-2",
                   "section": "world",
-                  "tag": "地缘动态",
-                  "title": "黎巴嫩贝鲁特爆发大规模示威 真主党支持者封锁街头",
-                  "summary": "超过 15 万名真主党支持者涌入黎巴嫩首都贝鲁特市中心，举行数周以来规模最大的抗议集会。示威引发近二十年来最严峻的政局对峙，抗议者强烈谴责政府近期针对真主党武装施加的限制与政治打压。",
-                  "source": "BBC News World · NYT World",
-                  "url": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss",
+                  "tag": "多边外交",
+                  "title": "联合国秘书长遴选陷入英阿外交僵局 资深副秘书长波拉德出任过渡期掌门",
+                  "summary": "由于英国对阿联酋籍候选人努赛贝（Lana Nusseibeh）投下反对票，联合国安理会（UNSC）关于下一任秘书长人选的角逐彻底陷入机制性停滞。为确保机构正常运转，安理会于周一紧急任命负责管理战略、政策与合规事务的资深副秘书长凯瑟琳·波拉德（Catherine Pollard）出任为期两个月的过渡秘书长。这一临时任命折射出主要大国在多边机构核心领导权上的深层博弈，伦敦与阿布扎比之间的外交裂痕亦由此公开化。",
+                  "source": "The Guardian World · NYT World",
+                  "url": "https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh",
                   "isLead": false,
-                  "metric": "15万余人集会"
+                  "metric": "任期2个月"
             },
             {
                   "id": "news-3",
                   "section": "china",
-                  "tag": "数字安全",
-                  "title": "香港生产力促进局警示 AI 自动化泄密风险",
-                  "summary": "香港生产力促进局向企业发出警示，提醒中小企业在加速推进人工智能自动化时必须强化网络安全防护。近两个月已有750万条个人数据泄露，官方强调合规与安全防线将成为未来企业在大湾区生存的核心竞争力。",
+                  "tag": "大湾区治理",
+                  "title": "香港拟推数据泄露48小时强制通报机制 应对新型 AI 网络攻击潮",
+                  "summary": "香港特区立法会周一正式审议隐私条例修订草案，核心条款拟强制企业在遭遇数据外泄事故后 48 小时内完成官方通报与受害人预警。官方数据显示，过去两个月内本地受网络攻击波及的记录已超 750 万条，且多呈现高度自动化与 AI 化特征。该法案力图将大湾区核心金融枢纽的合规标准与国际严监管接轨，大幅压缩黑客利用外泄凭证实施二次利用的时间窗口。",
                   "source": "SCMP GBA & HK",
-                  "url": "https://www.scmp.com/news/hong-kong/society/article/3378743/hong-kong-businesses-warned-ai-automation-risks-data-leaks-hit-75-million",
+                  "url": "https://www.scmp.com/news/hong-kong/law-and-crime/article/3378894/48-hour-data-breach-reporting-rule-needed-counter-ai-attacks-official-says",
                   "roman": "I.",
-                  "metric": "750万条记录泄露"
+                  "metric": "48小时通报"
             },
             {
                   "id": "news-4",
                   "section": "china",
-                  "tag": "科技政策",
-                  "title": "中国科技反腐风暴延伸至民用科研资助领域",
-                  "summary": "中央纪监部门在三周内相继通报了国家科技部与国家自然科学基金委三名关键官员被查。反腐网正从国防军工向民用科研延伸，直指科研资金分配与项目评审上中下游的关键卡点，推动科研体制深层治理。",
+                  "tag": "经贸规则",
+                  "title": "欧洲联盟就乳制品反补贴税向 WTO 提起诉讼 中欧经贸规则博弈再添焦点",
+                  "summary": "欧盟委员会周一正式在世界贸易组织（WTO）争端解决机制下对中国发起诉讼，指控中方此前对部分欧洲进口乳制品征收高达 11.7% 的反倾销反补贴关税缺乏事实依据。欧方宣称此举属于不符合多边贸易规则的惩罚性救济，旨在回应早先欧委会对华电动汽车加征关税的决定。这起诉讼标志着中欧农食贸易争端正式升级至多边裁判程序，双方围绕产业补贴与反制工具合法性的拉锯仍在深化。",
                   "source": "SCMP China",
-                  "url": "https://www.scmp.com/news/china/politics/article/3378441/china-widens-science-corruption-net-civilian-researchers-so-who-next",
+                  "url": "https://www.scmp.com/news/world/europe/article/3378904/eu-hits-china-wto-challenge-over-retaliatory-duties-european-dairy-products",
                   "roman": "II.",
-                  "metric": "3名关键官员被查"
+                  "metric": "关税达11.7%"
             },
             {
                   "id": "news-5",
                   "section": "china",
-                  "tag": "军事科技",
-                  "title": "航母福建舰隐形舰载机配装鹰击-15 超音速反舰导弹",
-                  "summary": "央视军事频道披露歼-15T 舰载机挂载新一代鹰击-15 超音速反舰导弹的演训画面。海军远海反舰打击半径迎来实质升级，这一兵器搭配将显著提升中国航母编队在第一、二岛链间的反介入与区域拒止能力。",
+                  "tag": "国防装备",
+                  "title": "大连造船厂卫星图像披露新型航母建造节点 第四条电磁弹射器现身",
+                  "summary": "最新商业卫星遥感图像显示，位于大连造船厂建造中的新一代大型水面舰艇（外界普遍称为 004 型）左舷斜角甲板位置清晰规划了第二条弹射轨道，使全舰电磁弹射器总数升至四条。该配置较福建舰再增一条，在甲板调度模式与高强度出动率指标上更接近现役顶级核动力超级航母。这一工程进展显示中国大甲板舰载机作业体系正在迅速成熟，重型战机与舰载固定翼预警机的连续甲板放飞瓶颈有望被实质性打破。",
                   "source": "SCMP China",
-                  "url": "https://www.scmp.com/news/china/military/article/3378483/chinas-fujian-carrier-expands-long-range-strike-mix-yj-15-supersonic-missile",
+                  "url": "https://www.scmp.com/news/china/military/article/3378881/fourth-catapult-chinas-type-004-signals-bid-match-us-supercarriers",
                   "roman": "III.",
-                  "metric": "超音速打击链路"
+                  "metric": "增设第4弹射位"
             },
             {
                   "id": "news-6",
                   "section": "tech",
-                  "tag": "半导体",
-                  "title": "美国参议院高票通过新一轮半导体出口管制法案",
-                  "summary": "美国参议院正式通过了新一轮限制先进半导体及制造设备出口的法案，众议院预计将于周一跟进表决。芯片管制法案范围进一步扩大至封测环节，意在强化对前沿 AI 芯片供应链全球流向的穿透式监管。",
+                  "tag": "AI 安全",
+                  "title": "微软 CEO 罕见发文公开批评 AI 实验室 斥其制造网络安全危机并借机牟利",
+                  "summary": "微软首席执行官萨蒂亚·纳德拉（Satya Nadella）周日在个人博客发表长文，直指当下一线大模型实验室在推动自动化推理能力落地的同时，未承担起对应的漏洞防护责任。他批评部分实验室不仅一手催生了新型自动化渗透与代码攻击风险，反而借机包装高价企业安全防护模型形成二次变现闭环。这篇表态暴露了基础模型提供方与平台集成巨头在安全权责上的根本分歧，或将倒逼业界确立模型发布前的防御性代码红线。",
                   "source": "TechCrunch",
-                  "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
-                  "metric": "参院审议通过"
+                  "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/"
             },
             {
                   "id": "news-7",
                   "section": "tech",
-                  "tag": "AI 基建",
-                  "title": "DeepSeek 开源超高性能分布式文件系统 3FS",
-                  "summary": "DeepSeek 团队正式在 GitHub 上开源了专为大模型训练与推理打造的高性能分布式文件系统 3FS。系统突破了海量算力集群的存储吞吐瓶颈，通过利用现代 NVMe 与 RDMA 网络架构，显著提升了前沿模型训练的数据读取效率。",
+                  "tag": "基础设施漏洞",
+                  "title": "Cursor 等主流 AI 原生开发工具曝出零点击 RCE 高危漏洞 仅凭打开文件夹即可接管终端",
+                  "summary": "网络安全研究团队披露，Cursor、Antigravity 与 Positron 等数款基于 VS Code 架构的新一代 AI 原生集成开发环境（IDE）存在重大设计缺陷。攻击者只需在开源仓库或工程目录中植入精心构筑的配置文件，受害者在仅完成常规文件夹打开动作、未执行任何代码的情况下即可触发远程代码执行（RCE）。这一漏洞颠覆了传统开发者对本地源码审查的安全信任边界，当前各维护方已紧急着手修复文件解析逻辑。",
                   "source": "Hacker News",
-                  "url": "https://github.com/deepseek-ai/3fs",
-                  "metric": "开源高性能存储"
+                  "url": "https://pluto.security/blog/ai-ides-zero-click-rce/",
+                  "metric": "零点击执行"
             },
             {
                   "id": "news-8",
                   "section": "tech",
-                  "tag": "基础模型",
-                  "title": "OpenAI 宣布其 AI 模型攻克千禧年数学难题",
-                  "summary": "OpenAI 发文称其最新研究模型成功解答了一道困扰数学界数十年的千禧年大奖难题。若被学界验证将树立 AI 符号推理新里程碑，目前顶级数学家团队正全力对该解答的推导逻辑与证明过程进行严苛验证。",
-                  "source": "The Verge",
-                  "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-                  "metric": "数学推理突破"
+                  "tag": "大模型演进",
+                  "title": "OpenAI 推出专用网络安全防护模型 适度松绑安全专员实战权限",
+                  "summary": "在历经数月的企业端反馈与博弈后，OpenAI 正式发布一款专门针对蓝军防御者的安全大模型，旨在协助工程师加快系统补丁编写与架构溯源。伴随新模型的发布，官方适度放宽了长期以来针对高危代码与逆向工程分析的严格生成禁令，赋予合规防守人员更深入的分析权限。此举标志着模型提供方正从纯粹机械拦截转向基于主体身份的动态防御策略，试图在合规底线与实用生产力之间寻找新平衡。",
+                  "source": "TechCrunch",
+                  "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
             },
             {
                   "id": "news-9",
                   "section": "tech",
-                  "tag": "AI 治理",
-                  "title": "开发者发起抵制 Anthropic 网络爬虫开源行动",
-                  "summary": "针对 Anthropic 爬虫未经授权大量抓取网站内容的行为，开源社区发起了拦截其 IP 段的规则库项目并引发广泛关注。内容创作者与 AI 巨头的版权博弈加剧，反映出互联网站点对于数据资产边界与防抓取机制的集体诉求升级。",
-                  "source": "Hacker News",
-                  "url": "https://github.com/LEXUGE/robotic",
-                  "metric": "GitHub 热门项目"
+                  "tag": "硬件制造",
+                  "title": "贝索斯参投初创车企 Slate Auto 启动量产 首款极简低成本纯电皮卡下线",
+                  "summary": "获得杰夫·贝索斯（Jeff Bezos）等知名资方背书的电动汽车初创企业 Slate Auto 周一宣布，其首款主打极简机械设计、剥离冗余中控软件的低成本纯电皮卡已在北美工厂正式启动量产下线。与当下主流车企竞逐大屏与全栈辅助驾驶的路径截然相反，Slate Auto 专注于降低车重、提升耐用性与压缩维修成本。该车型量产验证了市场对功能性纯电工具车的硬核需求，为高通胀环境下承压的商用车队提供了去泡沫化的新选项。",
+                  "source": "TechCrunch",
+                  "url": "https://techcrunch.com/2026/12/21/slate-auto-starts-production-of-its-low-cost-analog-ev-pickup-truck/",
+                  "metric": "成立不足2年"
             },
             {
                   "id": "news-10",
                   "section": "agritech",
-                  "tag": "食物链研究",
-                  "title": "《Nature Food》：GLP-1 减重药物重塑全球粮食碳足迹",
-                  "summary": "最新发表在《Nature Food》上的研究分析了 GLP-1 减重药物对全球食物系统的连锁影响。热量摄入减少显著降低了农业碳排放，但最终的温室气体减排效果很大程度上取决于消费者替代膳食的选择以及食品供应链的适应速度。",
-                  "source": "Nature Food",
-                  "url": "https://www.nature.com/articles/s43016-026-01466-2",
-                  "metric": "膳食结构转型"
+                  "tag": "生物质能源",
+                  "title": "代谢工程改造实现重大突破 高产禾本科草本植物茎叶直接合成植物油",
+                  "summary": "来自农业科研机构的团队成功利用代谢通路工程，对能源甘蔗（Energycane）、高粱及芒草等高生物量作物进行了基因改造，使其光合作用产物能够直接在茎秆与叶片中富集高能量密度的植物油脂。以往生物柴油高度依赖大豆等传统油料种籽，而这些改良草本可在非耕边际土地上快速繁殖。该技术突破在不挤占口粮耕地的前提下重塑了工业生物燃料原料体系，为航运与航空燃料脱碳开辟出全新的种质路径。",
+                  "source": "Phys.org Agriculture",
+                  "url": "https://phys.org/news/2026-12-high-yield-feedstock-crops-domestic.html",
+                  "metric": "边际土地适用"
             },
             {
                   "id": "news-11",
                   "section": "agritech",
-                  "tag": "食物安全",
-                  "title": "研究揭示非洲野生肉类市场病原体主要呈本土化特征",
-                  "summary": "一项覆盖中西非 10 个国家野生肉类市场的系统调查显示，绝大多数可传播给人类的食物病原体风险均与本地疾病负担高度相关。研究证实病原体扩散呈现显著局部化特征，为建立精准的区域生物安全防线提供了关键依据。",
-                  "source": "Nature Food",
-                  "url": "https://www.nature.com/articles/s43016-026-01468-0",
-                  "metric": "10国市场调研"
+                  "tag": "授粉生态",
+                  "title": "科研团队破译蜜蜂关键花粉营养配方 实地测试使越冬蜂群损耗降低近半",
+                  "summary": "一项最新昆虫营养学研究揭示了长期以来导致蜜蜂幼虫发育受阻的微量花粉缺失组分，通过在补充饲料中精准回补该关键营养链条，人工饲养蜂群培育至蛹期的幼蜂数量提升了整整 15 倍。在随后的规模化多点大田试验中，采用该精准配方的越冬蜂群整体衰亡率几乎减半。保障授粉蜂群的健康存续是稳定全球果蔬与油料产量的基石，该成果为设施农业与大田规模授粉提供了低成本营养干预工具。",
+                  "source": "ScienceDaily Agriculture",
+                  "url": "https://www.sciencedaily.com/releases/2026/12/261220203223.htm",
+                  "metric": "冬季损失 -50%"
             },
             {
                   "id": "news-12",
                   "section": "agritech",
-                  "tag": "粮食安全",
-                  "title": "学者建立战争冲突区热量供应与分配评估模型",
-                  "summary": "《Nature Food》刊发研究，结合救援物资输入与本地农业生产数据，对冲突封锁环境下的每人每日热量获取进行了量化分析。该模型填补了极度失衡状态下的食物安全评估空白，为联合国及国际救援机构优化急救粮食分配提供了科学工具。",
-                  "source": "Nature Food",
-                  "url": "https://www.nature.com/articles/s43016-026-01477-z",
-                  "metric": "2年数据追踪"
+                  "tag": "智能分选",
+                  "title": "AI 结合多光谱成像技术落地应用 水果潜伏性内伤检测准确度获跃升",
+                  "summary": "农业传感研究机构开发出一套基于多光谱成像与轻量化 AI 算法的果品无损分选系统，专门用于在采后收储阶段甄别肉眼无法识别的苹果深层组织挫伤及早期冻热逆境受损斑块。传统人工肉眼抽检常使微小暗伤漏检，进而在冷链与跨国运输途中蔓延为整箱霉烂。该套智能感知方案有望将大宗高价值水果的流通损耗率降至新低，为集约化果园供应链的智能化分级提供了即插即用型硬件基础。",
+                  "source": "Phys.org Agriculture",
+                  "url": "https://phys.org/news/2026-12-ai-based-multispectral-imaging-method.html",
+                  "metric": "肉眼不可见损伤"
             }
       ],
       "ahead": [
             {
                   "time": "09:30 CST · 广州天河",
-                  "title": "大湾区企业数字安全与 AI 合规研讨会",
-                  "desc": "关注香港与广州科技企业在自动化转型中的数据合规与安全防御政策。",
+                  "title": "华南科创走廊算力合规评估",
+                  "desc": "本地跨国研发与算力集成团队将全面评估美方新法案对特定计算卡采购的合规边界。",
                   "isAgri": false
             },
             {
-                  "time": "15:00 CST · 欧洲窗口",
-                  "title": "Nature Food 农业科技与食品系统线上研讨会",
-                  "desc": "专家将讨论 GLP-1 减重药物普及对农业产业链碳足迹的深远影响。",
+                  "time": "16:00 CST · 瑞士日内瓦",
+                  "title": "WTO 乳制品关税争端磋商启动",
+                  "desc": "欧盟常驻世贸代表团就对华农食关税争议递交正式磋商申请，观察中欧农产品清单演变。",
+                  "isAgri": false
+            },
+            {
+                  "time": "21:30 CST · 全球农业科研窗口",
+                  "title": "边际土地生物质能源种质推广会",
+                  "desc": "国际热带农业与作物生物技术网络研讨改造型能源草在荒漠化边缘土壤的种植示范数据。",
                   "isAgri": true
-            },
-            {
-                  "time": "21:30 CST · 全球窗口",
-                  "title": "美国众议院半导体出口管制法案表决",
-                  "desc": "追踪美国众议院对最新半导体限制法案的跟进表决结果及全球半导体回应。",
-                  "isAgri": false
             }
       ],
       "media": {
             "world": {
-                  "photoUrl": "https://static01.nyt.com/images/2026/12/20/multimedia/20int-ukraine-attack-01-qljz/20int-ukraine-attack-01-qljz-mediumSquareAt3X.jpg",
-                  "caption": "新闻现场 · 《乌军再度袭击克里米亚大桥 铁路交通全面暂停》 / NYT World",
+                  "photoUrl": "https://i.guim.co.uk/img/media/a8e7842b54526ddcd78567b6b8ac35e2ee3dcb6e/1_0_2918_2334/master/2918.jpg?width=700&quality=85&auto=format&fit=max&s=0f47b9607cffe14f0b0adff009c29723",
+                  "caption": "新闻现场 · 《美众议院全票通过出口管制现代化法案 进一步封堵先进 A…》 / The Guardian World",
                   "badge": "NEWS PHOTO"
             },
             "china": {
-                  "photoUrl": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/20/ff481d2e-956f-4381-9dd9-1a859eac30ef_be199bc6.jpg?itok=mwHY4Ytt&v=1797746433",
-                  "caption": "新闻现场 · 《香港生产力促进局警示 AI 自动化泄密风险》 / SCMP GBA & HK",
+                  "photoUrl": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/21/7f940c02-5dc0-482f-9512-88084041f56f_c4aaa6a5.jpg?itok=Rz6lF-HS&v=1797862827",
+                  "caption": "新闻现场 · 《香港拟推数据泄露48小时强制通报机制 应对新型 AI…》 / SCMP GBA & HK",
                   "badge": "NEWS PHOTO"
             },
             "tech": {
-                  "photoUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309357767.jpg?quality=90&strip=all&crop=0,0,100,100",
-                  "caption": "新闻现场 · 《OpenAI 宣布其 AI 模型攻克千禧年数学难题》 / The Verge",
+                  "photoUrl": "https://techcrunch.com/wp-content/uploads/2024/02/GettyImages-1930518491.jpg?resize=1200,800",
+                  "caption": "新闻现场 · 《微软 CEO 罕见发文公开批评 AI 实验室 斥其制造…》 / TechCrunch",
                   "badge": "NEWS PHOTO"
             },
             "agri": {
-                  "photoUrl": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1080&h=540&q=80",
-                  "caption": "现代稻田生态与智慧农作景观 · 纪实资料图 / Unsplash",
-                  "badge": "PRESS PHOTO"
+                  "photoUrl": "https://scx2.b-cdn.net/gfx/news/2026/turning-high-yield-fee.jpg",
+                  "caption": "新闻现场 · 《代谢工程改造实现重大突破 高产禾本科草本植物茎叶直接合…》 / Phys.org Agriculture",
+                  "badge": "NEWS PHOTO"
             }
       }
 };
