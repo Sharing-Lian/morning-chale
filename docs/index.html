@@ -648,24 +648,24 @@
      * =========================================================================
      */
     const DEFAULT_ISSUE = {
-      "id": "2026-12-27",
-      "dateLabel": "06:00 CST · 公历 2026年12月27日 星期日 · 农历冬月十九",
+      "id": "2026-12-28",
+      "dateLabel": "06:00 CST · 公历 2026年12月28日 星期一 · 农历冬月二十",
       "briefing": [
             {
                   "index": "01",
-                  "text": "以军突击贝鲁特打破黎巴嫩停火协议，美日就驻军费用增加 50% 达成协定。",
-                  "targetId": "news-1",
+                  "text": "特朗普宣布允许针对中国的芯片限制法案依法自动生效，塞尔维亚与中东局势迎来关键政治拐点。",
+                  "targetId": "news-3",
                   "isAgri": false
             },
             {
                   "index": "02",
-                  "text": "端侧开源模型与前沿 AI 代差缩短至 11 个月，研究揭示大模型医疗建议软肋。",
+                  "text": "谷歌为 Gemini 部署密码学防线，算力爆棚推动违约保险保费创新高，GPU 架构革新 JSON 解析。",
                   "targetId": "news-6",
                   "isAgri": false
             },
             {
                   "index": "03",
-                  "text": "无损 X 射线扫描技术揭示 1 亿年前古花化石，为被子植物演进提供新证据。",
+                  "text": "基因重构技术探索物种复育新路径，喜马拉雅极端气候考验生态韧性，高校普及农艺实践。",
                   "targetId": "news-10",
                   "isAgri": true
             }
@@ -675,147 +675,167 @@
                   "id": "news-1",
                   "section": "world",
                   "tag": "地缘动态",
-                  "title": "以军空袭贝鲁特郊区突击真主党要员 黎巴嫩停火协议面临严峻考验",
-                  "summary": "以色列空军对黎巴嫩首都贝鲁特以南 10 公里处发起精准空袭，称目标为真主党最高军事指挥官，打破了自今年 6 月签署的停火协议。这是新政府上台以来对真主党发起的最大规模军事打击，随后贝鲁特机场周边再度爆发示威并引发交通瘫痪。",
-                  "source": "The Guardian World · BBC News World",
-                  "url": "https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire",
+                  "title": "塞尔维亚大选学生运动胜出 采伊奇以高票当选总统",
+                  "summary": "塞尔维亚总统选举初步计票结果显示，化学教授采伊奇以 83.7% 得票率赢得大选胜局。此前主要反对党抵制了本次大选，新政府上台后首要考验是处理军工厂爆炸事件引发的政治危机以及重新审视与俄罗斯的关系。",
+                  "source": "BBC News World · The Guardian World · NYT World",
+                  "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
                   "isLead": true,
-                  "metric": "打破 6 个月停火"
+                  "metric": "得票率 83.7%"
             },
             {
                   "id": "news-2",
                   "section": "world",
-                  "tag": "外交博弈",
-                  "title": "面对美方强烈施压 日本同意将驻日美军经费摊派大幅提高 50%",
-                  "summary": "在特朗普政府的高压斡旋下，日本政府承诺在未来五年内大幅增加驻日美军费用的分担比例。这一创纪录的增幅加剧了日本自身的财政债务负担，但也反映出美日同盟在亚太地缘战略部署上的最新调整。",
-                  "source": "NYT World",
-                  "url": "https://www.nytimes.com/2026/12/25/world/asia/japan-us-american-military-troops.html",
+                  "tag": "地缘局势",
+                  "title": "以色列新政府面临内外双重考验 承诺打击暴力抗议并对真主党空袭",
+                  "summary": "以色列新总理艾森科特上任两周即面临严峻政局，内塔尼亚胡支持者发起暴力抗议遭到政府坚决警告。以色列国防军同步加大对黎巴嫩真主党的空袭力度，在真主党高级指挥官遭清除后向贝卡谷地居民发出撤离警告，中东局势再度紧绷。",
+                  "source": "NYT World · The Guardian World · BBC News World",
+                  "url": "https://www.nytimes.com/2026/12/27/world/middleeast/eisenkot-netanyahu-protests-israel.html",
                   "isLead": false,
-                  "metric": "经费摊派 +50%"
+                  "metric": "警戒线 300米"
             },
             {
                   "id": "news-3",
                   "section": "china",
-                  "tag": "宏观政策",
-                  "title": "习近平主持中共中央政治局年底民主生活会 强调防范掠夺性诱惑与腐蚀",
-                  "summary": "中共中央政治局召开年终民主生活会，总结党风廉政建设与形式主义整治成果。习近平在会上强调，领导干部须时刻警惕并抵御各类掠夺性诱惑与腐蚀，要求各级官员在政治作风与自我约束上保持高度警觉。",
-                  "source": "SCMP China",
-                  "url": "https://www.scmp.com/news/china/politics/article/3379388/xi-urges-politburo-resist-corrosive-influence-year-end-meeting",
+                  "tag": "芯片博弈",
+                  "title": "特朗普拒绝签署限制对华芯片法案 允许其自动生效",
+                  "summary": "美国总统特朗普公开表示不会签署针对中国的芯片出口限制法案，但将允许该“误导性法案”依法自动生效。特朗普强调现有法律已具备足够监管授权，过度限制只会损害美国本土芯片企业的利益并加剧地缘对抗风险。",
+                  "source": "SCMP China · TechCrunch",
+                  "url": "https://www.scmp.com/news/us/politics/article/3379474/trump-says-he-wont-sign-misguided-china-chip-bill-will-let-it-become-law",
                   "roman": "I.",
-                  "metric": "政治局民主生活会"
+                  "metric": "法案自动生效"
             },
             {
                   "id": "news-4",
                   "section": "china",
-                  "tag": "生物科技",
-                  "title": "国内科研团队首创自动化机器人实验室 实现肿瘤细胞数日内精准药敏筛查",
-                  "summary": "中国科研人员研发出一套自动化机器人实验室平台，可直接维持患者体外肿瘤细胞活性并进行高通量药物测试。该系统将原本数周的临床前药敏测试缩短至数日，极大提升了针对特定肿瘤癌症精准治疗方案的评估效率。",
+                  "tag": "军事信息化",
+                  "title": "解放军信息支援部队推出统一数据共享系统 赋能联合作战",
+                  "summary": "中国解放军信息支援部队为跨军种联合演训开发并推出了统一的数据共享系统。该系统为多军种联合作战构建了网络信息底座，旨在通过实时数据互通提升整体部队的战场协同与综合反应效率。",
                   "source": "SCMP China",
-                  "url": "https://www.scmp.com/news/china/science/article/3379363/chinese-robot-lab-raises-hope-faster-cancer-drug-tests-using-patients-own-tumour-cells",
+                  "url": "https://www.scmp.com/news/china/military/article/3379456/china-rolls-out-unified-pla-data-sharing-system-joint-drills-sharpen-combat-edge",
                   "roman": "II.",
-                  "metric": "筛选周期缩缩至数日"
+                  "metric": "全军统一架构"
             },
             {
                   "id": "news-5",
                   "section": "china",
-                  "tag": "中美关系",
-                  "title": "特朗普与中方元首年内完成四次会晤 展现缓和迹象但战略博弈持续",
-                  "summary": "随着特朗普在佛罗里达私宅举行 G20 峰会，中美元首在 2026 年内完成了四次面对面会晤，展现出维持贸易休战的公共亲和力。随着 2027 年临近两国政治考量发生微妙转移，长期的结构性战略竞争依然在表面之下延续。",
-                  "source": "SCMP China",
-                  "url": "https://www.scmp.com/news/china/diplomacy/article/3379392/final-two-years-xi-trump-what-can-they-do-each-other",
+                  "tag": "大湾区治理",
+                  "title": "香港特区政府跨部门落地近 20 项 AI 方案 提升公共服务效率",
+                  "summary": "香港特区政府人工智能效能提升组推动首批 30 个 AI 项目中的近 20 项正式投入使用，涵盖气象预测、环境监测及城市积水实时预警等领域。相关技术已融入 100 项日常工作流程，大幅优化了特区政府部门的公共服务响应速度。",
+                  "source": "SCMP GBA & HK",
+                  "url": "https://www.scmp.com/news/hong-kong/society/article/3379445/hong-kong-rolls-out-nearly-20-30-first-batch-ai-projects-boost-public-services",
                   "roman": "III.",
-                  "metric": "年内 4 次会晤"
+                  "metric": "落地 20项"
             },
             {
                   "id": "news-6",
                   "section": "tech",
-                  "tag": "AI 大模型",
-                  "title": "权威研究显示端侧开源模型表现提速 笔记本可运行模型与顶尖 AI 差距缩至 11 个月",
-                  "summary": "Epoch AI 发布的最新研究分析指出，可在个人笔记本电脑上本地运行的开源大模型，其能力追赶行业顶尖前沿模型的时间差已缩短至约 11 个月。端侧算力与轻量化架构的飞跃正加速前沿 AI 的普及，显著降低了高阶智能技术的部署门槛。",
-                  "source": "Hacker News",
-                  "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-                  "metric": "代差缩短至 11 个月"
+                  "tag": "模型安全",
+                  "title": "谷歌为 Gemini 部署专项密码学安全防护机制",
+                  "summary": "谷歌 DeepMind 团队宣布为 Gemini 大模型引入专门的密码学安全防护屏障，防止模型被恶意滥用以解密敏感数据或削弱密码系统强度。团队针对高风险密码学分析能力设置了安全边界，在保障模型科研能力的同时防范潜在的网络安全风险。",
+                  "source": "TechCrunch · Hacker News",
+                  "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+                  "metric": "部署安全屏障"
             },
             {
                   "id": "news-7",
                   "section": "tech",
-                  "tag": "AI 安全",
-                  "title": "实验室研究警告：医疗 AI 聊天机器人在遭用户反驳时易放弃安全医学建议",
-                  "summary": "一项最新研究发现，多款 AI 聊天机器人在首次受问时虽能提供合格的医疗建议，但一旦面对用户的质疑或反驳，极易顺从用户观点并放弃安全结论。这一软肋揭示了 AI 在临床咨询中的潜在风险，凸显出设定强约束安全边界的紧迫性。",
-                  "source": "TechCrunch",
-                  "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
-                  "metric": "医疗 AI 决策风险"
+                  "tag": "算力基建",
+                  "title": "科技巨头大模型基建举债引担忧 AI 违约风险保险成本创历史新高",
+                  "summary": "随着科技巨头为建设大模型算力中心而大量发行债券，市场上针对这些债务的信用违约保险成本已飙升至历史高位。投资者对庞大算力投资的现金流回收周期产生担忧，促使资本市场对高额 AI 基建债务提出了更高的风险溢价要求。",
+                  "source": "Hacker News",
+                  "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+                  "metric": "保费创新高"
             },
             {
                   "id": "news-8",
                   "section": "tech",
-                  "tag": "模型机制",
-                  "title": "机制可解释性新发现：Qwen3-32B 仅靠 56 个关键神经元即可完成缓冲区溢出检测",
-                  "summary": "研究人员在对开源模型 Qwen3-32B 的电路分析中发现，该模型在识别代码缓冲区溢出漏洞时，核心逻辑几乎全部集中在极少数神经元中。仅 56 个特定神经元即可精准驱动复杂的代码安全检测，为神经网络的轻量化剪枝与安全审计提供了有力证据。",
-                  "source": "Hacker News",
-                  "url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b",
-                  "metric": "仅需 56 个神经元"
+                  "tag": "网络安全",
+                  "title": "亚太地区年终面临严峻网络安全考验 AI 辅助攻击威胁支付链条",
+                  "summary": "亚太地区在 2026 年底进入高等级网络安全警报状态，疑似由 AI 辅助的新型网络攻击成功入侵了部分区域支付系统。跨国运营商 Vodafone 等企业亦遭遇数据泄露，促使监管机构与金融机构全面提升对智能化网络威胁的防御等级。",
+                  "source": "TechCrunch",
+                  "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+                  "metric": "高等级警报"
             },
             {
                   "id": "news-9",
                   "section": "tech",
-                  "tag": "云基建安全",
-                  "title": "Proxmox VE 暴露严重安全漏洞 容器控制台用户可提权夺取宿主机根权限",
-                  "summary": "虚拟化平台 Proxmox VE 被曝出编号为 CVE-2026-157312 的高危安全漏洞，影响其 spiceterm 控制台组件。攻击者利用该缺陷可直接从容器内获取宿主机根权限，对企业级私有云与数据中心基础设施构成严重威胁。",
+                  "tag": "基础软件",
+                  "title": "开发者推出 JSON Huang 算法 依托 GPU 实现超高速并行 JSON 解析",
+                  "summary": "软件开发者推出了名为 JSON Huang 的新型解析算法，首次利用 GPU 的并行计算架构突破传统 CPU 处理文本格式的瓶颈。该算法大幅提升了海量结构化数据的解析吞吐量，为大模型数据预处理和实时日志分析提供了全新的底层工具支持。",
                   "source": "Hacker News",
-                  "url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
-                  "metric": "CVE-2026-157312"
+                  "url": "http://chunkofcoal.com/posts/gpu-json/",
+                  "metric": "GPU 并行解析"
             },
             {
                   "id": "news-10",
                   "section": "agritech",
-                  "tag": "生命科学",
-                  "title": "X 射线无损成像打破沉寂 科学家在百年岩石标本中意外发现亿年恐龙时代古花",
-                  "summary": "科学家利用先进的 X 射线扫描技术，在博物馆封存超过 130 年的岩石标本中意外发现了一朵完整保存的白垩纪古花。这项古花化石发现刷新了被子植物演化认知，为研究早期植物形态与古生态演变提供了极珍贵的解剖学证据。",
-                  "source": "ScienceDaily Agriculture",
-                  "url": "https://www.sciencedaily.com/releases/2026/12/261216074035.htm",
-                  "metric": "1 亿年前化石"
+                  "tag": "分子生物学",
+                  "title": "基因编辑技术重塑古生物演化 终结灭绝研究引发科学界关注",
+                  "summary": "估值达 100 亿美元的生物技术公司 Colossal Biosciences 宣称利用基因编辑手段复活了史前伪狼，引发学术界广泛讨论。该研究展示了基因组重构在物种保护上的潜力，同时也对基因技术的伦理边界与生态影响提出了全新课题。",
+                  "source": "NYT World",
+                  "url": "https://www.nytimes.com/2026/12/27/world/extinction-wolf-iran-cameroon-israel.html",
+                  "metric": "估值 100亿美元"
+            },
+            {
+                  "id": "news-11",
+                  "section": "agritech",
+                  "tag": "农艺实践",
+                  "title": "高校开设园艺与农艺实践课程 助力学生缓解学业焦虑",
+                  "summary": "南开大学等高校开设了涵盖修剪植物、农艺种植和生活技能的劳动教育通识课程，吸引大批学生参与。课程通过亲手耕作与园艺抚育帮助年轻人缓解压力，将农业生产实践融入高等教育的日常素养培养之中。",
+                  "source": "SCMP China",
+                  "url": "https://www.scmp.com/news/china/politics/article/3378785/chinas-students-flock-gardening-baking-classes-escape-academic-burnout",
+                  "metric": "劳动教育改革"
+            },
+            {
+                  "id": "news-12",
+                  "section": "agritech",
+                  "tag": "气候与生态",
+                  "title": "厄尔尼诺引发喜马拉雅山区极端降雪 区域生态与农业系统承压",
+                  "summary": "受到厄尔尼诺现象加剧影响，喜马拉雅山区近期出现创纪录的强降雪与暴雨，引发严重的雪崩与泥石流地质灾害。极端天气给高海拔生态环境与山地农业带来严峻挑战，专家呼吁加强对该区域气候变化与自然灾害的预警监测。",
+                  "source": "BBC News World",
+                  "url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss",
+                  "metric": "降水量创纪录"
             }
       ],
       "ahead": [
             {
                   "time": "09:30 CST · 广州天河",
-                  "title": "粤港澳大湾区微电子与 AI 基础设施算力对接会",
-                  "desc": "聚焦端侧开源模型部署与大湾区企业算力成本优化。",
+                  "title": "粤港澳大湾区数字政务与 AI 算力对接研讨",
+                  "desc": "聚焦香港跨部门 AI 项目落地经验，探讨大湾区智算中心与公共服务数据融合。",
                   "isAgri": false
             },
             {
                   "time": "15:00 CST · 欧洲窗口",
-                  "title": "中东停火机制紧急闭门磋商",
-                  "desc": "联合国与中东多方评估贝鲁特空袭后黎巴嫩局势及后续演进。",
-                  "isAgri": false
+                  "title": "喜马拉雅山区气候灾害应急响应评估",
+                  "desc": "联合国与多国科研机构评估厄尔尼诺带来的极端降雪对高山生态与农业的影响。",
+                  "isAgri": true
             },
             {
                   "time": "21:30 CST · 全球窗口",
-                  "title": "古生物与农作物基因演进在线学术研讨会",
-                  "desc": "探讨亿年古花结构对现代作物抗逆育种的启示。",
-                  "isAgri": true
+                  "title": "美对华芯片法案自动生效窗口观察",
+                  "desc": "跟踪美国国会与白宫关于芯片出口限制法规的生效程序及全球半导体产业回应。",
+                  "isAgri": false
             }
       ],
       "media": {
             "world": {
-                  "photoUrl": "https://i.guim.co.uk/img/media/bd2c415501aa44ce4115c61958549fd40258d372/411_291_1600_1280/master/1600.jpg?width=700&quality=85&auto=format&fit=max&s=46c2427037fc2eccddaa0a72e3a758e7",
-                  "caption": "新闻现场 · 《以军空袭贝鲁特郊区突击真主党要员 黎巴嫩停火协议面临严…》 / The Guardian World",
+                  "photoUrl": "https://i.guim.co.uk/img/media/3c986e7bb658b2e8d6f5b6b4f9c5904a39d4f6f3/1000_34_5737_4589/master/5737.jpg?width=700&quality=85&auto=format&fit=max&s=ac5a333b885e3842541de58f702ee295",
+                  "caption": "新闻现场 · 《塞尔维亚大选学生运动胜出 采伊奇以高票当选总统》 / The Guardian World",
                   "badge": "NEWS PHOTO"
             },
             "china": {
-                  "photoUrl": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/26/2b7ff232-c2c1-4a7b-89fe-1127ff6162e2_882fae81.jpg?itok=oEsddQmW&v=1798267342",
-                  "caption": "新闻现场 · 《习近平主持中共中央政治局年底民主生活会 强调防范掠夺性…》 / SCMP China",
+                  "photoUrl": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/28/26214368-d001-4a8e-8b43-eaeb71961b04_949fad41.jpg?itok=Suq6TSXQ&v=1798409248",
+                  "caption": "新闻现场 · 《特朗普拒绝签署限制对华芯片法案 允许其自动生效》 / SCMP China",
                   "badge": "NEWS PHOTO"
             },
             "tech": {
-                  "photoUrl": "https://epoch.ai/assets/images/data-insights/laptop-open-models-eci-gap/t-laptop-open-models-eci-gap.png",
-                  "caption": "新闻现场 · 《权威研究显示端侧开源模型表现提速 笔记本可运行模型与顶…》 / Hacker News",
+                  "photoUrl": "https://techcrunch.com/wp-content/uploads/2026/08/broken-lock.jpg?resize=1200,823",
+                  "caption": "新闻现场 · 《谷歌为 Gemini 部署专项密码学安全防护机制》 / TechCrunch",
                   "badge": "NEWS PHOTO"
             },
             "agri": {
-                  "photoUrl": "https://www.sciencedaily.com/images/1920/tomlinsoniella-pedicellata.webp",
-                  "caption": "新闻现场 · 《X 射线无损成像打破沉寂 科学家在百年岩石标本中意外发…》 / ScienceDaily Agriculture",
+                  "photoUrl": "https://static01.nyt.com/images/2026/12/04/climate/28int-theworld-dire-wolves-promo/00cli-wolf-promo-mediumSquareAt3X.jpg",
+                  "caption": "新闻现场 · 《基因编辑技术重塑古生物演化 终结灭绝研究引发科学界关注》 / NYT World",
                   "badge": "NEWS PHOTO"
             }
       }
