@@ -648,24 +648,24 @@
      * =========================================================================
      */
     const DEFAULT_ISSUE = {
-      "id": "2026-12-28",
-      "dateLabel": "06:00 CST · 公历 2026年12月28日 星期一 · 农历冬月二十",
+      "id": "2026-12-29",
+      "dateLabel": "06:00 CST · 公历 2026年12月29日 星期二 · 农历冬月廿一",
       "briefing": [
             {
                   "index": "01",
-                  "text": "特朗普宣布允许针对中国的芯片限制法案依法自动生效，塞尔维亚与中东局势迎来关键政治拐点。",
-                  "targetId": "news-3",
+                  "text": "美军空袭古巴引发多国关切，特朗普发表对台政策新表态。",
+                  "targetId": "news-1",
                   "isAgri": false
             },
             {
                   "index": "02",
-                  "text": "谷歌为 Gemini 部署密码学防线，算力爆棚推动违约保险保费创新高，GPU 架构革新 JSON 解析。",
+                  "text": "长鑫存储获美移出黑名单，Linux 基础文档因资金问题停更。",
                   "targetId": "news-6",
                   "isAgri": false
             },
             {
                   "index": "03",
-                  "text": "基因重构技术探索物种复育新路径，喜马拉雅极端气候考验生态韧性，高校普及农艺实践。",
+                  "text": "沿海土壤盐碱化威胁粮食安全，替代蛋白技术取得转化突破。",
                   "targetId": "news-10",
                   "isAgri": true
             }
@@ -675,167 +675,157 @@
                   "id": "news-1",
                   "section": "world",
                   "tag": "地缘动态",
-                  "title": "塞尔维亚大选学生运动胜出 采伊奇以高票当选总统",
-                  "summary": "塞尔维亚总统选举初步计票结果显示，化学教授采伊奇以 83.7% 得票率赢得大选胜局。此前主要反对党抵制了本次大选，新政府上台后首要考验是处理军工厂爆炸事件引发的政治危机以及重新审视与俄罗斯的关系。",
-                  "source": "BBC News World · The Guardian World · NYT World",
-                  "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+                  "title": "美军突袭古巴哈瓦那军事设施 国际社会广泛谴责地缘升级",
+                  "summary": "美军于周一凌晨对古巴哈瓦那港口的一处军事设施及造船厂实施空袭，特朗普宣称此举旨在摧毁对美构成“直接威胁”的无人机设施并强硬称“尚未结束”。古巴政府强烈谴责美方侵犯主权，多国领导人及英国、澳大利亚等盟友政界对单边军事行动表达严正关切。美军空袭致地缘局势急剧升级，议员警告此举缺乏国会授权或引发更大规模区域动荡。",
+                  "source": "NYT World · The Guardian World",
+                  "url": "https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military",
                   "isLead": true,
-                  "metric": "得票率 83.7%"
+                  "metric": "突发军事行动"
             },
             {
                   "id": "news-2",
                   "section": "world",
-                  "tag": "地缘局势",
-                  "title": "以色列新政府面临内外双重考验 承诺打击暴力抗议并对真主党空袭",
-                  "summary": "以色列新总理艾森科特上任两周即面临严峻政局，内塔尼亚胡支持者发起暴力抗议遭到政府坚决警告。以色列国防军同步加大对黎巴嫩真主党的空袭力度，在真主党高级指挥官遭清除后向贝卡谷地居民发出撤离警告，中东局势再度紧绷。",
-                  "source": "NYT World · The Guardian World · BBC News World",
-                  "url": "https://www.nytimes.com/2026/12/27/world/middleeast/eisenkot-netanyahu-protests-israel.html",
+                  "tag": "外交政策",
+                  "title": "特朗普公开称台湾为中国一部分 华盛顿半世纪对台政策面临转向",
+                  "summary": "特朗普在回应涉及高级 AI 芯片出口法案时，连续两次公开将台湾称为“中国”，引发台湾方面明确驳斥。这一表态打破了华盛顿过去半个世纪以来在台海问题上保持的政策表述框架，被多名地缘政治学者解读为重大政策转向信号。美外交表态打破半世纪惯例，进一步加剧了国会对白宫行政指令与法案执行方向的质疑。",
+                  "source": "NYT World",
+                  "url": "https://www.nytimes.com/2026/12/28/world/asia/taiwan-trump-china-chips.html",
                   "isLead": false,
-                  "metric": "警戒线 300米"
+                  "metric": "政策转向信号"
             },
             {
                   "id": "news-3",
                   "section": "china",
-                  "tag": "芯片博弈",
-                  "title": "特朗普拒绝签署限制对华芯片法案 允许其自动生效",
-                  "summary": "美国总统特朗普公开表示不会签署针对中国的芯片出口限制法案，但将允许该“误导性法案”依法自动生效。特朗普强调现有法律已具备足够监管授权，过度限制只会损害美国本土芯片企业的利益并加剧地缘对抗风险。",
-                  "source": "SCMP China · TechCrunch",
-                  "url": "https://www.scmp.com/news/us/politics/article/3379474/trump-says-he-wont-sign-misguided-china-chip-bill-will-let-it-become-law",
+                  "tag": "半导体产业",
+                  "title": "美国国防部将长鑫存储移出军方清单 智财与法务诉讼迎阶段性胜利",
+                  "summary": "美国国防部正式发布公告，将中国内存芯片制造商长鑫存储（CXMT）从所谓“军方企业清单”中移除。此项决定源于此前美国法院判决认定国防部违规黑名单程序的先例，使长鑫存储在美出口管制风波中取得关键法律进展。长鑫存储获美国防部移出清单，为中国自主半导体产业的海外合规治理提供了重要参考样例。",
+                  "source": "SCMP China",
+                  "url": "https://www.scmp.com/news/world/united-states-canada/article/3379605/us-removes-cxmt-pentagons-list-chinese-military-companies-notice-shows",
                   "roman": "I.",
-                  "metric": "法案自动生效"
+                  "metric": "清单审核撤销"
             },
             {
                   "id": "news-4",
                   "section": "china",
-                  "tag": "军事信息化",
-                  "title": "解放军信息支援部队推出统一数据共享系统 赋能联合作战",
-                  "summary": "中国解放军信息支援部队为跨军种联合演训开发并推出了统一的数据共享系统。该系统为多军种联合作战构建了网络信息底座，旨在通过实时数据互通提升整体部队的战场协同与综合反应效率。",
+                  "tag": "数字治理",
+                  "title": "全国人大常委会审议首部人工智能法草案 确立产业发展与伦理治理框架",
+                  "summary": "全国人大常委会正式开幕审议中国首部《人工智能法（草案）》，旨在统筹前沿技术创新与安全伦理底线。该法案拟针对大模型研发、产业落地及国际合作建立分级分类监管机制，在保留产业创新空间的同时厘清法律红线。国家级 AI 综合立法启动审议，将为生成式人工智能与智能化产业的应用提供法治保障。",
                   "source": "SCMP China",
-                  "url": "https://www.scmp.com/news/china/military/article/3379456/china-rolls-out-unified-pla-data-sharing-system-joint-drills-sharpen-combat-edge",
+                  "url": "https://www.scmp.com/news/china/politics/article/3379549/chinas-top-legislature-begins-reviewing-first-comprehensive-ai-law",
                   "roman": "II.",
-                  "metric": "全军统一架构"
+                  "metric": "首部国家立法"
             },
             {
                   "id": "news-5",
                   "section": "china",
-                  "tag": "大湾区治理",
-                  "title": "香港特区政府跨部门落地近 20 项 AI 方案 提升公共服务效率",
-                  "summary": "香港特区政府人工智能效能提升组推动首批 30 个 AI 项目中的近 20 项正式投入使用，涵盖气象预测、环境监测及城市积水实时预警等领域。相关技术已融入 100 项日常工作流程，大幅优化了特区政府部门的公共服务响应速度。",
+                  "tag": "大湾区互联",
+                  "title": "港珠澳大桥试行刷脸无感通关 单车过关时间大幅缩短至 20 秒",
+                  "summary": "香港入境事务处宣布自 1 月 4 日起在港珠澳大桥口岸试行智能无感通关系统，符合条件的大湾区私家车可凭人脸识别完成入境手续。该系统将原本耗时约 2 分钟的人工核验流程缩短至约 20 秒，预计覆盖近 19 万辆香港私家车。港珠澳大桥实现 20 秒无感通关，显著提升了大湾区跨城通勤与商贸往来的软联通效率。",
                   "source": "SCMP GBA & HK",
-                  "url": "https://www.scmp.com/news/hong-kong/society/article/3379445/hong-kong-rolls-out-nearly-20-30-first-batch-ai-projects-boost-public-services",
+                  "url": "https://www.scmp.com/news/hong-kong/transport/article/3379572/contactless-trial-cut-hong-kong-zhuhai-macau-bridge-car-clearance-20-seconds",
                   "roman": "III.",
-                  "metric": "落地 20项"
+                  "metric": "通关效率 +500%"
             },
             {
                   "id": "news-6",
                   "section": "tech",
-                  "tag": "模型安全",
-                  "title": "谷歌为 Gemini 部署专项密码学安全防护机制",
-                  "summary": "谷歌 DeepMind 团队宣布为 Gemini 大模型引入专门的密码学安全防护屏障，防止模型被恶意滥用以解密敏感数据或削弱密码系统强度。团队针对高风险密码学分析能力设置了安全边界，在保障模型科研能力的同时防范潜在的网络安全风险。",
-                  "source": "TechCrunch · Hacker News",
-                  "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-                  "metric": "部署安全屏障"
+                  "tag": "算力供应链",
+                  "title": "新加坡检方起诉 Megaspeed 公司 涉嫌非法转运 1.62 亿美元英伟达算力服务器",
+                  "summary": "新加坡司法机关正式对算力服务商 Megaspeed 提起刑事诉讼，指控其涉嫌违规转运价值约 1.62 亿美元的英伟达高端算力服务器。该案涉及跨国硬件供应链的出口合规核查，法庭将于 2 月下旬继续审理此案。新加坡检方起诉算力服务商，凸显出在全球芯片管控趋严背景下算力中转环节面临的高压监管。",
+                  "source": "TechCrunch",
+                  "url": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/",
+                  "metric": "涉及违规 1.62 亿美元"
             },
             {
                   "id": "news-7",
                   "section": "tech",
-                  "tag": "算力基建",
-                  "title": "科技巨头大模型基建举债引担忧 AI 违约风险保险成本创历史新高",
-                  "summary": "随着科技巨头为建设大模型算力中心而大量发行债券，市场上针对这些债务的信用违约保险成本已飙升至历史高位。投资者对庞大算力投资的现金流回收周期产生担忧，促使资本市场对高额 AI 基建债务提出了更高的风险溢价要求。",
+                  "tag": "开源生态",
+                  "title": "资金匮乏致 Linux man-pages 宣布暂停维护 开源基础设施再现生存危机",
+                  "summary": "长期服务全球开发者与系统管理员的 Linux man-pages 官方项目宣布因缺乏资金支持而暂停更新维护。作为 Linux 系统最基础的核心公共品之一，该项目的停更引发了开源社区对底层基础设施长效资助机制的深度探讨。Linux 基础手册项目因资金断供停更，揭示出开源软件供应链基础设施在无商业化运作下的脆弱现状。",
                   "source": "Hacker News",
-                  "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
-                  "metric": "保费创新高"
+                  "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+                  "metric": "项目停更告警"
             },
             {
                   "id": "news-8",
                   "section": "tech",
-                  "tag": "网络安全",
-                  "title": "亚太地区年终面临严峻网络安全考验 AI 辅助攻击威胁支付链条",
-                  "summary": "亚太地区在 2026 年底进入高等级网络安全警报状态，疑似由 AI 辅助的新型网络攻击成功入侵了部分区域支付系统。跨国运营商 Vodafone 等企业亦遭遇数据泄露，促使监管机构与金融机构全面提升对智能化网络威胁的防御等级。",
-                  "source": "TechCrunch",
-                  "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
-                  "metric": "高等级警报"
+                  "tag": "模型架构",
+                  "title": "DeepSeek 工程师研发路径曝光 揭示高性能推理大模型的本土演进逻辑",
+                  "summary": "科技界最新技术剖析披露了中国 AI 团队 DeepSeek 核心工程师的研发思路，展示其如何在有限算力条件下优化大模型架构。文章详细拆解了其在注意力机制与推理成本控制上的独特创新，为大模型研发提供了极具参考价值的技术路线。DeepSeek 推理架构创新路线曝光，表明算法结构性优化正成为算力受限下提升性能的关键突破口。",
+                  "source": "Hacker News",
+                  "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+                  "metric": "推理架构突破"
             },
             {
                   "id": "news-9",
                   "section": "tech",
-                  "tag": "基础软件",
-                  "title": "开发者推出 JSON Huang 算法 依托 GPU 实现超高速并行 JSON 解析",
-                  "summary": "软件开发者推出了名为 JSON Huang 的新型解析算法，首次利用 GPU 的并行计算架构突破传统 CPU 处理文本格式的瓶颈。该算法大幅提升了海量结构化数据的解析吞吐量，为大模型数据预处理和实时日志分析提供了全新的底层工具支持。",
-                  "source": "Hacker News",
-                  "url": "http://chunkofcoal.com/posts/gpu-json/",
-                  "metric": "GPU 并行解析"
+                  "tag": "AI 商业化",
+                  "title": "面对大厂功能侵蚀 AI 创业公司提速战略转型探索差异化护城河",
+                  "summary": "随着 OpenAI 与 Anthropic 等巨头持续将应用层功能原生集成至基础模型中，AI 创业团队正面临严峻的路线重合挑战。风险投资人与创业者指出，未来垂直领域 AI 必须从单一工具向深度工作流整合及私有数据壁垒转型。AI 巨头迭代倒逼创业公司转型，建立不可替代的行业专属数据与场景粘性已成为存活核心。",
+                  "source": "TechCrunch",
+                  "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+                  "metric": "创业生态博弈"
             },
             {
                   "id": "news-10",
                   "section": "agritech",
-                  "tag": "分子生物学",
-                  "title": "基因编辑技术重塑古生物演化 终结灭绝研究引发科学界关注",
-                  "summary": "估值达 100 亿美元的生物技术公司 Colossal Biosciences 宣称利用基因编辑手段复活了史前伪狼，引发学术界广泛讨论。该研究展示了基因组重构在物种保护上的潜力，同时也对基因技术的伦理边界与生态影响提出了全新课题。",
-                  "source": "NYT World",
-                  "url": "https://www.nytimes.com/2026/12/27/world/extinction-wolf-iran-cameroon-israel.html",
-                  "metric": "估值 100亿美元"
+                  "tag": "作物抗逆",
+                  "title": "气候变化加剧土壤盐碱化 沿海农田防盐退化与抗逆育种需求迫切",
+                  "summary": "西非冈比亚等沿海地区的农田正遭受海盐入侵侵蚀，大量花生与水稻作物品种因无法适应土壤高盐度而减产失效。这一生存危机凸显出全球气候变暖背景下，研发高抗盐碱作物种子与改善土壤水利排盐系统的迫切性。海水入侵加剧沿海农田盐碱化，倒逼科研机构加快耐盐碱基因育种与土壤修复技术的工程化落地。",
+                  "source": "Phys.org Agriculture",
+                  "url": "https://phys.org/news/2026-12-saltwater-gambia-crops.html",
+                  "metric": "农田盐渍化风险"
             },
             {
                   "id": "news-11",
                   "section": "agritech",
-                  "tag": "农艺实践",
-                  "title": "高校开设园艺与农艺实践课程 助力学生缓解学业焦虑",
-                  "summary": "南开大学等高校开设了涵盖修剪植物、农艺种植和生活技能的劳动教育通识课程，吸引大批学生参与。课程通过亲手耕作与园艺抚育帮助年轻人缓解压力，将农业生产实践融入高等教育的日常素养培养之中。",
-                  "source": "SCMP China",
-                  "url": "https://www.scmp.com/news/china/politics/article/3378785/chinas-students-flock-gardening-baking-classes-escape-academic-burnout",
-                  "metric": "劳动教育改革"
-            },
-            {
-                  "id": "news-12",
-                  "section": "agritech",
-                  "tag": "气候与生态",
-                  "title": "厄尔尼诺引发喜马拉雅山区极端降雪 区域生态与农业系统承压",
-                  "summary": "受到厄尔尼诺现象加剧影响，喜马拉雅山区近期出现创纪录的强降雪与暴雨，引发严重的雪崩与泥石流地质灾害。极端天气给高海拔生态环境与山地农业带来严峻挑战，专家呼吁加强对该区域气候变化与自然灾害的预警监测。",
-                  "source": "BBC News World",
-                  "url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss",
-                  "metric": "降水量创纪录"
+                  "tag": "替代蛋白",
+                  "title": "格拉纳达大学揭示替代蛋白接受度机制 推动昆虫蛋白农食系统商业化",
+                  "summary": "西班牙格拉纳达大学在《国际美食与食品科学杂志》发表研究，系统梳理了克服公众对食用昆虫心理抵触的转化路径。研究表明，通过加工提取技术将昆虫蛋白转化为标准食品原料，能显著降低碳足迹并提升饲料与食品供应链的抗风险能力。新型昆虫蛋白转化路径确立，为构建低碳高产的下一代可持续农食系统提供了科学依据。",
+                  "source": "Phys.org Agriculture",
+                  "url": "https://phys.org/news/2026-12-survey-results-paths-resistance-edible.html",
+                  "metric": "可持续蛋白替代"
             }
       ],
       "ahead": [
             {
-                  "time": "09:30 CST · 广州天河",
-                  "title": "粤港澳大湾区数字政务与 AI 算力对接研讨",
-                  "desc": "聚焦香港跨部门 AI 项目落地经验，探讨大湾区智算中心与公共服务数据融合。",
+                  "time": "09:30 CST · 广州/大湾区",
+                  "title": "大湾区跨城无感通关政策细则解读",
+                  "desc": "相关部门发布港珠澳大桥人脸识别通关指引，关注粤港便利化通行落地进度。",
                   "isAgri": false
             },
             {
                   "time": "15:00 CST · 欧洲窗口",
-                  "title": "喜马拉雅山区气候灾害应急响应评估",
-                  "desc": "联合国与多国科研机构评估厄尔尼诺带来的极端降雪对高山生态与农业的影响。",
+                  "title": "沿海土壤盐退化与抗逆育种闭门研讨",
+                  "desc": "国际农业科研机构发布最新土壤盐碱化应对报告，关注高抗盐碱作物技术演进。",
                   "isAgri": true
             },
             {
                   "time": "21:30 CST · 全球窗口",
-                  "title": "美对华芯片法案自动生效窗口观察",
-                  "desc": "跟踪美国国会与白宫关于芯片出口限制法规的生效程序及全球半导体产业回应。",
+                  "title": "白宫回应古巴空袭与芯片出口法案",
+                  "desc": "华盛顿就空袭后果与国会辩论召开例行吹风会，评估地缘局势与算力管制动向。",
                   "isAgri": false
             }
       ],
       "media": {
             "world": {
-                  "photoUrl": "https://i.guim.co.uk/img/media/3c986e7bb658b2e8d6f5b6b4f9c5904a39d4f6f3/1000_34_5737_4589/master/5737.jpg?width=700&quality=85&auto=format&fit=max&s=ac5a333b885e3842541de58f702ee295",
-                  "caption": "新闻现场 · 《塞尔维亚大选学生运动胜出 采伊奇以高票当选总统》 / The Guardian World",
+                  "photoUrl": "https://static01.nyt.com/images/2026/12/28/multimedia/28int-cuba-live-promo330p-fmgt/28int-cuba-live-promo330p-fmgt-mediumSquareAt3X.jpg",
+                  "caption": "新闻现场 · 《美军突袭古巴哈瓦那军事设施 国际社会广泛谴责地缘升级》 / NYT World",
                   "badge": "NEWS PHOTO"
             },
             "china": {
-                  "photoUrl": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/28/26214368-d001-4a8e-8b43-eaeb71961b04_949fad41.jpg?itok=Suq6TSXQ&v=1798409248",
-                  "caption": "新闻现场 · 《特朗普拒绝签署限制对华芯片法案 允许其自动生效》 / SCMP China",
+                  "photoUrl": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/29/a4898d42-dde7-49dd-a492-3be57dbe2840_894a786a.jpg?itok=q52_3VPH&v=1798491867",
+                  "caption": "新闻现场 · 《美国国防部将长鑫存储移出军方清单 智财与法务诉讼迎阶段…》 / SCMP China",
                   "badge": "NEWS PHOTO"
             },
             "tech": {
-                  "photoUrl": "https://techcrunch.com/wp-content/uploads/2026/08/broken-lock.jpg?resize=1200,823",
-                  "caption": "新闻现场 · 《谷歌为 Gemini 部署专项密码学安全防护机制》 / TechCrunch",
+                  "photoUrl": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2303987004.jpg?w=1024",
+                  "caption": "新闻现场 · 《新加坡检方起诉 Megaspeed 公司 涉嫌非法转运…》 / TechCrunch",
                   "badge": "NEWS PHOTO"
             },
             "agri": {
-                  "photoUrl": "https://static01.nyt.com/images/2026/12/04/climate/28int-theworld-dire-wolves-promo/00cli-wolf-promo-mediumSquareAt3X.jpg",
-                  "caption": "新闻现场 · 《基因编辑技术重塑古生物演化 终结灭绝研究引发科学界关注》 / NYT World",
+                  "photoUrl": "https://scx2.b-cdn.net/gfx/news/2026/mollifa-sanneh-winnows.jpg",
+                  "caption": "新闻现场 · 《气候变化加剧土壤盐碱化 沿海农田防盐退化与抗逆育种需求…》 / Phys.org Agriculture",
                   "badge": "NEWS PHOTO"
             }
       }
